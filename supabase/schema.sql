@@ -110,6 +110,57 @@ create trigger on_auth_user_created_atlas
 after insert on auth.users
 for each row execute procedure public.create_profile_for_new_user();
 
+-- Security-definer helpers prevent recursive RLS checks on conversation membership.
+create or replace function public.is_atlas_conversation_member(conversation_uuid uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $
+  select exists (
+    select 1
+    from public.conversation_members cm
+    where cm.conversation_id = conversation_uuid
+      and cm.user_id = auth.uid()
+  );
+$;
+
+create or replace function public.is_atlas_conversation_creator(conversation_uuid uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $
+  select exists (
+    select 1
+    from public.conversations c
+    where c.id = conversation_uuid
+      and c.created_by = auth.uid()
+  );
+$;
+
+-- Every new conversation automatically includes its creator.
+create or replace function public.add_atlas_conversation_creator()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $
+begin
+  insert into public.conversation_members(conversation_id, user_id)
+  values (new.id, new.created_by)
+  on conflict (conversation_id, user_id) do nothing;
+  return new;
+end;
+$;
+
+drop trigger if exists atlas_conversation_creator_member on public.conversations;
+create trigger atlas_conversation_creator_member
+after insert on public.conversations
+for each row execute procedure public.add_atlas_conversation_creator();
+
 alter table public.profiles enable row level security;
 alter table public.posts enable row level security;
 alter table public.follows enable row level security;
@@ -152,7 +203,7 @@ create policy "Users create conversations" on public.conversations for insert to
 create policy "Members view membership" on public.conversation_members for select to authenticated
 using (public.is_atlas_conversation_member(conversation_id));
 create policy "Conversation creator adds members" on public.conversation_members for insert to authenticated
-with check (public.is_atlas_conversation_creator(conversation_id) or (user_id = auth.uid() and public.is_atlas_conversation_creator(conversation_id)));
+with check (public.is_atlas_conversation_creator(conversation_id));
 
 create policy "Members read messages" on public.messages for select to authenticated
 using (public.is_atlas_conversation_member(conversation_id));
