@@ -4,7 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#071c2b">
-  <meta name="description" content="ATLAS — Denizcilerin sosyal ağı. Denizden insanlarla tanış, keşfet ve paylaş.">\n  <link rel="manifest" href="./manifest.webmanifest">\n  <link rel="icon" type="image/svg+xml" href="./atlas-icon.svg">
+  <meta name="description" content="ATLAS — Denizcilerin sosyal ağı. Denizden insanlarla tanış, keşfet ve paylaş.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./atlas-icon.svg">
   <title>ATLAS — Denizcilerin Sosyal Ağı</title>
   <style>
     :root{--navy:#071c2b;--navy2:#0d2b3d;--blue:#087eaa;--cyan:#39c5d9;--ink:#102536;--muted:#6d8290;--paper:#f3f7f8;--line:#e1e9ed;--white:#fff;--gold:#f3b84b}
@@ -59,7 +61,13 @@
   document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('#posts .post').forEach(p=>p.style.display=(b.dataset.filter==='Tümü'||p.dataset.category===b.dataset.filter)?'block':'none');}));
   function openComposer(){document.getElementById('composer').classList.add('open');document.getElementById('posttext').focus()}
   function closeComposer(){document.getElementById('composer').classList.remove('open')}
-  function publishPost(){const t=document.getElementById('posttext').value.trim();if(!t){toast('Önce paylaşımını yaz');return}const p=document.createElement('article');p.className='card post';p.dataset.category='Tümü';p.innerHTML='<div class="posthead"><div class="avatar">A</div><div class="postmeta"><strong>ATLAS Denizcisi</strong><small>Şimdi</small></div></div><p></p><div class="postactions"><button class="like">♡ <b>0</b></button><button>♧ Yorum</button><button>↗ Paylaş</button></div>';p.querySelector('p').textContent=t;p.querySelector('.like').addEventListener('click',e=>{const b=e.currentTarget;b.classList.toggle('liked');const n=b.querySelector('b');n.textContent=Number(n.textContent)+(b.classList.contains('liked')?1:-1);b.firstChild.textContent=b.classList.contains('liked')?'♥ ':'♡ ';});document.getElementById('posts').prepend(p);document.getElementById('posttext').value='';closeComposer();showView('feed');toast('Paylaşım bu oturumda eklendi')}
+  const POSTS_KEY='atlas-local-posts-v1';
+  function bindLike(button){button.addEventListener('click',()=>{button.classList.toggle('liked');const n=button.querySelector('b');n.textContent=Number(n.textContent)+(button.classList.contains('liked')?1:-1);button.firstChild.textContent=button.classList.contains('liked')?'♥ ':'♡ ';});}
+  function renderLocalPost(item){const p=document.createElement('article');p.className='card post';p.dataset.category='Tümü';const head=document.createElement('div');head.className='posthead';head.innerHTML='<div class="avatar">A</div><div class="postmeta"><strong>ATLAS Denizcisi</strong><small></small></div>';head.querySelector('small').textContent=item.date||'Bu cihazda kayıtlı';const body=document.createElement('p');body.textContent=item.text;const actions=document.createElement('div');actions.className='postactions';actions.innerHTML='<button class="like">♡ <b>0</b></button><button type="button">♧ Yorum</button><button type="button">↗ Paylaş</button>';p.append(head,body,actions);bindLike(p.querySelector('.like'));return p;}
+  function loadLocalPosts(){try{const saved=JSON.parse(localStorage.getItem(POSTS_KEY)||'[]');saved.reverse().forEach(item=>document.getElementById('posts').prepend(renderLocalPost(item)));}catch(error){console.warn('ATLAS yerel gönderileri okunamadı',error);}}
+  function publishPost(){const t=document.getElementById('posttext').value.trim();if(!t){toast('Önce paylaşımını yaz');return}const item={text:t,date:'Şimdi'};const p=renderLocalPost(item);document.getElementById('posts').prepend(p);try{const saved=JSON.parse(localStorage.getItem(POSTS_KEY)||'[]');saved.push(item);localStorage.setItem(POSTS_KEY,JSON.stringify(saved.slice(-50)));}catch(error){toast('Gönderi eklendi ancak cihazda saklanamadı')}document.getElementById('posttext').value='';closeComposer();showView('feed');toast('Gönderin bu cihazda saklandı');}
+  loadLocalPosts();
   function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),2400)}
 </script>
-<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>\n</body></html>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
+</body></html>
