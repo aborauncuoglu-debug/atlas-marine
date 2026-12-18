@@ -1,0 +1,15 @@
+{
+  "name": "ATLAS — Denizcilerin Sosyal Ağı",
+  "short_name": "ATLAS",
+  "description": "Denizciler, tekne sahipleri ve deniz tutkunları için sosyal ağ.",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f7f8",
+  "theme_color": "#071c2b",
+  "icons": [
+    { "src": "./atlas-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
