@@ -1,27 +1,36 @@
 # ATLAS — Denizcilerin Sosyal Ağı
 
-ATLAS, denizcileri, tekne sahiplerini ve deniz tutkunlarını bir araya getirmeyi hedefleyen mobil öncelikli bir sosyal ağ projesidir.
+ATLAS, denizcileri, tekne sahiplerini ve deniz tutkunlarını bir araya getirmeyi hedefleyen mobil öncelikli bir sosyal ağdır.
 
-## İlk prototip
-Bu depo şu anda backend bağlantısı olmayan, tarayıcıda çalışan bir arayüz prototipi içerir.
-
-- Mobil uyumlu ana akış
-- Örnek gönderiler ve beğeni etkileşimi
-- Gönderi oluşturma (mevcut oturumda)
+## Mevcut prototip
+- Mobil uyumlu sosyal akış ve örnek gönderiler
+- Gönderi oluşturma ve oturum içi beğeni etkileşimi
 - Keşfet, Yakınımda, Mesajlar ve Profil ekranları
-- 25 km varsayılan keşif yaklaşımı ve marina/bölge bazlı görünürlük metni
 - Denizcilik ilgi alanları
+- 25 km varsayılan keşif mesafesi yaklaşımı
+- Marina/bölge bazlı görünürlük metni
+- PWA manifesti, uygulama ikonu ve çevrimdışı uygulama kabuğu
 
-## Çalıştırma
-`index.html` dosyasını tarayıcıda açın. Derleme adımı gerekmez.
+## Dosyalar
+- `index.html`: Uygulama arayüzü ve istemci etkileşimleri
+- `manifest.webmanifest`: Ana ekrana eklenebilir uygulama tanımı
+- `sw.js`: Temel statik dosya önbelleği
+- `atlas-icon.svg`: ATLAS uygulama ikonu
 
-## Sonraki geliştirme adımları
-1. Kimlik doğrulama ve kullanıcı profilleri
-2. Kalıcı gönderi/veri altyapısı
-3. Fotoğraf ve video yükleme
-4. Takip sistemi, yorumlar ve bildirimler
-5. Mesajlaşma
-6. Harita ve marina/konum servisleri
-7. Gizlilik ve güvenlik kontrolleri
+## Yerelde çalıştırma
+Basit prototip `index.html` dosyasıyla açılabilir. PWA ve Service Worker özelliklerini test etmek için HTTPS üzerinden veya localhost üzerinde sunulmalıdır.
 
-**Not:** Bu sürüm bir ön yüz prototipidir. Gerçek kullanıcı hesapları, çevrimiçi mesajlaşma, sunucu tarafı kayıt ve canlı konum özellikleri henüz bağlı değildir.
+## Yayınlama
+GitHub Pages gibi HTTPS sağlayan statik bir barındırma üzerinde yayınlandığında tarayıcı destekliyorsa ana ekrana ekleme ve önbellek özellikleri kullanılabilir.
+
+## Yol haritası
+1. Üyelik, oturum açma ve kullanıcı profilleri
+2. Sunucu/veritabanı ile kalıcı gönderiler
+3. Fotoğraf ve video yükleme/depolama
+4. Takip sistemi, yorumlar, kaydetme ve bildirimler
+5. Birebir ve grup mesajlaşması
+6. Harita, marina dizini ve konum izinleri
+7. Gizlilik, raporlama ve moderasyon
+
+## Önemli sınırlar
+Bu sürüm ön yüz prototipidir. Gerçek kullanıcı hesapları, sunucu tarafında veri saklama, gerçek zamanlı mesajlaşma, medya depolama ve canlı konum özellikleri henüz bağlı değildir. Service Worker yalnızca uygulama kabuğunu önbelleğe alır; çevrimdışı gönderi senkronizasyonu sağlamaz.
