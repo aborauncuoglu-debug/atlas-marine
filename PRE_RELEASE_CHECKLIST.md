@@ -11,8 +11,9 @@
 
 ## Required before inviting public users
 - [ ] Configure GitHub Pages deployment and verify HTTPS URL
-- [ ] Add real authentication and account recovery
-- [ ] Add backend database and server-side authorization
+- [ ] Connect Supabase Auth to the frontend; test signup, login, logout and account recovery
+- [x] Prepare initial Supabase PostgreSQL schema and starter RLS policies (deployment and security review still required)
+- [ ] Create Supabase project, apply schema and verify server-side authorization
 - [ ] Persist posts, comments, follows and profile changes on server
 - [ ] Add secure photo/video storage and upload limits
 - [ ] Implement direct/group messaging and abuse reporting
@@ -21,6 +22,11 @@
 - [ ] Add consent-based location and marina selection
 - [ ] Test Android/iOS browsers, accessibility, performance and security
 - [ ] Configure backups, monitoring and error reporting
+
+## Latest engineering notes
+- Added conversation membership helper functions with security-definer checks.
+- New conversations automatically add their creator as a member.
+- Added Turkish Supabase setup guide (`SUPABASE_SETUP_TR.md`).
 
 ## Important
 The current repository is a front-end demonstration, not a production social network. Do not collect sensitive personal data or invite the public to rely on account, messaging, location or media features until the corresponding backend and safety controls are implemented and tested.
