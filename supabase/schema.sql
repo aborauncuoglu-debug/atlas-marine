@@ -146,18 +146,18 @@ create policy "Authors update own comments" on public.comments for update to aut
 create policy "Authors delete own comments" on public.comments for delete to authenticated using (auth.uid() = author_id);
 
 create policy "Members view conversations" on public.conversations for select to authenticated
-using (exists(select 1 from public.conversation_members cm where cm.conversation_id = id and cm.user_id = auth.uid()));
+using (public.is_atlas_conversation_member(id));
 create policy "Users create conversations" on public.conversations for insert to authenticated with check (auth.uid() = created_by);
 
 create policy "Members view membership" on public.conversation_members for select to authenticated
-using (exists(select 1 from public.conversation_members mine where mine.conversation_id = conversation_id and mine.user_id = auth.uid()));
+using (public.is_atlas_conversation_member(conversation_id));
 create policy "Conversation creator adds members" on public.conversation_members for insert to authenticated
-with check (exists(select 1 from public.conversations c where c.id = conversation_id and c.created_by = auth.uid()) or user_id = auth.uid());
+with check (public.is_atlas_conversation_creator(conversation_id) or (user_id = auth.uid() and public.is_atlas_conversation_creator(conversation_id)));
 
 create policy "Members read messages" on public.messages for select to authenticated
-using (exists(select 1 from public.conversation_members cm where cm.conversation_id = conversation_id and cm.user_id = auth.uid()));
+using (public.is_atlas_conversation_member(conversation_id));
 create policy "Members send messages as themselves" on public.messages for insert to authenticated
-with check (auth.uid() = sender_id and exists(select 1 from public.conversation_members cm where cm.conversation_id = conversation_id and cm.user_id = auth.uid()));
+with check (auth.uid() = sender_id and public.is_atlas_conversation_member(conversation_id));
 
 create policy "Users read own notifications" on public.notifications for select to authenticated using (auth.uid() = recipient_id);
 create policy "Users mark own notifications read" on public.notifications for update to authenticated using (auth.uid() = recipient_id) with check (auth.uid() = recipient_id);
