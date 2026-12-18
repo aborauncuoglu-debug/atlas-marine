@@ -44,3 +44,10 @@ Yerel gönderi saklama yalnızca aynı cihaz ve tarayıcıda çalışır; kullan
 - Do not place a service-role key in browser code.
 
 The schema is a starting point and needs security review and integration testing before public production use. In particular, private-profile visibility, moderation/reporting, media storage policies, group membership management and notification creation need further implementation.
+
+## Supabase kurulumu
+Türkçe adım adım kurulum: [SUPABASE_SETUP_TR.md](./SUPABASE_SETUP_TR.md).
+
+Güncel şema; profil, gönderi, takip, beğeni, yorum, konuşma, konuşma üyeliği, mesaj ve bildirim tablolarını içerir. Konuşma güvenlik yardımcıları ve konuşmayı başlatan kişiyi otomatik üye yapan tetikleyici şemaya eklendi.
+
+**Durum:** Veritabanı şeması depoda hazırdır; ancak bir Supabase projesi ve gerçek istemci anahtarları bağlanmış değildir. Bu nedenle gerçek üyelik, cihazlar arası kalıcı sosyal akış ve canlı mesajlaşma henüz etkin değildir.
