@@ -34,3 +34,13 @@ GitHub Pages gibi HTTPS sağlayan statik bir barındırma üzerinde yayınlandı
 
 ## Önemli sınırlar
 Yerel gönderi saklama yalnızca aynı cihaz ve tarayıcıda çalışır; kullanıcılar arasında senkronizasyon sağlamaz. Bu sürüm ön yüz prototipidir. Gerçek kullanıcı hesapları, sunucu tarafında veri saklama, gerçek zamanlı mesajlaşma, medya depolama ve canlı konum özellikleri henüz bağlı değildir. Service Worker yalnızca uygulama kabuğunu önbelleğe alır; çevrimdışı gönderi senkronizasyonu sağlamaz.
+
+## Backend foundation (Supabase)
+- Initial PostgreSQL schema: `supabase/schema.sql`
+- Includes profiles, posts, follows, likes, comments, conversations, messages and notifications.
+- Row Level Security is enabled with starter policies.
+- Copy `.env.example` to your deployment environment and supply the Supabase project URL and anon/publishable key.
+- Run the SQL in the Supabase SQL Editor before connecting the frontend.
+- Do not place a service-role key in browser code.
+
+The schema is a starting point and needs security review and integration testing before public production use. In particular, private-profile visibility, moderation/reporting, media storage policies, group membership management and notification creation need further implementation.
