@@ -4,7 +4,9 @@ ATLAS, denizcileri, tekne sahiplerini ve deniz tutkunlarını bir araya getirmey
 
 ## Mevcut prototip
 - Mobil uyumlu sosyal akış ve örnek gönderiler
-- Gönderi oluşturma, beğeni etkileşimi ve son 50 yerel gönderiyi aynı cihaz/tarayıcıda saklama
+- Gönderi oluşturma, kategori seçimi ve kategori filtreleme
+- Beğeni etkileşimi; son 50 yerel gönderiyi aynı cihaz/tarayıcıda saklama
+- Yerel yorumlar ve Web Share API / pano üzerinden paylaşım
 - Keşfet, Yakınımda, Mesajlar ve Profil ekranları
 - Denizcilik ilgi alanları
 - 25 km varsayılan keşif mesafesi yaklaşımı
@@ -33,7 +35,7 @@ GitHub Pages gibi HTTPS sağlayan statik bir barındırma üzerinde yayınlandı
 7. Gizlilik, raporlama ve moderasyon
 
 ## Önemli sınırlar
-Yerel gönderi saklama yalnızca aynı cihaz ve tarayıcıda çalışır; kullanıcılar arasında senkronizasyon sağlamaz. Bu sürüm ön yüz prototipidir. Gerçek kullanıcı hesapları, sunucu tarafında veri saklama, gerçek zamanlı mesajlaşma, medya depolama ve canlı konum özellikleri henüz bağlı değildir. Service Worker yalnızca uygulama kabuğunu önbelleğe alır; çevrimdışı gönderi senkronizasyonu sağlamaz.
+Yerel gönderi ve yorum saklama yalnızca aynı cihaz ve tarayıcıda çalışır; kullanıcılar arasında senkronizasyon sağlamaz. Bu sürüm ön yüz prototipidir. Gerçek kullanıcı hesapları, sunucu tarafında veri saklama, gerçek zamanlı mesajlaşma, medya depolama ve canlı konum özellikleri henüz bağlı değildir. Service Worker yalnızca uygulama kabuğunu önbelleğe alır; çevrimdışı gönderi senkronizasyonu sağlamaz.
 
 ## Backend foundation (Supabase)
 - Initial PostgreSQL schema: `supabase/schema.sql`
