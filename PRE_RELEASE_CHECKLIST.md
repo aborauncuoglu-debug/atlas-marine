@@ -1,0 +1,26 @@
+# ATLAS pre-release checklist
+
+## Current prototype status
+- [x] Responsive social-feed shell
+- [x] Main navigation: Feed, Explore, Nearby, Messages, Profile
+- [x] Demo post creation in current browser session
+- [x] Demo like interaction
+- [x] PWA manifest and icon
+- [x] Basic service-worker app-shell cache
+- [x] GitHub Pages deployment workflow
+
+## Required before inviting public users
+- [ ] Configure GitHub Pages deployment and verify HTTPS URL
+- [ ] Add real authentication and account recovery
+- [ ] Add backend database and server-side authorization
+- [ ] Persist posts, comments, follows and profile changes on server
+- [ ] Add secure photo/video storage and upload limits
+- [ ] Implement direct/group messaging and abuse reporting
+- [ ] Implement moderation, blocking, rate limits and spam controls
+- [ ] Add privacy policy, terms, community rules and contact channel
+- [ ] Add consent-based location and marina selection
+- [ ] Test Android/iOS browsers, accessibility, performance and security
+- [ ] Configure backups, monitoring and error reporting
+
+## Important
+The current repository is a front-end demonstration, not a production social network. Do not collect sensitive personal data or invite the public to rely on account, messaging, location or media features until the corresponding backend and safety controls are implemented and tested.
