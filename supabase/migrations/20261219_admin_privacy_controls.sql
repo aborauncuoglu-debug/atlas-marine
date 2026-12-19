@@ -33,9 +33,7 @@ language sql
 stable
 security definer
 set search_path = public
-as $
-  select coalesce((select p.is_private from public.profiles p where p.id = profile_uuid), false);
-$;
+as 'select coalesce((select p.is_private from public.profiles p where p.id = profile_uuid), false)';
 revoke all on function public.atlas_profile_is_private(uuid) from public;
 grant execute on function public.atlas_profile_is_private(uuid) to authenticated;
 
