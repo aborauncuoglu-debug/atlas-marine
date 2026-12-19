@@ -68,6 +68,8 @@ jobs:
           grep -q 'interests,updated_at' index.html
           grep -q 'async function unfollowAtlasPerson' index.html
           ! grep -q "from('notifications').insert" index.html
+      - name: Validate inline JavaScript
+        run: |
           node - <<'NODE'
           const fs = require('fs');
           const vm = require('vm');
@@ -77,7 +79,15 @@ jobs:
           scripts.forEach((code, index) => new vm.Script(code, { filename: 'index-inline-' + index + '.js' }));
           console.log('Validated ' + scripts.length + ' inline JavaScript blocks.');
           NODE
-          grep -q 'sb_publishable_' supabase-config.js
+      - name: Validate public Supabase client key
+        run: |
+          node - <<'NODE'
+          const fs = require('fs');
+          const config = fs.readFileSync('supabase-config.js', 'utf8');
+          if (!/sb_publishable_[A-Za-z0-9_-]+/.test(config)) throw new Error('Supabase publishable key is missing');
+          if (/service_role\s*[:=]/.test(config)) throw new Error('A service role key must never be used in the browser');
+          console.log('Public Supabase client configuration validated.');
+          NODE
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
