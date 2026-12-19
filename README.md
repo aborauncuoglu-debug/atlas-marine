@@ -26,13 +26,14 @@ ATLAS, denizcileri, tekne sahiplerini ve deniz tutkunlarını bir araya getirmey
 - `supabase/migrations/20261219_server_notifications.sql`: takip, beğeni, yorum ve mesaj bildirimlerinin sunucu tarafında güvenli üretimi
 - `supabase/migrations/20261219_stories_24h.sql`: 24 saatlik hikâyeler, takipçi/gizli profil erişim kuralları ve private medya bucket'ı
 - `supabase/migrations/20261219_group_member_management.sql`: grup kurucusunun üye çıkarması ve üyelerin gruptan ayrılması için RLS kuralları
-- `supabase/migrations/20261219_business_directory.sql`: marina, tekne servisi, yakıt, ekipman, restoran/kafe ve deniz turizmi işletmeleri için onaylı rehber
+- `supabase/migrations/20261219_business_directory.sql`: marina, tekne servisi, yakıt, ekipman, restoran/kafe, deniz turizmi ve eğlence/etkinlik işletmeleri için onaylı rehber
 - `supabase/migrations/20261219_function_privileges_and_story_block_guard.sql`: güvenlik yardımcılarının çağrı izinleri ve hikâyelerde engelleme kontrolü
 - `supabase/migrations/20261219_move_atlas_security_helpers_to_private_schema.sql`: SECURITY DEFINER yardımcılarını API'ye açık olmayan private şemaya taşıma
 - `supabase/migrations/20261219_authenticated_data_api_grants.sql`: RLS ile birlikte çalışacak minimum authenticated Data API tablo izinleri
 - `supabase/migrations/20261219_revoke_story_update_privilege.sql`: hikâye kayıtlarının oluşturulduktan sonra değiştirilememesi
 - `supabase/migrations/20261219_rls_performance_policy_cleanup.sql`: RLS sorgularında auth kontrolü performans iyileştirmeleri
 - `supabase/migrations/20261219_atlas_invite_links_and_signup_tracking.sql`: davet bağlantıları ve davet üzerinden kayıt takibi
+- `supabase/migrations/20261219_business_entertainment_category.sql`: yerel eğlence ve etkinlik kategorisi
 - `index.html`: uygulama arayüzü ve istemci etkileşimleri
 - `manifest.webmanifest`: ana ekrana eklenebilir uygulama tanımı
 - `sw.js`: temel statik dosya önbelleği
