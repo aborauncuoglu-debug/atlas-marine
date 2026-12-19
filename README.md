@@ -8,6 +8,7 @@ ATLAS, denizcileri, tekne sahiplerini ve deniz tutkunlarını bir araya getirmey
 - Beğeni, yorum, kaydetme ve paylaşma etkileşimleri
 - Son 50 yerel gönderiyi aynı cihaz/tarayıcıda saklama
 - Keşfet, Yakınımda, Mesajlar ve Profil ekranları
+- Onaylı marina, tekne servisi, yakıt, ekipman, restoran/kafe ve deniz turizmi işletme rehberi; üye önerileri moderasyon kuyruğuna alınır
 - Supabase tabanlı birebir ve grup sohbeti, mesaj geçmişi ve Realtime güncellemeleri (veritabanı kurulumundan sonra)
 - Profil düzenleme ve profil fotoğrafı yükleme
 - 24 saatlik fotoğraf/video hikâyeleri; private bucket ve imzalı medya bağlantıları
@@ -24,6 +25,7 @@ ATLAS, denizcileri, tekne sahiplerini ve deniz tutkunlarını bir araya getirmey
 - `supabase/migrations/20261219_server_notifications.sql`: takip, beğeni, yorum ve mesaj bildirimlerinin sunucu tarafında güvenli üretimi
 - `supabase/migrations/20261219_stories_24h.sql`: 24 saatlik hikâyeler, takipçi/gizli profil erişim kuralları ve private medya bucket'ı
 - `supabase/migrations/20261219_group_member_management.sql`: grup kurucusunun üye çıkarması ve üyelerin gruptan ayrılması için RLS kuralları
+- `supabase/migrations/20261219_business_directory.sql`: marina, tekne servisi, yakıt, ekipman, restoran/kafe ve deniz turizmi işletmeleri için onaylı rehber
 - `index.html`: uygulama arayüzü ve istemci etkileşimleri
 - `manifest.webmanifest`: ana ekrana eklenebilir uygulama tanımı
 - `sw.js`: temel statik dosya önbelleği
@@ -43,7 +45,7 @@ GitHub Pages gibi HTTPS sağlayan statik bir barındırma üzerinde yayınlandı
 ## Kurulum
 Türkçe adım adım kurulum: [SUPABASE_SETUP_TR.md](./SUPABASE_SETUP_TR.md).
 
-Kurulum sırası: `schema.sql` → `moderation.sql` → `storage.sql` → `20261219_follow_identity_guard.sql` → `20261219_admin_privacy_controls.sql` → `20261219_server_notifications.sql` → `20261219_stories_24h.sql` → `20261219_group_member_management.sql`. Yönetici rolü SQL Editor'den ayrıca ve açıkça atanır.
+Kurulum sırası: `schema.sql` → `moderation.sql` → `storage.sql` → `20261219_follow_identity_guard.sql` → `20261219_admin_privacy_controls.sql` → `20261219_server_notifications.sql` → `20261219_stories_24h.sql` → `20261219_group_member_management.sql` → `20261219_business_directory.sql`. Yönetici rolü SQL Editor'den ayrıca ve açıkça atanır.
 
 **Önemli:** `20261219_support_tables_and_avatars.sql` tekrarlı eski bir taslaktır; çalıştırılmamalıdır.
 
