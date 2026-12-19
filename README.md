@@ -38,7 +38,7 @@ GitHub Pages gibi HTTPS sağlayan statik bir barındırma üzerinde yayınlandı
 2. Takip etme/istek kabulü ve kullanıcı keşfi
 3. Gerçek zamanlı mesajlaşma ve bildirimler
 4. Marina dizini, harita ve güvenli konum görünürlüğü
-5. Gizlilik ayarları, engelleme, şikâyet ve moderasyon
+5. Moderasyon yönetici paneli, gelişmiş engelleme filtreleri ve gizlilik ayarları
 
 ## Önemli sınırlar
 Yerel gönderi ve yorum saklama yalnızca aynı cihaz ve tarayıcıda çalışır; kullanıcılar arasında senkronizasyon sağlamaz. Bu sürüm ön yüz prototipidir. Gerçek kullanıcı hesapları, sunucu tarafında veri saklama, gerçek zamanlı mesajlaşma, medya depolama ve canlı konum özellikleri henüz bağlı değildir. Service Worker yalnızca uygulama kabuğunu önbelleğe alır; çevrimdışı gönderi senkronizasyonu sağlamaz.
