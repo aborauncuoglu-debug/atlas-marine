@@ -91,7 +91,7 @@ create table if not exists public.notifications (
   id uuid primary key default gen_random_uuid(),
   recipient_id uuid not null references public.profiles(id) on delete cascade,
   actor_id uuid references public.profiles(id) on delete set null,
-  kind text not null check(kind in ('follow','like','comment','message')),
+  kind text not null check(kind in ('follow','follow_request','like','comment','message')),
   post_id uuid references public.posts(id) on delete cascade,
   is_read boolean not null default false,
   created_at timestamptz not null default now()
