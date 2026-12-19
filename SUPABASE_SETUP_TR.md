@@ -52,14 +52,21 @@ Bu iki değeri yalnızca istemci tarafında kullan. service_role/secret key'i as
 ## 9. Güvenilir bildirim üretimi
 `supabase/migrations/20261219_server_notifications.sql` dosyasını çalıştır. Takip, beğeni, yorum ve mesaj bildirimleri artık veritabanı tetikleyicileriyle üretilir; istemci uygulaması başka kullanıcılara sahte bildirim ekleyemez.
 
-## 10. ATLAS uygulamasını aç ve test et
+## 10. 24 saatlik hikâyeleri etkinleştir
+1. `supabase/migrations/20261219_stories_24h.sql` dosyasının tamamını SQL Editor'de çalıştır.
+2. Storage bölümünde `story-media` bucket'ının **private** olduğunu doğrula. Bu bucket hikâye medyalarını herkese açık URL ile sunmaz; ATLAS yalnızca hikâyeyi görmeye yetkili oturumlara imzalı bağlantı üretir.
+3. Hikâyeler en fazla 20 MB JPEG, PNG, WebP, GIF, MP4, WebM veya MOV kabul eder. Hikâyeler veritabanında 24 saat sonra erişim dışı kalır.
+4. Gizli profildeki hikâyeleri yalnızca profil sahibi ve kabul edilmiş takipçiler görebilir. Engelleme ilişkisi olan hesaplar birbirlerinin hikâyelerini göremez.
+5. İki hesapla test et: herkese açık profil, gizli profil/takip isteği, engelleme, video oynatma ve 24 saatlik süre.
+
+## 11. ATLAS uygulamasını aç ve test et
 1. GitHub Pages üzerinden yayınlanan ATLAS adresini aç.
 2. Sağ üstteki Giriş yap düğmesinden kayıt ve giriş ekranını aç.
 3. E-posta doğrulaması kullanacaksan Supabase Authentication → URL Configuration bölümünde yayın adresini Site URL / Redirect URLs listesine ekle.
 4. SQL dosyaları uygulanıp iki ayrı kullanıcı hesabıyla test edilene kadar kayıt, mesajlaşma ve sosyal işlemleri canlı kullanım için değerlendirme.
 
 ## Güvenlik notu
-Şema başlangıç altyapısıdır. Özel profil ve gönderi görünürlüğü migration ile sınırlandırılır; yine de iki ayrı hesapla RLS testleri yapılmalıdır. Medya bucket'ları herkese açık URL ile okunur; gizli medya gerekiyorsa private bucket ve imzalı URL mimarisi ayrıca kurulmalıdır. Grup üyeliği ve bildirim üretimi de yayın öncesi ayrıca test edilmelidir.
+Şema başlangıç altyapısıdır. Özel profil ve gönderi görünürlüğü migration ile sınırlandırılır; yine de iki ayrı hesapla RLS testleri yapılmalıdır. Gönderi ve profil medyası bucket'ları herkese açık URL ile okunur. Hikâye medyası ayrı private bucket'ta tutulur ve imzalı URL ile sunulur. Grup üyeliği ve bildirim üretimi de yayın öncesi ayrıca test edilmelidir.
 
 ## Mobil tarayıcı notu
 SQL dosyasını GitHub'dan açarken tarayıcının sayfa çevirisini kapat. SQL kodu çevrilirse PostgreSQL anahtar kelimeleri bozulabilir. SQL'i çalıştırmadan önce editörde tam dosyanın orijinal İngilizce kodunun bulunduğunu kontrol et.
