@@ -33,13 +33,13 @@ jobs:
           if (missingFiles.length) throw new Error('Missing ATLAS files: ' + missingFiles.join(', '));
           JSON.parse(fs.readFileSync('manifest.webmanifest', 'utf8'));
           const sw = fs.readFileSync('sw.js', 'utf8');
-          if (!/data-atlas-release=\"52\"/.test(html)) throw new Error('ATLAS release marker mismatch');
+          if (!/data-atlas-release=\"53\"/.test(html)) throw new Error('ATLAS release marker mismatch');
           if (!html.includes('supabase-js@2.120.1')) throw new Error('Supabase JS version is not pinned to the approved release');
-          if (!html.includes('manifest.webmanifest?v=52') || !sw.includes('manifest.webmanifest?v=52')) throw new Error('ATLAS asset version mismatch');
+          if (!html.includes('manifest.webmanifest?v=53') || !sw.includes('manifest.webmanifest?v=53')) throw new Error('ATLAS asset version mismatch');
           const required = ['function signupAtlas', 'function saveAtlasProfile', 'async function loadAtlasPosts', 'async function loadAtlasStories', 'async function loadAtlasReels', 'async function renderAtlasGroupControls', 'async function loadAtlasConversations', 'async function publishAtlasStory', 'async function checkAtlasAdmin', 'async function loadAtlasAdminPanel', 'async function loadAtlasPlaces', 'async function submitAtlasPlace', 'async function createAtlasInvite', 'async function loadAtlasInvites', 'name="atlas-interest"', 'id="profile-private"', 'interests,is_private,updated_at', 'data-place-category="entertainment"'];
           const missing = required.filter(token => !html.includes(token));
           if (missing.length) throw new Error('Missing ATLAS features: ' + missing.join(', '));
-          if (!sw.includes('atlas-shell-v52')) throw new Error('ATLAS cache version mismatch');
+          if (!sw.includes('atlas-shell-v53')) throw new Error('ATLAS cache version mismatch');
           const scripts = html.split('<script').slice(1).map(part => part.split('</script>')[0].replace(/^[^>]*>/, '').replace(/^\\n/, '')).filter(code => code.trim());
           if (!scripts.length) throw new Error('No inline application scripts found');
           scripts.forEach((code, index) => new vm.Script(code, { filename: 'index-inline-' + index + '.js' }));
