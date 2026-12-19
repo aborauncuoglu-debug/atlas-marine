@@ -5,7 +5,9 @@ Bu liste, prototipin gerçek kullanıcılarla sınırlı beta testine alınmadan
 ## 1. Backend kurulumu
 - [ ] `supabase/schema.sql` Supabase SQL Editor'de hatasız çalıştırıldı.
 - [ ] `supabase/moderation.sql` şemadan sonra hatasız çalıştırıldı.
-- [ ] `supabase/storage.sql` hatasız çalıştırıldı.
+- [ ] `supabase/storage.sql` hatasız çalıştırıldı (dosya depoları için mevcut kurulum adımı).
+- [ ] `supabase/migrations/20261219_follow_identity_guard.sql` uygulandı.
+- [ ] `supabase/migrations/20261219_support_tables_and_avatars.sql` uygulandı (user_blocks, reports ve avatars bucket).
 - [ ] Auth redirect URL'leri yayın adresiyle eşleşiyor.
 - [ ] Tarayıcı yapılandırmasında yalnızca public/publishable anahtar var; service-role/secret anahtar yok.
 - [ ] RLS etkinliği ve politikalar iki farklı kullanıcıyla doğrulandı.
