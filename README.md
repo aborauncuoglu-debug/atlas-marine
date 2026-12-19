@@ -7,6 +7,7 @@ ATLAS, denizcileri, tekne sahiplerini ve deniz tutkunlarını bir araya getirmey
 - Gönderi oluşturma, kategori seçimi ve kategori filtreleme
 - Beğeni etkileşimi; giriş yapılmış ve veritabanı kurulmuş hesaplarda beğenileri Supabase'e kaydetme
 - Yorum arayüzü; sunucu gönderilerinde Supabase'e kaydetme, yerel örneklerde cihaz içi saklama
+- Gönderileri kaydetme/kaydedilenler ekranı; Supabase ve yerel cihaz desteği
 - Son 50 yerel gönderiyi aynı cihaz/tarayıcıda saklama ve Web Share API / pano üzerinden paylaşım
 - Keşfet, Yakınımda, Mesajlar ve Profil ekranları
 - Denizcilik ilgi alanları
