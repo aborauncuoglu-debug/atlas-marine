@@ -172,7 +172,10 @@ for each row execute procedure public.add_atlas_conversation_creator();
 alter table public.profiles enable row level security;
 alter table public.posts enable row level security;
 alter table public.follows enable row level security;
-alter table public.posts add column if not exists media_url text;\nalter table public.posts add column if not exists media_type text;\n\nalter table public.post_likes enable row level security;
+alter table public.posts add column if not exists media_url text;
+alter table public.posts add column if not exists media_type text;
+
+alter table public.post_likes enable row level security;
 alter table public.saved_posts enable row level security;
 alter table public.comments enable row level security;
 alter table public.conversations enable row level security;
@@ -181,49 +184,78 @@ alter table public.messages enable row level security;
 alter table public.notifications enable row level security;
 
 -- Profiles: public profile fields readable; only owner can modify their profile.
+drop policy if exists "Profiles are viewable" on public.profiles;
 create policy "Profiles are viewable" on public.profiles for select using (true);
+drop policy if exists "Users insert own profile" on public.profiles;
 create policy "Users insert own profile" on public.profiles for insert with check (auth.uid() = id);
+drop policy if exists "Users update own profile" on public.profiles;
 create policy "Users update own profile" on public.profiles for update using (auth.uid() = id) with check (auth.uid() = id);
 
 -- Posts: authenticated members can read; authors own mutations.
+drop policy if exists "Authenticated users read posts" on public.posts;
 create policy "Authenticated users read posts" on public.posts for select to authenticated using (true);
+drop policy if exists "Users create own posts" on public.posts;
 create policy "Users create own posts" on public.posts for insert to authenticated with check (auth.uid() = author_id);
+drop policy if exists "Authors update own posts" on public.posts;
 create policy "Authors update own posts" on public.posts for update to authenticated using (auth.uid() = author_id) with check (auth.uid() = author_id);
+drop policy if exists "Authors delete own posts" on public.posts;
 create policy "Authors delete own posts" on public.posts for delete to authenticated using (auth.uid() = author_id);
 
+drop policy if exists "Follows visible to members" on public.follows;
 create policy "Follows visible to members" on public.follows for select to authenticated using (true);
+drop policy if exists "Users follow as themselves" on public.follows;
 create policy "Users follow as themselves" on public.follows for insert to authenticated with check (auth.uid() = follower_id);
+drop policy if exists "Followers remove own follows" on public.follows;
 create policy "Followers remove own follows" on public.follows for delete to authenticated using (auth.uid() = follower_id);
+drop policy if exists "Followed users accept requests" on public.follows;
 create policy "Followed users accept requests" on public.follows for update to authenticated using (auth.uid() = following_id) with check (auth.uid() = following_id);
 
+drop policy if exists "Likes visible to members" on public.post_likes;
 create policy "Likes visible to members" on public.post_likes for select to authenticated using (true);
+drop policy if exists "Users like as themselves" on public.post_likes;
 create policy "Users like as themselves" on public.post_likes for insert to authenticated with check (auth.uid() = user_id);
+drop policy if exists "Users remove own likes" on public.post_likes;
 create policy "Users remove own likes" on public.post_likes for delete to authenticated using (auth.uid() = user_id);
 
+drop policy if exists "Users view own saved posts" on public.saved_posts;
 create policy "Users view own saved posts" on public.saved_posts for select to authenticated using (auth.uid() = user_id);
+drop policy if exists "Users save posts as themselves" on public.saved_posts;
 create policy "Users save posts as themselves" on public.saved_posts for insert to authenticated with check (auth.uid() = user_id);
+drop policy if exists "Users unsave own posts" on public.saved_posts;
 create policy "Users unsave own posts" on public.saved_posts for delete to authenticated using (auth.uid() = user_id);
 
+drop policy if exists "Comments visible to members" on public.comments;
 create policy "Comments visible to members" on public.comments for select to authenticated using (true);
+drop policy if exists "Users comment as themselves" on public.comments;
 create policy "Users comment as themselves" on public.comments for insert to authenticated with check (auth.uid() = author_id);
+drop policy if exists "Authors update own comments" on public.comments;
 create policy "Authors update own comments" on public.comments for update to authenticated using (auth.uid() = author_id) with check (auth.uid() = author_id);
+drop policy if exists "Authors delete own comments" on public.comments;
 create policy "Authors delete own comments" on public.comments for delete to authenticated using (auth.uid() = author_id);
 
+drop policy if exists "Members view conversations" on public.conversations;
 create policy "Members view conversations" on public.conversations for select to authenticated
 using (public.is_atlas_conversation_member(id));
+drop policy if exists "Users create conversations" on public.conversations;
 create policy "Users create conversations" on public.conversations for insert to authenticated with check (auth.uid() = created_by);
 
+drop policy if exists "Members view membership" on public.conversation_members;
 create policy "Members view membership" on public.conversation_members for select to authenticated
 using (public.is_atlas_conversation_member(conversation_id));
+drop policy if exists "Conversation creator adds members" on public.conversation_members;
 create policy "Conversation creator adds members" on public.conversation_members for insert to authenticated
 with check (public.is_atlas_conversation_creator(conversation_id));
 
+drop policy if exists "Members read messages" on public.messages;
 create policy "Members read messages" on public.messages for select to authenticated
 using (public.is_atlas_conversation_member(conversation_id));
+drop policy if exists "Members send messages as themselves" on public.messages;
 create policy "Members send messages as themselves" on public.messages for insert to authenticated
 with check (auth.uid() = sender_id and public.is_atlas_conversation_member(conversation_id));
 
+drop policy if exists "Users read own notifications" on public.notifications;
 create policy "Users read own notifications" on public.notifications for select to authenticated using (auth.uid() = recipient_id);
+drop policy if exists "Users mark own notifications read" on public.notifications;
 create policy "Users mark own notifications read" on public.notifications for update to authenticated using (auth.uid() = recipient_id) with check (auth.uid() = recipient_id);
 
 -- IMPORTANT: Never put a Supabase service_role key in browser code.
