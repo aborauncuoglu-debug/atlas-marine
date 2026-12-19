@@ -10,6 +10,7 @@ ATLAS, denizcileri, tekne sahiplerini ve deniz tutkunlarını bir araya getirmey
 - Gönderileri kaydetme/kaydedilenler ekranı; Supabase ve yerel cihaz desteği
 - Son 50 yerel gönderiyi aynı cihaz/tarayıcıda saklama ve Web Share API / pano üzerinden paylaşım
 - Keşfet, Yakınımda, Mesajlar ve Profil ekranları
+- Supabase tabanlı birebir sohbet başlatma, mesaj geçmişi ve Realtime mesaj güncellemeleri (şema kurulumundan sonra)
 - Denizcilik ilgi alanları
 - 25 km varsayılan keşif mesafesi yaklaşımı
 - Marina/bölge bazlı görünürlük metni
@@ -36,12 +37,12 @@ GitHub Pages gibi HTTPS sağlayan statik bir barındırma üzerinde yayınlandı
 ## Yol haritası
 1. Fotoğraf/video depolama ve gönderi medyası
 2. Takip etme/istek kabulü ve kullanıcı keşfi
-3. Gerçek zamanlı mesajlaşma ve bildirimler
+3. Grup sohbetleri, mesaj bildirimleri ve sohbet güvenlik testleri
 4. Marina dizini, harita ve güvenli konum görünürlüğü
 5. Moderasyon yönetici paneli, gelişmiş engelleme filtreleri ve gizlilik ayarları
 
 ## Önemli sınırlar
-Yerel gönderi ve yorum saklama yalnızca aynı cihaz ve tarayıcıda çalışır; kullanıcılar arasında senkronizasyon sağlamaz. Bu sürüm ön yüz prototipidir. Gerçek kullanıcı hesapları, sunucu tarafında veri saklama, gerçek zamanlı mesajlaşma, medya depolama ve canlı konum özellikleri henüz bağlı değildir. Service Worker yalnızca uygulama kabuğunu önbelleğe alır; çevrimdışı gönderi senkronizasyonu sağlamaz.
+Yerel gönderi ve yorum saklama yalnızca aynı cihaz ve tarayıcıda çalışır; kullanıcılar arasında senkronizasyon sağlamaz. Bu sürüm ön yüz prototipidir. Gerçek kullanıcı hesapları, sunucu tarafında veri saklama, grup sohbetleri, mesaj bildirimleri ve canlı konum özellikleri henüz tamamlanmamıştır. Service Worker yalnızca uygulama kabuğunu önbelleğe alır; çevrimdışı gönderi senkronizasyonu sağlamaz.
 
 ## Backend foundation (Supabase)
 - Initial PostgreSQL schema: `supabase/schema.sql`
