@@ -80,6 +80,11 @@ Deno.serve(async (req: Request) => {
         if (error) throw new Error(`Storage cleanup failed for ${bucket}: ${error.message}`);
       }
     }
+    // The profile table is populated by an Auth trigger but has no FK to auth.users.
+    // Delete it explicitly; its verified CASCADE relationships remove dependent social data.
+    const { error: profileDeleteError } = await admin.from("profiles").delete().eq("id", userId);
+    if (profileDeleteError) throw new Error(`Profile cleanup failed: ${profileDeleteError.message}`);
+
     const { error: deleteError } = await admin.auth.admin.deleteUser(userId);
     if (deleteError) throw new Error(`Account deletion failed: ${deleteError.message}`);
     return json({ success: true }, 200, origin);
