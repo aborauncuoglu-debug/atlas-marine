@@ -1,36 +1,31 @@
-# ATLAS pre-release checklist
+# ATLAS yayın öncesi kontrol listesi
 
-## Current prototype status
-- [x] Responsive social-feed shell
-- [x] Main navigation: Feed, Explore, Nearby, Messages, Profile
-- [x] Demo post creation in current browser session
-- [x] Demo like interaction
-- [x] PWA manifest and icon
-- [x] Basic service-worker app-shell cache
-- [x] GitHub Pages deployment workflow
+## Tamamlanan altyapı
+- [x] Mobil uyumlu sosyal ağ arayüzü ve ana gezinme
+- [x] PWA manifesti, ATLAS çapa ikonu ve uygulama kabuğu önbelleği
+- [x] GitHub Actions dağıtım doğrulaması (v41 başarılı)
+- [x] Supabase projesi ve 17 temel tablo
+- [x] 17 tabloda Row Level Security (RLS) etkin
+- [x] Yabancı anahtar indeksleri eklendi; performans danışmanında bu başlık temiz
+- [x] Kayıt/giriş/çıkış ve parola sıfırlama arayüzleri
+- [x] Profil, sosyal akış, hikâyeler, mesajlaşma, davet ve işletme rehberi için temel arayüz/veritabanı altyapısı
 
-## Required before inviting public users
-- [ ] Configure GitHub Pages deployment and verify HTTPS URL
-- [x] Add Supabase Auth frontend flows for signup, login, logout and password reset (requires project credentials and live testing)
-- [x] Prepare initial Supabase PostgreSQL schema and starter RLS policies (deployment and security review still required)
-- [ ] Create Supabase project, apply schema and verify server-side authorization
-- [ ] Persist posts, comments and follows on server
-- [x] Add profile editing and persistence against Supabase profiles table (requires live project testing)
-- [ ] Add secure photo/video storage and upload limits
-- [ ] Implement direct/group messaging and abuse reporting
-- [ ] Implement moderation, blocking, rate limits and spam controls
-- [ ] Add privacy policy, terms, community rules and contact channel
-- [ ] Add consent-based location and marina selection
-- [ ] Test Android/iOS browsers, accessibility, performance and security
-- [ ] Configure backups, monitoring and error reporting
+## Genel kullanıma açılmadan önce
+- [ ] Supabase Auth içinde sızdırılmış parola korumasını etkinleştir
+- [ ] İki ayrı gerçek hesapla kayıt, e-posta doğrulama, giriş ve parola sıfırlamayı uçtan uca test et
+- [ ] İki hesapla takip, gönderi, yorum, beğeni, engelleme, şikâyet ve gizli profil RLS testlerini tamamla
+- [ ] Fotoğraf/video yükleme, imzalı medya erişimi ve hikâyelerin 24 saat sonra sona ermesini test et
+- [ ] Birebir/grup mesajları ve bildirimleri gerçek hesaplarla test et
+- [ ] Türkiye ve Avrupa için kapsamlı, aranabilir marina/liman rehberini tamamla; kayıtları doğrula
+- [ ] Gizlilik politikası, kullanım koşulları, topluluk kuralları ve destek iletişim kanalını yayımla
+- [ ] Android/iOS cihazlarında kayıt ekranı, klavye, alt butonlar ve erişilebilirlik testlerini tamamla
+- [ ] Yedekleme, hata izleme ve kötüye kullanım/rate-limit kontrollerini doğrula
 
-## Latest engineering notes
-- Added conversation membership helper functions with security-definer checks.
-- Added browser-safe Supabase configuration template and email authentication UI; project URL/key still need to be supplied.
-- Added Supabase-backed profile editing for display name, username, bio, home area and selected marina.
-- Added user blocking and reporting tables with starter RLS policies.
-- New conversations automatically add their creator as a member.
-- Added Turkish Supabase setup guide (`SUPABASE_SETUP_TR.md`).
+## Sürüm notları
+- v41 dağıtım doğrulaması başarılı.
+- v42 için PWA önbellek anahtarı güncellendi.
+- Supabase performans danışmanında eksik yabancı anahtar indeksleri giderildi.
+- Sızdırılmış parola koruması, Supabase Dashboard Auth ayarından etkinleştirilmelidir; canlı ayar henüz doğrulanmadı.
 
-## Important
-The current repository is a front-end demonstration, not a production social network. Do not collect sensitive personal data or invite the public to rely on account, messaging, location or media features until the corresponding backend and safety controls are implemented and tested.
+## Yayın durumu
+ATLAS henüz herkese açık üretim ürünü olarak değerlendirilmemelidir. Arayüz ve önemli backend parçaları hazır olsa da gerçek kullanıcılarla uçtan uca güvenlik/işlev testleri ve marina verisinin kapsam kontrolü tamamlanmadan genel davet yapılmamalıdır.
