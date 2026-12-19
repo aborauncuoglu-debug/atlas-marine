@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#164b70">
   <meta name="description" content="ATLAS — Denizcilerin sosyal ağı. Denizden insanlarla tanış, keşfet ve paylaş.">
-  <link rel="manifest" href="./manifest.webmanifest?v=52">
-  <link rel="icon" type="image/svg+xml" href="./atlas-icon.svg?v=52">
+  <link rel="manifest" href="./manifest.webmanifest?v=53">
+  <link rel="icon" type="image/svg+xml" href="./atlas-icon.svg?v=53">
   <title>ATLAS — Denizcilerin Sosyal Ağı</title>
   <style>
     :root{--navy:#071c2b;--navy2:#0d2b3d;--blue:#087eaa;--cyan:#39c5d9;--ink:#102536;--muted:#6d8290;--paper:#f3f7f8;--line:#e1e9ed;--white:#fff;--gold:#f3b84b}
@@ -61,9 +61,9 @@
     @media(max-width:640px){.layout{max-width:680px;margin:8px auto;padding:0 10px}.stories{padding:8px 0 12px;margin-bottom:4px}.composer{margin-bottom:10px}.post{padding:12px;margin-bottom:10px}.post .seaimg{height:clamp(210px,68vw,360px)}}
 </style>
 </head>
-<body data-atlas-release="52">
-<section class="welcome-screen" id="welcome-screen" aria-label="ATLAS Denizcilerin Sosyal Ağı"><div class="welcome-inner"><img class="welcome-logo" src="./atlas-logo.svg?v=52" alt="ATLAS — Denizcilerin Sosyal Ağı"><div class="welcome-actions"><button class="welcome-signup" type="button" onclick="openAuth('signup')">Yeni Üye Ol</button><button class="welcome-login" type="button" onclick="openAuth('login')">Giriş Yap</button></div></div></section>
-<header class="top"><div class="brand"><img src="./atlas-icon.svg?v=52" alt="" class="brand-logo"> ATLAS</div><div class="top-actions"><button class="btn" id="auth-open" style="padding:8px 13px" onclick="openAuth()">Giriş yap</button><button class="iconbtn" aria-label="Bildirimler" title="Bildirimler" onclick="showView('notifications')">♧<span class="notification-count" id="notification-count" aria-live="polite"></span></button><button class="iconbtn" aria-label="Profil" onclick="showView('profile')">☻</button></div></header>
+<body data-atlas-release="53">
+<section class="welcome-screen" id="welcome-screen" aria-label="ATLAS Denizcilerin Sosyal Ağı"><div class="welcome-inner"><img class="welcome-logo" src="./atlas-logo.svg?v=53" alt="ATLAS — Denizcilerin Sosyal Ağı"><div class="welcome-actions"><button class="welcome-signup" type="button" onclick="openAuth('signup')">Yeni Üye Ol</button><button class="welcome-login" type="button" onclick="openAuth('login')">Giriş Yap</button></div></div></section>
+<header class="top"><div class="brand"><img src="./atlas-icon.svg?v=53" alt="" class="brand-logo"> ATLAS</div><div class="top-actions"><button class="btn" id="auth-open" style="padding:8px 13px" onclick="openAuth()">Giriş yap</button><button class="iconbtn" aria-label="Bildirimler" title="Bildirimler" onclick="showView('notifications')">♧<span class="notification-count" id="notification-count" aria-live="polite"></span></button><button class="iconbtn" aria-label="Profil" onclick="showView('profile')">☻</button></div></header>
 <div class="layout">
   <aside class="left"><div class="sidecard"><div class="nav" id="sidenav">
     <button class="active" data-view="feed"><span class="navico">⌂</span> Ana akış</button><button data-view="explore"><span class="navico">⌕</span> Keşfet</button><button data-view="saved"><span class="navico">▣</span> Kaydedilenler</button><button data-view="reels"><span class="navico">▶</span> Reels</button><button data-view="nearby"><span class="navico">◎</span> Yakınımda</button><button data-view="messages"><span class="navico">✉</span> Mesajlar</button><button data-view="profile"><span class="navico">☻</span> Profilim</button>
@@ -170,7 +170,7 @@
 if("serviceWorker" in navigator){
   window.addEventListener("load",async()=>{
     try{
-      const registration=await navigator.serviceWorker.register("./sw.js?v=52",{updateViaCache:"none"});
+      const registration=await navigator.serviceWorker.register("./sw.js?v=53",{updateViaCache:"none"});
       await registration.update();
       let reloaded=false;
       navigator.serviceWorker.addEventListener("controllerchange",()=>{
@@ -686,12 +686,32 @@ async function loginAtlas(){
  toast('ATLAS’a hoş geldin!');
 }
 async function signupAtlas(){
- if(!atlasClient){toast('Önce Supabase bağlantı bilgileri eklenmeli');return;}
- const email=document.getElementById('auth-email').value.trim(),password=document.getElementById('auth-password').value,name=document.getElementById('auth-name').value.trim()||'ATLAS Denizcisi';
- if(!email||password.length<8){authMessage('Geçerli e-posta ve en az 8 karakterli şifre gir.');return;}
- const inviteCode=new URLSearchParams(location.search).get('invite')?.trim().toUpperCase();const userMetadata={display_name:name};if(inviteCode&&/^[A-Z0-9]{8,16}$/.test(inviteCode))userMetadata.atlas_invite_code=inviteCode;
- const {data,error}=await atlasClient.auth.signUp({email,password,options:{data:userMetadata}});
- if(error){authMessage('Kayıt yapılamadı: '+error.message);return;}if(data.session){atlasSession=data.session;closeAuth();toast('Üyeliğin oluşturuldu. ATLAS’a hoş geldin!');}else{authMessage('Kayıt alındı. E-posta doğrulaması gerekiyorsa bağlantıya tıkla; ardından giriş ekranından devam et.');}
+  if(!atlasClient){toast('Hesap sistemi şu anda hazır değil.');return;}
+  const email=document.getElementById('auth-email').value.trim(),password=document.getElementById('auth-password').value,name=document.getElementById('auth-name').value.trim()||'ATLAS Denizcisi';
+  if(!email||password.length<8){authMessage('Geçerli e-posta ve en az 8 karakterli şifre gir.');return;}
+  const inviteCode=new URLSearchParams(location.search).get('invite')?.trim().toUpperCase();const userMetadata={display_name:name};if(inviteCode&&/^[A-Z0-9]{8,16}$/.test(inviteCode))userMetadata.atlas_invite_code=inviteCode;
+  const button=document.getElementById('auth-signup-button');if(button)button.disabled=true;
+  try{
+    const {data,error}=await atlasClient.auth.signUp({email,password,options:{data:userMetadata,emailRedirectTo:location.origin+location.pathname}});
+    if(error){
+      const code=error.code||error.name||'',message=(error.message||'').toLowerCase();
+      if(code==='over_email_send_rate_limit'||message.includes('email rate limit')){
+        authMessage('E-posta gönderim sınırına ulaşıldı. Şu anda doğrulama e-postası gönderilemedi. Lütfen bir süre bekleyip tekrar deneyin; art arda kayıt veya e-posta gönderme denemesi yapmayın.');
+      }else if(message.includes('already registered')||message.includes('already been registered')||message.includes('user already')){
+        authMessage('Bu e-posta ile bir üyelik zaten oluşturulmuş olabilir. Gelen kutunuzu ve Spam / Gereksiz klasörünü kontrol edin. Doğrulama e-postası geldiyse bağlantıya tıklayın; sonra Giriş Yap bölümünden oturum açın.');
+      }else{
+        authMessage('Kayıt tamamlanamadı: '+error.message);
+      }
+      return;
+    }
+    if(data.session){
+      atlasSession=data.session;closeAuth();toast('Üyeliğin oluşturuldu. ATLAS’a hoş geldin!');
+    }else{
+      authMessage('Üyelik başvurun alındı. ATLAS, e-posta adresine doğrulama bağlantısı gönderdi. Lütfen şimdi e-posta kutunu (gerekirse Spam / Gereksiz klasörünü) aç ve ATLAS mesajındaki “E-posta adresimi doğrula” bağlantısına tıkla. Doğruladıktan sonra bu ekrandan giriş yapabilirsin.');
+    }
+  }catch(error){
+    authMessage('Kayıt sırasında bağlantı hatası oluştu. İnternet bağlantını kontrol edip biraz sonra tekrar dene.');
+  }finally{if(button)button.disabled=false;}
 }
 async function resetAtlasPassword(){
  if(!atlasClient){toast('Önce Supabase bağlantı bilgileri eklenmeli');return;}
