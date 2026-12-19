@@ -10,6 +10,11 @@
   "background_color": "#164b70",
   "theme_color": "#164b70",
   "icons": [
-    { "src": "./atlas-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    {
+      "src": "./atlas-icon.svg?v=50",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
   ]
 }
