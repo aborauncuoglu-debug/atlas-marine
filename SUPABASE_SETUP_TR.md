@@ -24,7 +24,7 @@ Bu iki değeri yalnızca istemci tarafında kullan. service_role/secret key'i as
 ## 5. Engelleme ve şikâyet altyapısı
 1. `supabase/schema.sql` çalıştıktan sonra `supabase/moderation.sql` dosyasının tamamını SQL Editor'de çalıştır.
 2. Table Editor'de `user_blocks` ve `reports` tablolarının oluştuğunu doğrula.
-3. Bu aşama veritabanı tablolarını ve temel RLS kurallarını hazırlar; uygulama içi şikâyet ekranı, yönetici inceleme paneli ve engellenen kullanıcıların akış/mesaj görünürlüğünden filtrelenmesi ayrıca geliştirilmelidir.
+3. Bu aşamada ATLAS akışında sunucuya kaydedilmiş gönderiler için **Bildir** ve **Engelle** kontrolleri bulunur. Bildirimler `reports` tablosuna kaydedilir; engellenen kullanıcıların gönderileri oturum açmış kullanıcının akışından filtrelenir. Yönetici inceleme paneli, mesajlarda engelleme filtresi ve gelişmiş moderasyon araçları henüz tamamlanmamıştır. Engelleme özelliğinin akış filtresi istemci tarafındadır; yayına çıkmadan önce sunucu tarafı görünürlük politikalarıyla güçlendirilmelidir.
 
 ## 6. ATLAS uygulamasını aç ve test et
 1. GitHub Pages üzerinden yayınlanan ATLAS adresini aç.
