@@ -2,6 +2,15 @@
 
 > **TASLAK / İÇ KULLANIM.** Bu belge yayımlanacak gizlilik politikası veya hukuki görüş değildir. Gerçek veri akışları, veri sorumlusu kimliği, saklama süreleri ve tedarikçi sözleşmeleri doğrulanmadan kullanıcıya sunulamaz. Yayın öncesinde KVKK ve gerekiyorsa GDPR konusunda çalışan hukukçu incelemelidir.
 
+## İşletme / veri sorumlusu bilgisi — kullanıcı beyanı
+- İşletme sahibinin adı: Ahmet Bora Uncuoğlu.
+- İşletme türü: şahıs işletmesi.
+- Kullanılan işletme adı: Afina.
+- **Geçici çalışma tanımı:** “Ahmet Bora Uncuoğlu — Afina (şahıs işletmesi)”.
+- [ ] Bu ifade resmî ticari unvan olarak kullanılmadan önce güncel vergi levhası veya ilgili resmî kayıt üzerinden tam unvan doğrulanmalı.
+- [ ] İşletmenin tebligata elverişli iş adresi ve ATLAS için kullanılacak destek/başvuru e-posta adresi belirlenmeli.
+- [ ] Vergi kimlik numarası gibi hassas işletme bilgileri sohbet üzerinden paylaşılmamalı; gerekli belgeler güvenli kanaldan muhasebeci/hukukçu ile teyit edilmeli.
+
 ## Mevcut teknik gözlemler
 - Supabase projesinde 17 public tablo var ve hepsinde RLS etkin.
 - avatars ve post-media bucket'ları public; story-media private. Kullanıcıya public medya içeriğinin erişim niteliği açıkça anlatılmalı.
