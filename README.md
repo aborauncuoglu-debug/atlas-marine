@@ -17,6 +17,7 @@ ATLAS, denizcileri, tekne sahiplerini ve deniz tutkunlarını bir araya getirmey
 - PWA manifesti, uygulama ikonu ve çevrimdışı uygulama kabuğu
 
 ## Dosyalar
+- `supabase/storage.sql`: Gönderi fotoğraf/video bucket'ı ve güvenli yükleme politikaları
 - `index.html`: Uygulama arayüzü ve istemci etkileşimleri
 - `manifest.webmanifest`: Ana ekrana eklenebilir uygulama tanımı
 - `sw.js`: Temel statik dosya önbelleği
@@ -30,7 +31,7 @@ GitHub Pages gibi HTTPS sağlayan statik bir barındırma üzerinde yayınlandı
 
 ## Geliştirme durumu
 - E-posta kayıt/giriş, parola sıfırlama ve profil düzenleme arayüzü hazır.
-- Supabase bağlantı ayarları `supabase-config.js` içinde; gerçek üyelik ve sosyal özelliklerin çalışması için `supabase/schema.sql` dosyasının Supabase SQL Editor'de başarıyla uygulanması gerekir.
+- Supabase bağlantı ayarları `supabase-config.js` içinde; gerçek üyelik ve sosyal özelliklerin çalışması için `supabase/schema.sql`, `supabase/moderation.sql` ve `supabase/storage.sql` dosyalarının Supabase SQL Editor'de başarıyla uygulanması gerekir.
 - Sunucu akışı, gönderi oluşturma, beğeni ve yorum işlemleri Supabase istemcisine bağlandı. Veritabanı kurulmadıysa demo/yerel deneyim devam eder.
 - GitHub Actions, uygulama dosyalarını ve satır içi JavaScript sözdizimini doğrular.
 
@@ -45,6 +46,7 @@ GitHub Pages gibi HTTPS sağlayan statik bir barındırma üzerinde yayınlandı
 Yerel gönderi ve yorum saklama yalnızca aynı cihaz ve tarayıcıda çalışır; kullanıcılar arasında senkronizasyon sağlamaz. Bu sürüm ön yüz prototipidir. Gerçek kullanıcı hesapları, sunucu tarafında veri saklama, grup sohbetleri, mesaj bildirimleri ve canlı konum özellikleri henüz tamamlanmamıştır. Service Worker yalnızca uygulama kabuğunu önbelleğe alır; çevrimdışı gönderi senkronizasyonu sağlamaz.
 
 ## Backend foundation (Supabase)
+- Public post-media bucket setup and owner-folder upload/update/delete policies: `supabase/storage.sql`.
 - Initial PostgreSQL schema: `supabase/schema.sql`
 - Includes profiles, posts, follows, likes, comments, conversations, messages and notifications.
 - Row Level Security is enabled with starter policies.
