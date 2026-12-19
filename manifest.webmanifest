@@ -7,8 +7,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f3f7f8",
-  "theme_color": "#071c2b",
+  "background_color": "#164b70",
+  "theme_color": "#164b70",
   "icons": [
     { "src": "./atlas-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
   ]
