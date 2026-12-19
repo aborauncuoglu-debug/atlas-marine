@@ -49,11 +49,12 @@
     <section class="view" id="explore"><h2 class="viewtitle">Keşfet</h2><div class="card post"><h3>Denizcilik dünyasını keşfet</h3><p>Yelken, tekne yaşamı, marinalar ve deniz rotalarıyla ilgili topluluk içerikleri burada keşfedilecek.</p><div class="interest"><span>#Yelken</span><span>#Kaş</span><span>#TekneYaşamı</span><span>#Marinalar</span><span>#Denizcilik</span></div></div></section>
     <section class="view" id="nearby"><h2 class="viewtitle">Yakınımda</h2><div class="card post"><h3>Denizciler ve noktalar</h3><p>Varsayılan keşif alanı 25 km. Konumun herkese canlı gösterilmez; seçtiğin marina veya bölge üzerinden görünür olursun.</p><div class="seaimg">⚓</div><p style="color:#6d8290;font-size:13px">Yakındaki denizciler ve marina bilgileri, konum izni ve harita servisi bağlandığında gösterilecek.</p></div></section>
     <section class="view" id="messages"><h2 class="viewtitle">Mesajlar</h2><div class="card empty">Henüz mesajın yok.<br><small>ATLAS'ta tanıştığın denizcilerle burada sohbet edebileceksin.</small></div></section>
-    <section class="view" id="profile"><h2 class="viewtitle">Profilim</h2><div class="card post"><div class="posthead"><div class="avatar" style="width:60px;height:60px;font-size:20px">A</div><div class="postmeta"><strong>ATLAS Denizcisi</strong><small>Deniz tutkunu · Türkiye</small></div></div><p>Denizle ilgili ilgi alanlarını seç ve topluluğa kendini tanıt.</p><div class="interest"><span>Yelken</span><span>Tekne yaşamı</span><span>Marinalar</span><span>Denizcilik teknolojileri</span><span>Seyahat ve keşif</span><span>Motoryat</span><span>Tekne bakımı</span></div><p style="font-size:12px;color:#82939c">Profil düzenleme ve fotoğraf ekleme sonraki geliştirme adımında.</p></div></section>
+    <section class="view" id="profile"><h2 class="viewtitle">Profilim</h2><div class="card post"><div class="posthead"><div class="avatar" style="width:60px;height:60px;font-size:20px">A</div><div class="postmeta"><strong>ATLAS Denizcisi</strong><small>Deniz tutkunu · Türkiye</small></div></div><p>Denizle ilgili ilgi alanlarını seç ve topluluğa kendini tanıt.</p><div class="interest"><span>Yelken</span><span>Tekne yaşamı</span><span>Marinalar</span><span>Denizcilik teknolojileri</span><span>Seyahat ve keşif</span><span>Motoryat</span><span>Tekne bakımı</span></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn" onclick="openProfileEditor()">Profili düzenle</button><button class="btn secondary" onclick="openAuth()">Hesap ayarları</button></div><p id="profile-save-status" style="font-size:12px;color:#82939c">Profilini düzenlemek için giriş yap.</p></div></section>
   </main>
   <aside class="right"><div class="sidecard"><div class="righttitle">Öne çıkan ilgi alanları</div><div class="interest"><span>Yelken</span><span>Marinalar</span><span>Tekne yaşamı</span><span>Rotalar</span><span>Bakım</span></div></div><div class="sidecard" style="margin-top:14px"><div class="righttitle">ATLAS'ta keşfet</div><div class="suggest"><div class="avatar">⚓</div><div><strong>Kaş Marina</strong><small>Marina ve buluşma noktası</small></div></div><div class="suggest"><div class="avatar">⛵</div><div><strong>Yelken topluluğu</strong><small>Denizciler bir arada</small></div></div></div></aside>
 </div>
 <nav class="mobile-nav" id="mobilenav"><button class="active" data-view="feed"><span>⌂</span>Ana akış</button><button data-view="explore"><span>⌕</span>Keşfet</button><button data-view="nearby"><span>◎</span>Yakınımda</button><button data-view="messages"><span>✉</span>Mesajlar</button><button data-view="profile"><span>☻</span>Profil</button></nav>
+<div class="modalback" id="profile-modal"><div class="modal"><h2>Profilini düzenle</h2><p style="color:#6d8290;font-size:13px">Bilgilerin ATLAS profilinde gösterilir.</p><label style="display:block;font-size:13px;margin:10px 0 4px">Görünen ad</label><input id="profile-display-name" maxlength="60" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:11px"><label style="display:block;font-size:13px;margin:10px 0 4px">Kullanıcı adı</label><input id="profile-username" maxlength="24" placeholder="ornek.denizci" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:11px"><label style="display:block;font-size:13px;margin:10px 0 4px">Hakkımda</label><textarea id="profile-bio" maxlength="500" rows="4" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:11px"></textarea><label style="display:block;font-size:13px;margin:10px 0 4px">Yaşadığım bölge</label><input id="profile-area" maxlength="100" placeholder="Örn. Kaş / Antalya" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:11px"><label style="display:block;font-size:13px;margin:10px 0 4px">Marinam / bulunduğum liman</label><input id="profile-marina" maxlength="100" placeholder="Marina veya bölge" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:11px"><div class="modalrow"><button class="btn secondary" onclick="closeProfileEditor()">Vazgeç</button><button class="btn" onclick="saveAtlasProfile()">Kaydet</button></div></div></div>
 <div class="modalback" id="auth-modal"><div class="modal"><h2>ATLAS hesabın</h2><p id="auth-status" style="color:#6d8290;font-size:13px">Giriş yap veya yeni hesap oluştur.</p><label style="display:block;font-size:13px;margin:10px 0 4px">E-posta</label><input id="auth-email" type="email" autocomplete="email" placeholder="ornek@eposta.com" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:11px"><label style="display:block;font-size:13px;margin:10px 0 4px">Şifre</label><input id="auth-password" type="password" autocomplete="current-password" minlength="8" placeholder="En az 8 karakter" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:11px"><label style="display:block;font-size:13px;margin:10px 0 4px">Görünen ad (kayıt için)</label><input id="auth-name" type="text" autocomplete="name" placeholder="ATLAS Denizcisi" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:11px"><div class="modalrow" style="justify-content:space-between;flex-wrap:wrap"><button class="btn secondary" onclick="resetAtlasPassword()">Şifremi unuttum</button><div style="display:flex;gap:8px"><button class="btn secondary" onclick="closeAuth()">Kapat</button><button class="btn" onclick="loginAtlas()">Giriş</button><button class="btn" onclick="signupAtlas()">Kayıt ol</button></div></div><button id="auth-logout" class="btn secondary" style="display:none;margin-top:12px" onclick="logoutAtlas()">Çıkış yap</button></div></div>
 <div class="modalback" id="composer"><div class="modal"><h2>Yeni paylaşım</h2><textarea id="posttext" placeholder="Denizden neler paylaşmak istersin?"></textarea><label for="postcategory" style="display:block;margin-top:10px;font-size:13px;color:#607582">Kategori</label><select id="postcategory" style="width:100%;margin-top:5px;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff"><option>Yelken</option><option>Tekne yaşamı</option><option>Seyahat</option><option>Marinalar</option><option>Tekne bakımı</option><option>Denizcilik teknolojileri</option></select><div class="modalrow"><button class="btn secondary" onclick="closeComposer()">Vazgeç</button><button class="btn" onclick="publishPost()">Paylaş</button></div></div></div><div class="toast" id="toast"></div>
 <script>
@@ -83,7 +84,42 @@
 <script src="./supabase-config.js"></script>
 <script>
 let atlasClient=null, atlasSession=null;
-function openAuth(){document.getElementById('auth-modal').classList.add('open');}
+
+function openProfileEditor(){
+ if(!atlasClient||!atlasSession){toast('Profilini düzenlemek için önce giriş yap');openAuth();return;}
+ document.getElementById('profile-modal').classList.add('open');loadAtlasProfile();
+}
+function closeProfileEditor(){document.getElementById('profile-modal').classList.remove('open');}
+async function loadAtlasProfile(){
+ if(!atlasClient||!atlasSession)return;
+ const {data,error}=await atlasClient.from('profiles').select('display_name,username,bio,home_area,selected_marina').eq('id',atlasSession.user.id).maybeSingle();
+ if(error){document.getElementById('profile-save-status').textContent='Profil okunamadı: '+error.message;return;}
+ const p=data||{};
+ document.getElementById('profile-display-name').value=p.display_name||atlasSession.user.user_metadata?.display_name||'ATLAS Denizcisi';
+ document.getElementById('profile-username').value=p.username||'';
+ document.getElementById('profile-bio').value=p.bio||'';
+ document.getElementById('profile-area').value=p.home_area||'';
+ document.getElementById('profile-marina').value=p.selected_marina||'';
+}
+async function saveAtlasProfile(){
+ if(!atlasClient||!atlasSession){toast('Önce giriş yapmalısın');return;}
+ const display_name=document.getElementById('profile-display-name').value.trim();
+ const username=document.getElementById('profile-username').value.trim();
+ const bio=document.getElementById('profile-bio').value.trim();
+ const home_area=document.getElementById('profile-area').value.trim();
+ const selected_marina=document.getElementById('profile-marina').value.trim();
+ if(!display_name){toast('Görünen ad boş olamaz');return;}
+ if(username&&!/^[a-zA-Z0-9_.]{3,24}$/.test(username)){toast('Kullanıcı adı 3-24 karakter olmalı; harf, rakam, nokta ve alt çizgi kullan');return;}
+ const {data,error}=await atlasClient.from('profiles').update({display_name,username:username||null,bio,home_area:home_area||null,selected_marina:selected_marina||null,updated_at:new Date().toISOString()}).eq('id',atlasSession.user.id).select().maybeSingle();
+ if(error){toast(error.code==='23505'?'Bu kullanıcı adı kullanımda.':'Profil kaydedilemedi: '+error.message);return;}
+ if(!data){toast('Profil kaydedilemedi. Veritabanı şemasının uygulandığını kontrol et.');return;}
+ document.querySelector('#profile .postmeta strong').textContent=display_name;
+ document.querySelector('#profile .postmeta small').textContent=[home_area,selected_marina].filter(Boolean).join(' · ')||'ATLAS Denizcisi';
+ const p=document.querySelector('#profile .card.post > p');if(p)p.textContent=bio||'Denizle ilgili ilgi alanlarını seç ve topluluğa kendini tanıt.';
+ document.getElementById('profile-save-status').textContent='Profilin sunucuya kaydedildi.';
+ closeProfileEditor();toast('Profilin kaydedildi');
+}
+\nfunction openAuth(){document.getElementById('auth-modal').classList.add('open');}
 function closeAuth(){document.getElementById('auth-modal').classList.remove('open');}
 function authMessage(message){document.getElementById('auth-status').textContent=message;}
 function initAtlasAuth(){
@@ -91,8 +127,8 @@ function initAtlasAuth(){
  if(!cfg.url||!cfg.anonKey||!window.supabase){authMessage('Hesap sistemi hazır. Supabase proje URL ve anon/publishable key bilgileri henüz eklenmedi.');return;}
  try{
   atlasClient=window.supabase.createClient(cfg.url,cfg.anonKey);
-  atlasClient.auth.getSession().then(({data,error})=>{if(error)throw error;atlasSession=data.session;renderAtlasAuth();});
-  atlasClient.auth.onAuthStateChange((_event,session)=>{atlasSession=session;renderAtlasAuth();});
+  atlasClient.auth.getSession().then(({data,error})=>{if(error)throw error;atlasSession=data.session;renderAtlasAuth();if(atlasSession)loadAtlasProfile();});
+  atlasClient.auth.onAuthStateChange((_event,session)=>{atlasSession=session;renderAtlasAuth();if(atlasSession)loadAtlasProfile();});
  }catch(error){authMessage('Supabase bağlantısı başlatılamadı: '+error.message);}
 }
 function renderAtlasAuth(){
