@@ -74,8 +74,14 @@ SQL dosyasını GitHub'dan açarken tarayıcının sayfa çevirisini kapat. SQL 
 
 
 ## 12. Denizcilik ve yerel işletme rehberi
-1. Önceki migration'lar tamamlandıktan sonra `supabase/migrations/20261219_business_directory.sql` dosyasını SQL Editor'de çalıştır.
+1. Önceki migration'lar tamamlandıktan sonra `supabase/migrations/20261219_business_directory.sql` dosyasını SQL Editor'de çalıştır. Ardından `20261219_function_privileges_and_story_block_guard.sql` ve `20261219_move_atlas_security_helpers_to_private_schema.sql` dosyalarını sırayla uygula.
 2. Yakınımda ekranında marina, tekne servisi/bakım, yakıt, tekne ekipmanı, restoran/kafe ve deniz turizmi kategorileri görünür.
 3. Giriş yapmış üyeler işletme önerisi gönderebilir. Öneriler varsayılan olarak `pending` durumundadır ve herkese gösterilmez.
 4. Yönetici hesabı, `business_listings` tablosundaki `status` alanını `approved` veya `rejected` yaparak önerileri denetler. Yalnızca `approved` kayıtlar rehberde listelenir.
 5. Gerçek işletme bilgileri, adresler ve telefonlar doğrulanmadan rehbere eklenmemelidir. Bu sürüm harita/mesafe hesaplama servisine henüz bağlı değildir.
+
+
+## 13. Güncel ATLAS Supabase kurulum durumu
+ATLAS Supabase projesine temel şema ve tüm mevcut migration'lar bağlanıp uygulanmıştır. Projede 15 adet public tablo bulunur ve 15'inde de RLS aktiftir. `post-media`, `avatars` ve `story-media` bucket'ları oluşturulmuştur; mesajlar Realtime yayınına eklenmiştir. Güvenlik yardımcı fonksiyonları API'ye açık olmayan `private` şemasına taşınmış, anonim erişimleri kapatılmıştır.
+
+Canlı kullanıcı akışları henüz iki ayrı gerçek hesapla uçtan uca test edilmemiştir. Yayına almadan önce kayıt/e-posta doğrulama, profil gizliliği, takip isteği, engelleme, mesajlaşma, hikâye imzalı URL'leri ve işletme önerisi/onay akışları test edilmelidir.
