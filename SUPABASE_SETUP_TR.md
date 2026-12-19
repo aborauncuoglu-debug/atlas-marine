@@ -26,5 +26,12 @@ Frontend'e Supabase istemcisi eklenecek; kayıt/giriş, profil, gönderi akış�
 2. Table Editor'de `user_blocks` ve `reports` tablolarının oluştuğunu doğrula.
 3. Bu aşama veritabanı tablolarını ve temel RLS kurallarını hazırlar; uygulama içi şikâyet ekranı, yönetici inceleme paneli ve engellenen kullanıcıların akış/mesaj görünürlüğünden filtrelenmesi ayrıca geliştirilmelidir.
 
+## 5. ATLAS uygulamasına bağlantı bilgilerini gir
+1. GitHub deposunda kökteki `supabase-config.js` dosyasını aç.
+2. Edit (kalem) ile `url` alanına Project URL, `anonKey` alanına anon/publishable key değerini yaz.
+3. Commit changes ile kaydet. Bu dosya yalnızca tarayıcıda kullanılabilen public anahtarı içindir; service_role/secret key kesinlikle girilmemelidir.
+4. ATLAS sayfasını yenile. Sağ üstteki **Giriş yap** düğmesinden kayıt ve giriş ekranını aç.
+5. E-posta doğrulaması kullanacaksan Supabase Authentication → URL Configuration bölümünde yayın adresini Site URL / Redirect URLs listesine ekle.
+
 ## Güvenlik notu
 Şema başlangıç altyapısıdır. Yayın öncesi özel profil görünürlüğü, takip istekleri, engelleme/şikâyet, medya bucket politikaları, grup üyeliği ve bildirim üretimi için ek güvenlik incelemesi ve test gerekir.
