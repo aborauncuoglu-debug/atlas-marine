@@ -35,6 +35,7 @@ jobs:
           grep -q 'async function loadAtlasPosts' index.html
           grep -q 'async function toggleComments' index.html
           grep -q 'async function checkAtlasAdmin' index.html
+          grep -q 'atlas_profile_is_private' supabase/migrations/20261219_admin_privacy_controls.sql
           grep -q 'async function loadAtlasAdminPanel' index.html
           grep -q 'async function unfollowAtlasPerson' index.html
           ! grep -q "from('notifications').insert" index.html
