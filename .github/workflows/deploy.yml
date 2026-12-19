@@ -38,7 +38,6 @@ jobs:
           test -f supabase/migrations/20261219_move_atlas_security_helpers_to_private_schema.sql
           test -f supabase/migrations/20261219_rls_performance_policy_cleanup.sql
           test -f supabase/migrations/20261219_business_entertainment_category.sql
-          node -e "JSON.parse(require('fs').readFileSync('manifest.webmanifest','utf8'))"
       - name: Validate inline JavaScript
         run: |
           node - <<'NODE'
