@@ -147,8 +147,11 @@ async function loadAtlasPosts(){
  if(!atlasClient||!atlasSession)return;
  const {data,error}=await atlasClient.from('posts').select('id,author_id,body,category,media_url,media_type,created_at,profiles(display_name,username)').order('created_at',{ascending:false}).limit(30);
  if(error){console.warn('ATLAS server feed not ready:',error.message);return;}
+ const {data:blocks, error:blockError}=await atlasClient.from('user_blocks').select('blocked_id').eq('blocker_id',atlasSession.user.id);
+ if(blockError)console.warn('ATLAS block list unavailable:',blockError.message);
+ const blockedIds=new Set((blocks||[]).map(row=>row.blocked_id));
  document.querySelectorAll('#posts .post[data-server-post="true"]').forEach(node=>node.remove());
- for(const item of (data||[]).reverse()){
+ for(const item of (data||[]).filter(post=>!blockedIds.has(post.author_id)).reverse()){
   const p=renderLocalPost({id:item.id,text:item.body,category:item.category,media_url:item.media_url,media_type:item.media_type,date:new Date(item.created_at).toLocaleString('tr-TR'),author_name:item.profiles?.display_name||item.profiles?.username||'ATLAS Denizcisi'});
   p.dataset.serverPost='true';
   markPostSaved(p,!!(await atlasClient.from('saved_posts').select('post_id').eq('post_id',item.id).eq('user_id',atlasSession.user.id).maybeSingle()).data);
