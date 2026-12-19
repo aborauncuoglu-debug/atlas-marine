@@ -1,0 +1,64 @@
+# ATLAS — Hukuk ve gizlilik uyum çalışma dosyası
+
+> **TASLAK / İÇ KULLANIM.** Bu belge yayımlanacak gizlilik politikası veya hukuki görüş değildir. Gerçek veri akışları, veri sorumlusu kimliği, saklama süreleri ve tedarikçi sözleşmeleri doğrulanmadan kullanıcıya sunulamaz. Yayın öncesinde KVKK ve gerekiyorsa GDPR konusunda çalışan hukukçu incelemelidir.
+
+## Mevcut teknik gözlemler
+- Supabase projesinde 17 public tablo var ve hepsinde RLS etkin.
+- avatars ve post-media bucket'ları public; story-media private. Kullanıcıya public medya içeriğinin erişim niteliği açıkça anlatılmalı.
+- Supabase projesi EU Central bölgesinde. Türkiye'den kişisel verilerin bu altyapıya aktarımı KVKK m.9 kapsamında ayrıca değerlendirilmelidir. AB'de sunucu kullanılması tek başına hukuka uygun aktarım anlamına gelmez.
+- Kodda gönderi şikâyeti ve kullanıcı engelleme işlevleri mevcut.
+- İncelenen index.html içinde tamamlanmış, görünür hesap silme/veri talebi akışı veya gizlilik/kullanım koşulları bağlantıları tespit edilmedi.
+- Veri sorumlusu kimliği, adresi ve destek kanalı henüz doğrulanmadı.
+
+## Yayın öncesi uyum işleri
+
+### Veri sorumlusu ve envanter
+- [ ] Hizmeti işleten gerçek/tüzel kişinin tam adı/unvanı, adresi ve iletişim kanalı belirlenmeli.
+- [ ] KVKK başvuru kanalı ve başvuruların takibi kurulmalı.
+- [ ] VERBİS kayıt yükümlülüğü/istisnası işletmenin gerçek yapısına göre hukukçu tarafından belirlenmeli.
+- [ ] E-posta, profil, içerik, mesaj, medya, cihaz/oturum, davet, şikâyet ve konum tercihleri için veri envanteri hazırlanmalı.
+- [ ] Her veri işleme amacı için hukuki sebep, alıcı, saklama süresi ve varsa yurt dışı aktarım belirlenmeli.
+
+### Aydınlatma, rıza ve çerezler
+- [ ] Üyelik, medya, mesajlaşma, konum/keşif, davet ve pazarlama akışlarına uygun aydınlatma hazırlanmalı.
+- [ ] Aydınlatma ile açık rıza ayrı sunulmalı. Aydınlatma için “onay/rıza” alınmamalı.
+- [ ] Açık rıza yalnızca gerekli olduğu amaçlar için ayrı, isteğe bağlı ve önceden işaretlenmemiş olmalı.
+- [ ] Hizmet e-postaları pazarlama iletilerinden ayrılmalı; ticari ileti/İYS yükümlülükleri incelenmeli.
+- [ ] Çerez, SDK ve üçüncü taraf izleyiciler taranmalı; zorunlu olmayan izleyiciler varsa uygun tercih/izin mekanizması kurulmalı.
+
+### Kullanıcı hakları ve hesap silme
+- [ ] Uygulamada hesap silme talebi veya kolay erişilebilir bir başvuru yolu sunulmalı.
+- [ ] Silme; kimlik doğrulama, oturum kapatma, profil/içerik/medya/mesaj/davet ilişkileri ve yasal saklama istisnalarını kapsamalı.
+- [ ] Yedeklerden silme/imha takvimi ve kayıt prosedürü belirlenmeli.
+- [ ] Erişim, düzeltme, silme ve diğer ilgili kişi başvuruları için süreç kurulmalı.
+
+### Güvenlik ve moderasyon
+- [ ] RLS ve Storage erişimleri iki gerçek hesapla kullanıcılar arası test edilmeli.
+- [ ] Yönetici hesaplarında MFA ve asgari yetki uygulanmalı.
+- [ ] Şikâyet inceleme, acil bildirim, itiraz ve moderasyon süreci yazılı hâle getirilmeli.
+- [ ] Taciz, tehdit, sahte hesap, telif ihlali ve hukuka aykırı içerik bildirim prosedürleri hazırlanmalı.
+- [ ] Veri ihlali müdahale, yedekleme ve bildirim sorumluları belirlenmeli.
+
+### Tedarikçiler ve sınır ötesi aktarım
+- [ ] Supabase, e-posta, barındırma, analitik ve hata izleme sağlayıcılarının sözleşmeleri/alt işleyenleri incelenmeli.
+- [ ] EU Central veri konumu için KVKK m.9 kapsamındaki geçerli aktarım mekanizması hukukçu tarafından belirlenmeli.
+- [ ] AB/AEA kullanıcıları hedeflenir veya izlenirse GDPR kapsamı ve ek yükümlülükler incelenmeli.
+
+## Hazırlanacak ayrı belgeler
+1. KVKK aydınlatma metni (gerçek veri işleme faaliyetlerine göre).
+2. Gizlilik politikası.
+3. Kullanım koşulları ve üyelik sözleşmesi.
+4. Topluluk kuralları ve şikâyet/moderasyon politikası.
+5. Çerez bildirimi ve tercih ekranı (kullanılıyorsa).
+6. Saklama-imha prosedürü ve veri ihlali müdahale prosedürü.
+
+Bu belgeler işletmenin kimliği, gerçek veri akışları ve tedarikçi anlaşmaları doğrulanmadan kesin ifadelerle yayımlanmamalıdır.
+
+## Resmî kaynaklar
+- 6698 sayılı KVKK: https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6698.htm
+- KVKK Aydınlatma yükümlülüğü: https://www.kvkk.gov.tr/Icerik/2033/Aydinlatma-Yukumlulugu-
+- KVKK 18.02.2026 tarihli 2026/347 sayılı ilke kararı duyurusu: https://www.kvkk.gov.tr/Icerik/8710/veri-sorumlulari-tarafindan-acik-riza-ve-aydinlatma-metinlerinin-ayri-ayri-duzenlenmesi-gerektigi-hakkinda-kisisel-verileri-koruma-kurulunun-18-02-2026-tarihli-ve-2026-347-sayili-ilke-kararina-iliskin-kamuoyu-duyurusu
+- KVKK silme/yok etme/anonimleştirme: https://www.kvkk.gov.tr/Icerik/2038/kisisel-verilerin-silinmesi-yok-edilmesi-veya-anonim-hale-getirilmesi
+
+## Yayın kararı
+Bu kritik maddeler, hukukçu incelemesi ve gerçek kullanıcılarla teknik testler bitmeden ATLAS “mevzuata tamamen uygundur” şeklinde tanıtılmamalı ve geniş kitleye açılmamalıdır. Bu dosya hukuki uygunluk garantisi değildir.
