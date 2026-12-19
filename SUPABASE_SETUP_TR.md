@@ -26,10 +26,11 @@ Bu iki değeri yalnızca istemci tarafında kullan. service_role/secret key'i as
 2. Table Editor'de `user_blocks` ve `reports` tablolarının oluştuğunu doğrula.
 3. Bu aşamada ATLAS akışında sunucuya kaydedilmiş gönderiler için **Bildir** ve **Engelle** kontrolleri bulunur. Bildirimler `reports` tablosuna kaydedilir; engellenen kullanıcıların gönderileri oturum açmış kullanıcının akışından filtrelenir. Yönetici inceleme paneli ve gelişmiş moderasyon araçları henüz tamamlanmamıştır. Engelleme, akış ve mesaj erişiminde veritabanı RLS politikalarıyla da uygulanır.
 
-## 6. Fotoğraf/video depolamayı etkinleştir
+## 6. Fotoğraf/video ve profil fotoğrafı depolamayı etkinleştir
 1. `supabase/storage.sql` dosyasının tamamını SQL Editor'e yapıştırıp Run ile çalıştır.
 2. Storage bölümünde `post-media` adlı bucket'ın oluştuğunu doğrula. Bucket medya görüntüleme için herkese açıktır; yükleme, güncelleme ve silme yalnızca oturum açmış kullanıcının kendi kullanıcı klasörüyle sınırlandırılır.
 3. Gönderi oluştururken JPEG, PNG, WebP, GIF, MP4, WebM veya MOV dosyası seçilebilir. Dosya sınırı 20 MB'dır.
+4. Aynı SQL dosyası `avatars` bucket'ını da kurar. Profil düzenleme ekranından JPG, PNG veya WebP formatında, en fazla 5 MB profil fotoğrafı yüklenebilir.
 
 ## 7. ATLAS uygulamasını aç ve test et
 1. GitHub Pages üzerinden yayınlanan ATLAS adresini aç.
