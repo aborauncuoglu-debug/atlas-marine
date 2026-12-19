@@ -17,8 +17,8 @@ Bu rehber, ATLAS prototipini gerçek kullanıcı hesapları ve sunucu verisiyle 
 Supabase Project Settings → API bölümünden Project URL ve anon/publishable key değerlerini al.
 Bu iki değeri yalnızca istemci tarafında kullan. service_role/secret key'i asla tarayıcıya, mobil uygulamaya veya GitHub'a koyma.
 
-## 4. Sonraki bağlantı adımı
-Frontend'e Supabase istemcisi eklenecek; kayıt/giriş, profil, gönderi akışı ve medya depolama sırayla bağlanacak. Gerçek hesap ve veri akışı test edilmeden uygulamayı halka açık sosyal ağ olarak duyurma.
+## 4. ATLAS istemci bağlantısı
+`supabase-config.js` dosyasına proje URL'si ve public publishable key eklenmiştir. ATLAS arayüzünde e-posta ile kayıt, giriş, çıkış, parola sıfırlama ve profil düzenleme akışları hazırlanmıştır. Veritabanı şeması SQL Editor'de başarıyla çalıştırılmadan bu özellikler canlı olarak doğrulanamaz.
 
 
 ## 5. Engelleme ve şikâyet altyapısı
@@ -26,12 +26,15 @@ Frontend'e Supabase istemcisi eklenecek; kayıt/giriş, profil, gönderi akış�
 2. Table Editor'de `user_blocks` ve `reports` tablolarının oluştuğunu doğrula.
 3. Bu aşama veritabanı tablolarını ve temel RLS kurallarını hazırlar; uygulama içi şikâyet ekranı, yönetici inceleme paneli ve engellenen kullanıcıların akış/mesaj görünürlüğünden filtrelenmesi ayrıca geliştirilmelidir.
 
-## 5. ATLAS uygulamasına bağlantı bilgilerini gir
-1. GitHub deposunda kökteki `supabase-config.js` dosyasını aç.
-2. Edit (kalem) ile `url` alanına Project URL, `anonKey` alanına anon/publishable key değerini yaz.
-3. Commit changes ile kaydet. Bu dosya yalnızca tarayıcıda kullanılabilen public anahtarı içindir; service_role/secret key kesinlikle girilmemelidir.
-4. ATLAS sayfasını yenile. Sağ üstteki **Giriş yap** düğmesinden kayıt ve giriş ekranını aç.
-5. E-posta doğrulaması kullanacaksan Supabase Authentication → URL Configuration bölümünde yayın adresini Site URL / Redirect URLs listesine ekle.
+## 6. ATLAS uygulamasını aç ve test et
+1. GitHub Pages üzerinden yayınlanan ATLAS adresini aç.
+2. Sağ üstteki **Giriş yap** düğmesinden kayıt ve giriş ekranını aç.
+3. E-posta doğrulaması kullanacaksan Supabase Authentication → URL Configuration bölümünde yayın adresini Site URL / Redirect URLs listesine ekle.
+4. SQL şeması kurulup test edilene kadar kayıt ve profil işlemlerini canlı kullanım için değerlendirme.
 
 ## Güvenlik notu
 Şema başlangıç altyapısıdır. Yayın öncesi özel profil görünürlüğü, takip istekleri, engelleme/şikâyet, medya bucket politikaları, grup üyeliği ve bildirim üretimi için ek güvenlik incelemesi ve test gerekir.
+
+
+## Mobil tarayıcı notu
+SQL dosyasını GitHub'dan açarken tarayıcının sayfa çevirisini kapat. SQL kodu çevrilirse `CREATE`, `TABLE`, `IF NOT EXISTS` gibi anahtar kelimeler bozulur ve PostgreSQL sözdizimi hatası verir. Supabase SQL Editor'de kodun İngilizce/orijinal hali görünmelidir. SQL'i çalıştırmadan önce editörde tam dosyanın bulunduğunu kontrol et.
