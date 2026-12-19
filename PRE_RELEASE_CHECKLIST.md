@@ -21,6 +21,14 @@
 - [ ] Android/iOS cihazlarında kayıt ekranı, klavye, alt butonlar ve erişilebilirlik testlerini tamamla
 - [ ] Yedekleme, hata izleme ve kötüye kullanım/rate-limit kontrollerini doğrula
 
+## Hukuk ve KVKK uyum kapısı
+- [ ] LEGAL_COMPLIANCE_TR.md içindeki veri envanteri, veri sorumlusu kimliği ve hukuki inceleme tamamlanmalı
+- [ ] Hesap silme ve ilgili kişi başvuru akışı gerçek veriler üzerinde test edilmeli
+- [ ] Supabase EU Central konumu için yurt dışına veri aktarım mekanizması hukukçu tarafından doğrulanmalı
+- [ ] Aydınlatma metni ve açık rıza ayrı tasarlanmalı; pazarlama izinleri ve çerez tercihleri ayrıca ele alınmalı
+- [ ] Gizlilik, kullanım koşulları, topluluk kuralları ve destek iletişim bilgileri doğrulanıp yayımlanmalı
+- [ ] KVKK/GDPR kapsamı ve VERBİS yükümlülüğü hukukçu tarafından değerlendirilmelidir
+
 ## Sürüm notları
 - v41 dağıtım doğrulaması başarılı.
 - v42 için PWA önbellek anahtarı güncellendi.
