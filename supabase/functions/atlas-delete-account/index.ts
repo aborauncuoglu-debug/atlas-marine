@@ -62,6 +62,8 @@ Deno.serve(async (req: Request) => {
   });
   const { data: userData, error: userError } = await userClient.auth.getUser(token);
   if (userError || !userData.user) return json({ error: "Invalid session" }, 401, origin);
+  const lastSignInAt = userData.user.last_sign_in_at ? Date.parse(userData.user.last_sign_in_at) : 0;
+  if (!lastSignInAt || Date.now() - lastSignInAt > 10 * 60 * 1000) return json({ error: "Please reauthenticate before deleting your account" }, 403, origin);
 
   let body: { confirmation?: string };
   try { body = await req.json(); } catch { return json({ error: "Invalid request body" }, 400, origin); }
