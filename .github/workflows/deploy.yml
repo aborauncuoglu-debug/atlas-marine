@@ -65,7 +65,6 @@ jobs:
           grep -q 'name="atlas-interest"' index.html
           grep -q 'id="profile-private"' index.html
           grep -q 'interests,is_private,updated_at' index.html
-          grep -q 'interests,updated_at' index.html
           grep -q 'async function unfollowAtlasPerson' index.html
           ! grep -q "from('notifications').insert" index.html
       - name: Validate inline JavaScript
