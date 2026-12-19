@@ -38,6 +38,11 @@ jobs:
           grep -q 'async function loadAtlasStories' index.html
           grep -q 'async function loadAtlasReels' index.html
           grep -q 'async function renderAtlasGroupControls' index.html
+          grep -q 'Grup adını kaydet' index.html
+          grep -q 'Kullanıcıları bul' index.html
+          grep -q 'async function loadAtlasConversations' index.html
+          ! grep -q 'async async function' index.html
+          grep -q 'atlas-shell-v29' sw.js
           grep -q "data-view=\"reels\"" index.html
           grep -q 'async function publishAtlasStory' index.html
           grep -q "from('story-media')" index.html
