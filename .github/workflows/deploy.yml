@@ -49,7 +49,7 @@ jobs:
           grep -q 'Kullanıcıları bul' index.html
           grep -q 'async function loadAtlasConversations' index.html
           ! grep -q 'async async function' index.html
-          grep -q 'atlas-shell-v32' sw.js
+          grep -q 'atlas-shell-v33' sw.js
           grep -q "data-view=\"reels\"" index.html
           grep -q 'async function publishAtlasStory' index.html
           grep -q "from('story-media')" index.html
@@ -63,6 +63,8 @@ jobs:
           grep -q 'async function createAtlasInvite' index.html
           grep -q 'async function loadAtlasInvites' index.html
           grep -q 'name="atlas-interest"' index.html
+          grep -q 'id="profile-private"' index.html
+          grep -q 'interests,is_private,updated_at' index.html
           grep -q 'interests,updated_at' index.html
           grep -q 'async function unfollowAtlasPerson' index.html
           ! grep -q "from('notifications').insert" index.html
