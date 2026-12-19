@@ -5,8 +5,9 @@ ATLAS, denizcileri, tekne sahiplerini ve deniz tutkunlarını bir araya getirmey
 ## Mevcut prototip
 - Mobil uyumlu sosyal akış ve örnek gönderiler
 - Gönderi oluşturma, kategori seçimi ve kategori filtreleme
-- Beğeni etkileşimi; son 50 yerel gönderiyi aynı cihaz/tarayıcıda saklama
-- Yerel yorumlar ve Web Share API / pano üzerinden paylaşım
+- Beğeni etkileşimi; giriş yapılmış ve veritabanı kurulmuş hesaplarda beğenileri Supabase'e kaydetme
+- Yorum arayüzü; sunucu gönderilerinde Supabase'e kaydetme, yerel örneklerde cihaz içi saklama
+- Son 50 yerel gönderiyi aynı cihaz/tarayıcıda saklama ve Web Share API / pano üzerinden paylaşım
 - Keşfet, Yakınımda, Mesajlar ve Profil ekranları
 - Denizcilik ilgi alanları
 - 25 km varsayılan keşif mesafesi yaklaşımı
@@ -25,14 +26,18 @@ Basit prototip `index.html` dosyasıyla açılabilir. PWA ve Service Worker öze
 ## Yayınlama
 GitHub Pages gibi HTTPS sağlayan statik bir barındırma üzerinde yayınlandığında tarayıcı destekliyorsa ana ekrana ekleme ve önbellek özellikleri kullanılabilir.
 
+## Geliştirme durumu
+- E-posta kayıt/giriş, parola sıfırlama ve profil düzenleme arayüzü hazır.
+- Supabase bağlantı ayarları `supabase-config.js` içinde; gerçek üyelik ve sosyal özelliklerin çalışması için `supabase/schema.sql` dosyasının Supabase SQL Editor'de başarıyla uygulanması gerekir.
+- Sunucu akışı, gönderi oluşturma, beğeni ve yorum işlemleri Supabase istemcisine bağlandı. Veritabanı kurulmadıysa demo/yerel deneyim devam eder.
+- GitHub Actions, uygulama dosyalarını ve satır içi JavaScript sözdizimini doğrular.
+
 ## Yol haritası
-1. Üyelik, oturum açma ve kullanıcı profilleri
-2. Sunucu/veritabanı ile kalıcı gönderiler
-3. Fotoğraf ve video yükleme/depolama
-4. Takip sistemi, yorumlar, kaydetme ve bildirimler
-5. Birebir ve grup mesajlaşması
-6. Harita, marina dizini ve konum izinleri
-7. Gizlilik, raporlama ve moderasyon
+1. Fotoğraf/video depolama ve gönderi medyası
+2. Takip etme/istek kabulü ve kullanıcı keşfi
+3. Gerçek zamanlı mesajlaşma ve bildirimler
+4. Marina dizini, harita ve güvenli konum görünürlüğü
+5. Gizlilik ayarları, engelleme, şikâyet ve moderasyon
 
 ## Önemli sınırlar
 Yerel gönderi ve yorum saklama yalnızca aynı cihaz ve tarayıcıda çalışır; kullanıcılar arasında senkronizasyon sağlamaz. Bu sürüm ön yüz prototipidir. Gerçek kullanıcı hesapları, sunucu tarafında veri saklama, gerçek zamanlı mesajlaşma, medya depolama ve canlı konum özellikleri henüz bağlı değildir. Service Worker yalnızca uygulama kabuğunu önbelleğe alır; çevrimdışı gönderi senkronizasyonu sağlamaz.
