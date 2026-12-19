@@ -34,6 +34,7 @@ ATLAS, denizcileri, tekne sahiplerini ve deniz tutkunlarını bir araya getirmey
 - `supabase/migrations/20261219_rls_performance_policy_cleanup.sql`: RLS sorgularında auth kontrolü performans iyileştirmeleri
 - `supabase/migrations/20261219_atlas_invite_links_and_signup_tracking.sql`: davet bağlantıları ve davet üzerinden kayıt takibi
 - `supabase/migrations/20261219_business_entertainment_category.sql`: yerel eğlence ve etkinlik kategorisi
+- `supabase/migrations/20261219_missing_foreign_key_indexes.sql`: performans danışmanında belirlenen yabancı anahtar indeksleri
 - `index.html`: uygulama arayüzü ve istemci etkileşimleri
 - `manifest.webmanifest`: ana ekrana eklenebilir uygulama tanımı
 - `sw.js`: temel statik dosya önbelleği
@@ -53,7 +54,7 @@ GitHub Pages gibi HTTPS sağlayan statik bir barındırma üzerinde yayınlandı
 ## Kurulum
 Türkçe adım adım kurulum: [SUPABASE_SETUP_TR.md](./SUPABASE_SETUP_TR.md).
 
-Kurulum sırası: `schema.sql` → `moderation.sql` → `storage.sql` → `20261219_follow_identity_guard.sql` → `20261219_admin_privacy_controls.sql` → `20261219_server_notifications.sql` → `20261219_stories_24h.sql` → `20261219_group_member_management.sql` → `20261219_business_directory.sql` → `20261219_function_privileges_and_story_block_guard.sql` → `20261219_move_atlas_security_helpers_to_private_schema.sql` → `20261219_authenticated_data_api_grants.sql` → `20261219_revoke_story_update_privilege.sql` → `20261219_rls_performance_policy_cleanup.sql` → `20261219_atlas_invite_links_and_signup_tracking.sql` → `20261219_business_entertainment_category.sql`. Yönetici rolü SQL Editor'den ayrıca ve açıkça atanır.
+Kurulum sırası: `schema.sql` → `moderation.sql` → `storage.sql` → `20261219_follow_identity_guard.sql` → `20261219_admin_privacy_controls.sql` → `20261219_server_notifications.sql` → `20261219_stories_24h.sql` → `20261219_group_member_management.sql` → `20261219_business_directory.sql` → `20261219_function_privileges_and_story_block_guard.sql` → `20261219_move_atlas_security_helpers_to_private_schema.sql` → `20261219_authenticated_data_api_grants.sql` → `20261219_revoke_story_update_privilege.sql` → `20261219_rls_performance_policy_cleanup.sql` → `20261219_atlas_invite_links_and_signup_tracking.sql` → `20261219_business_entertainment_category.sql` → `20261219_missing_foreign_key_indexes.sql`. Yönetici rolü SQL Editor'den ayrıca ve açıkça atanır.
 
 **Önemli:** `20261219_support_tables_and_avatars.sql` tekrarlı eski bir taslaktır; çalıştırılmamalıdır.
 
