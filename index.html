@@ -51,6 +51,14 @@
     #auth-modal .modal{display:flex;flex-direction:column;gap:2px}
     #auth-modal .modalrow{position:sticky;bottom:0;flex:none}
     @media(max-width:480px){#profile-modal{padding:5px 7px max(5px,env(safe-area-inset-bottom))}#profile-modal .modal{max-height:calc(100dvh - 10px);padding:11px 12px}#profile-modal .modalrow{display:flex;gap:8px}#profile-modal .modalrow button{flex:1;min-height:42px}}
+    /* Simple Instagram-style ATLAS home feed */
+    .layout{max-width:680px;display:block;margin:16px auto}
+    .left,.right{display:none!important}
+    .stories{border:0;box-shadow:none;background:transparent;padding:10px 2px;margin:0 0 10px;gap:14px}
+    .composer{border-radius:14px;margin:0 0 14px;padding:10px 12px}
+    .post{border-radius:14px;margin-bottom:14px;padding:14px}
+    .post .seaimg{height:clamp(210px,58vw,420px);border-radius:10px}
+    @media(max-width:640px){.layout{max-width:680px;margin:8px auto;padding:0 10px}.stories{padding:8px 0 12px;margin-bottom:4px}.composer{margin-bottom:10px}.post{padding:12px;margin-bottom:10px}.post .seaimg{height:clamp(210px,68vw,360px)}}
 </style>
 </head>
 <body>
@@ -62,10 +70,8 @@
   </div></div><div class="sidecard" style="margin-top:14px"><div class="eyebrow" style="color:#168ca5">ATLAS TOPLULUĞU</div><p style="margin:8px 0 0;color:#607582;font-size:13px">Denizden insanlarla tanış, rotalarını paylaş, yeni koylar keşfet.</p></div></aside>
   <main class="main">
     <section class="view active" id="feed">
-      <div class="hero"><div class="eyebrow">DENİZCİLERİN SOSYAL AĞI</div><h1>Deniz seni çağırıyor.</h1><p>Denizcilerle tanış, deneyimlerini paylaş ve bir sonraki rotanı keşfet.</p></div>
-      <div class="card composer"><div class="avatar">A</div><button class="fakeinput" onclick="openComposer()">Denizden neler paylaşmak istersin?</button><button class="btn" onclick="openComposer()">＋</button></div>
       <div class="card stories" id="atlas-stories"><button class="story-tile" type="button" onclick="openStoryComposer()"><span class="story-ring"><span class="story-avatar">＋</span></span><span class="story-name">Hikâye ekle</span></button></div>
-      <div class="filters"><button class="chip active" data-filter="Tümü">Tümü</button><button class="chip" data-filter="Yelken">Yelken</button><button class="chip" data-filter="Tekne yaşamı">Tekne yaşamı</button><button class="chip" data-filter="Seyahat">Seyahat</button></div>
+      <div class="card composer"><div class="avatar">A</div><button class="fakeinput" onclick="openComposer()">Bir deniz anı paylaş…</button><button class="btn" aria-label="Paylaşım oluştur" onclick="openComposer()">＋</button></div>
       <div id="posts">
         <article class="card post" data-category="Yelken"><div class="posthead"><div class="avatar">MK</div><div class="postmeta"><strong>Mert Kaptan</strong><small>Kaş Marina · 2 saat önce</small></div><button class="more">···</button></div><p>Bugün Kaş açıklarında harika bir yelken havası vardı. Rüzgâr tam kararındaydı! ⛵</p><div class="seaimg"><span>⛵</span></div><div class="postactions"><button class="like">♡ <b>24</b></button><button onclick="toggleComments(this)">♧ 6 yorum</button><button onclick="sharePost(this)">↗ Paylaş</button></div></article>
         <article class="card post" data-category="Tekne yaşamı"><div class="posthead"><div class="avatar">ED</div><div class="postmeta"><strong>Elif Deniz</strong><small>Göcek · Dün</small></div><button class="more">···</button></div><p>Teknede gün batımı başka güzel. Bu yaz yeni koylar keşfetmek için sabırsızlanıyorum. 🌅</p><div class="seaimg" style="background:linear-gradient(145deg,#173b58,#d58d62 65%,#f4c98c)"><span>🌅</span></div><div class="postactions"><button class="like">♡ <b>38</b></button><button onclick="toast('Yorumlar yakında aktif olacak')">♧ 9 yorum</button><button onclick="toast('Paylaşım bağlantısı yakında')">↗ Paylaş</button></div></article>
