@@ -35,6 +35,7 @@
 - [ ] KVKK/GDPR kapsamı ve VERBİS yükümlülüğü hukukçu tarafından değerlendirilmelidir
 
 ## Sürüm notları
+- v55: kayıt doğrulama e-postasını yeniden gönderme akışı, doğrulanmamış e-posta giriş mesajı ve güvenli hesap silme Edge Function'ı eklendi; gerçek cihaz/e-posta ve hesap silme testi bekliyor.
 - v41 dağıtım doğrulaması başarılı.
 - v42 için PWA önbellek anahtarı güncellendi.
 - Supabase performans danışmanında eksik yabancı anahtar indeksleri giderildi.
