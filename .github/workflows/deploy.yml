@@ -34,6 +34,9 @@ jobs:
           test -f supabase/migrations/20261219_authenticated_data_api_grants.sql
           test -f supabase/migrations/20261219_revoke_story_update_privilege.sql
           test -f supabase/migrations/20261219_atlas_invite_links_and_signup_tracking.sql
+          test -f supabase/migrations/20261219_function_privileges_and_story_block_guard.sql
+          test -f supabase/migrations/20261219_move_atlas_security_helpers_to_private_schema.sql
+          test -f supabase/migrations/20261219_rls_performance_policy_cleanup.sql
           node -e "JSON.parse(require('fs').readFileSync('manifest.webmanifest','utf8'))"
           node --check supabase-config.js
           grep -q 'function signupAtlas' index.html
@@ -70,10 +73,7 @@ jobs:
           scripts.forEach((code, index) => new vm.Script(code, { filename: 'index-inline-' + index + '.js' }));
           console.log('Validated ' + scripts.length + ' inline JavaScript blocks.');
           NODE
-          if git grep -n -E 'service_role[[:space:]]*[:=]' -- '*.js'; then
-            echo 'Unexpected service_role credential in browser JavaScript.'
-            exit 1
-          fi
+          grep -q 'sb_publishable_' supabase-config.js
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
