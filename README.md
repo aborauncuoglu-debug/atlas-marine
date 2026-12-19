@@ -10,7 +10,8 @@ ATLAS, denizcileri, tekne sahiplerini ve deniz tutkunlarını bir araya getirmey
 - Keşfet, Yakınımda, Mesajlar ve Profil ekranları
 - Supabase tabanlı birebir ve grup sohbeti, mesaj geçmişi ve Realtime güncellemeleri (veritabanı kurulumundan sonra)
 - Profil düzenleme ve profil fotoğrafı yükleme
-- 24 saatlik fotoğraf/video hikâyeleri; private bucket ve imzalı medya bağlantıları (Stories migration uygulandıktan sonra)
+- 24 saatlik fotoğraf/video hikâyeleri; private bucket ve imzalı medya bağlantıları
+- Kısa dikey video Reels akışı; video gönderileri tek ekranda keşfedilebilir
 - Denizcilik ilgi alanları, 25 km varsayılan keşif mesafesi ve marina/bölge bazlı görünürlük yaklaşımı
 - PWA manifesti, uygulama ikonu ve çevrimdışı uygulama kabuğu
 
