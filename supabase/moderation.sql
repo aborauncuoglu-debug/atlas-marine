@@ -70,3 +70,61 @@ create policy "Users submit reports as themselves"
 -- Deliberately no client UPDATE/DELETE policy for reports.
 -- Moderation status changes must be performed by a trusted server/admin workflow.
 -- This migration does not yet filter feeds or messages based on blocks.
+
+
+-- Enforce blocks at the database layer, not only in the browser feed.
+drop policy if exists "Authenticated users read posts" on public.posts;
+create policy "Authenticated users read posts"
+  on public.posts for select to authenticated
+  using (
+    not exists (
+      select 1 from public.user_blocks b
+      where (b.blocker_id = auth.uid() and b.blocked_id = posts.author_id)
+         or (b.blocker_id = posts.author_id and b.blocked_id = auth.uid())
+    )
+  );
+
+drop policy if exists "Members read messages" on public.messages;
+create policy "Members read messages" on public.messages for select to authenticated
+  using (
+    public.is_atlas_conversation_member(conversation_id)
+    and not exists (
+      select 1
+      from public.user_blocks b
+      join public.conversation_members cm
+        on cm.conversation_id = messages.conversation_id
+       and cm.user_id = b.blocked_id
+      where b.blocker_id = auth.uid()
+    )
+    and not exists (
+      select 1
+      from public.user_blocks b
+      join public.conversation_members cm
+        on cm.conversation_id = messages.conversation_id
+       and cm.user_id = b.blocker_id
+      where b.blocked_id = auth.uid()
+    )
+  );
+
+drop policy if exists "Members send messages as themselves" on public.messages;
+create policy "Members send messages as themselves" on public.messages for insert to authenticated
+  with check (
+    auth.uid() = sender_id
+    and public.is_atlas_conversation_member(conversation_id)
+    and not exists (
+      select 1
+      from public.user_blocks b
+      join public.conversation_members cm
+        on cm.conversation_id = messages.conversation_id
+       and cm.user_id = b.blocked_id
+      where b.blocker_id = auth.uid()
+    )
+    and not exists (
+      select 1
+      from public.user_blocks b
+      join public.conversation_members cm
+        on cm.conversation_id = messages.conversation_id
+       and cm.user_id = b.blocker_id
+      where b.blocked_id = auth.uid()
+    )
+  );
