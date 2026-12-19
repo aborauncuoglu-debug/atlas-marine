@@ -15,7 +15,7 @@
 ## Mevcut teknik gözlemler
 - Supabase projesinde 17 public tablo var ve hepsinde RLS etkin.
 - avatars ve post-media bucket'ları public; story-media private. Kullanıcıya public medya içeriğinin erişim niteliği açıkça anlatılmalı.
-- Supabase projesi EU Central bölgesinde. Türkiye'den kişisel verilerin bu altyapıya aktarımı KVKK m.9 kapsamında ayrıca değerlendirilmelidir. AB'de sunucu kullanılması tek başına hukuka uygun aktarım anlamına gelmez.
+- Supabase projesinin canlı proje bilgisinde bölgesi `eu-west-1` (Europe West / Ireland) olarak görünüyor. Bu konum Türkiye dışındadır. Türkiye'den kişisel verilerin bu altyapıya aktarımı KVKK m.9 kapsamında ayrıca değerlendirilmelidir. AB'de sunucu kullanılması tek başına hukuka uygun aktarım anlamına gelmez.
 - Kodda gönderi şikâyeti ve kullanıcı engelleme işlevleri mevcut.
 - İncelenen index.html içinde tamamlanmış, görünür hesap silme/veri talebi akışı veya gizlilik/kullanım koşulları bağlantıları tespit edilmedi.
 - Veri sorumlusu kimliği kullanıcı beyanına göre Ahmet Bora Uncuoğlu (şahıs işletmesi) olarak güncellendi. Destek/KVKK e-postası borauncuoglu@hotmail.com; tebligat adresi kullanıcı tarafından bildirildi. Resmî kayıt ve operasyonel takip doğrulaması bekleniyor.
@@ -55,7 +55,7 @@
 
 ### Tedarikçiler ve sınır ötesi aktarım
 - [ ] Supabase, e-posta, barındırma, analitik ve hata izleme sağlayıcılarının sözleşmeleri/alt işleyenleri incelenmeli.
-- [ ] EU Central veri konumu için KVKK m.9 kapsamındaki geçerli aktarım mekanizması hukukçu tarafından belirlenmeli.
+- [ ] eu-west-1 (Ireland) veri konumu için KVKK m.9 kapsamındaki geçerli aktarım mekanizması hukukçu tarafından belirlenmeli.
 - [ ] AB/AEA kullanıcıları hedeflenir veya izlenirse GDPR kapsamı ve ek yükümlülükler incelenmeli.
 
 ## Hazırlanacak ayrı belgeler
