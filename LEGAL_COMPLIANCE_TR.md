@@ -8,7 +8,8 @@
 - “Afina” adı, kullanıcı tarafından son mesajda resmî işletme unvanı olarak teyit edilmediği için yasal metinlerde işletme unvanı olarak kullanılmayacak.
 - [ ] Kullanıcı beyanındaki unvanın vergi levhası/ticari kayıttaki yazımıyla birebir aynı olduğu yayın öncesinde güvenli kanaldan doğrulanmalı.
 - ATLAS destek ve KVKK başvuru e-postası (kullanıcının verdiği): **borauncuoglu@hotmail.com**.
-- [ ] İşletmenin tebligata elverişli iş adresi belirlenmeli; e-posta adresinin düzenli takip edildiği ve başvuru süreçlerinin bu kanaldan yürütüleceği doğrulanmalı.
+- İşletme/tebligat adresi (kullanıcının bildirdiği): **Andifli Mah., Beyhan Cenkci Cad., Bilal Akbah Sok., No: 3, A Blok, No: 2, Kaş/Antalya**.
+- [ ] Adresin resmî kayıtlardaki yazımı, bağımsız bölüm ve tebligata elverişliliği doğrulanmalı; e-posta adresinin düzenli takip edildiği teyit edilmeli.
 - [ ] Vergi kimlik numarası gibi hassas işletme bilgileri sohbet üzerinden paylaşılmamalı; gerekli belgeler güvenli kanaldan muhasebeci/hukukçu ile teyit edilmeli.
 
 ## Mevcut teknik gözlemler
@@ -17,14 +18,15 @@
 - Supabase projesi EU Central bölgesinde. Türkiye'den kişisel verilerin bu altyapıya aktarımı KVKK m.9 kapsamında ayrıca değerlendirilmelidir. AB'de sunucu kullanılması tek başına hukuka uygun aktarım anlamına gelmez.
 - Kodda gönderi şikâyeti ve kullanıcı engelleme işlevleri mevcut.
 - İncelenen index.html içinde tamamlanmış, görünür hesap silme/veri talebi akışı veya gizlilik/kullanım koşulları bağlantıları tespit edilmedi.
-- Veri sorumlusu kimliği kullanıcı beyanına göre Ahmet Bora Uncuoğlu (şahıs işletmesi) olarak güncellendi. Destek/KVKK e-postası kullanıcı tarafından borauncuoglu@hotmail.com olarak bildirildi; tebligat adresi ve e-posta operasyonel takibi doğrulanmalı.
+- Veri sorumlusu kimliği kullanıcı beyanına göre Ahmet Bora Uncuoğlu (şahıs işletmesi) olarak güncellendi. Destek/KVKK e-postası borauncuoglu@hotmail.com; tebligat adresi kullanıcı tarafından bildirildi. Resmî kayıt ve operasyonel takip doğrulaması bekleniyor.
 
 ## Yayın öncesi uyum işleri
 
 ### Veri sorumlusu ve envanter
 - [x] İşletme unvanı kullanıcı beyanına göre belirlendi: Ahmet Bora Uncuoğlu (şahıs işletmesi).
-- [ ] Unvanın resmî kayıttaki yazımı ve tebligat adresi güvenli kanaldan doğrulanmalı.
+- [ ] Unvanın resmî kayıttaki yazımı ve bildirilen tebligat adresinin resmî kayıtlardaki yazımı/tebligata elverişliliği güvenli kanaldan doğrulanmalı.
 - [x] Destek/KVKK başvuru e-postası kullanıcı tarafından bildirildi: borauncuoglu@hotmail.com.
+- [x] İşletme/tebligat adresi kullanıcı tarafından bildirildi: Andifli Mah., Beyhan Cenkci Cad., Bilal Akbah Sok., No: 3, A Blok, No: 2, Kaş/Antalya.
 - [ ] E-posta gelen kutusu düzenli takip edilmeli; başvuruların kaydı, kimlik doğrulaması ve yasal yanıt süreleri için iş akışı kurulmalı.
 - [ ] KVKK başvuru kanalı ve başvuruların takibi kurulmalı.
 - [ ] VERBİS kayıt yükümlülüğü/istisnası işletmenin gerçek yapısına göre hukukçu tarafından belirlenmeli.
