@@ -39,7 +39,6 @@ jobs:
           test -f supabase/migrations/20261219_rls_performance_policy_cleanup.sql
           test -f supabase/migrations/20261219_business_entertainment_category.sql
           node -e "JSON.parse(require('fs').readFileSync('manifest.webmanifest','utf8'))"
-          node --check supabase-config.js
       - name: Validate inline JavaScript
         run: |
           node - <<'NODE'
@@ -61,6 +60,7 @@ jobs:
           node - <<'NODE'
           const fs = require('fs');
           const config = fs.readFileSync('supabase-config.js', 'utf8');
+          new Function(config);
           if (!/sb_publishable_[A-Za-z0-9_-]+/.test(config)) throw new Error('Supabase publishable key is missing');
           if (/service_role\s*[:=]/.test(config)) throw new Error('A service role key must never be used in the browser');
           console.log('Public Supabase client configuration validated.');
