@@ -49,7 +49,10 @@ Bu iki değeri yalnızca istemci tarafında kullan. service_role/secret key'i as
 4. Yönetici hesabıyla çıkış yapıp yeniden giriş yap. Profil ekranında Yönetim paneli düğmesi görünür; burada şikâyetleri listeleyebilir ve durumlarını değiştirebilirsin.
 5. Bu rolü yalnızca güvenilir yönetici hesaplarına ver. Yönetici tablosuna kullanıcı uygulamasından kayıt eklenemez.
 
-## 9. ATLAS uygulamasını aç ve test et
+## 9. Güvenilir bildirim üretimi
+`supabase/migrations/20261219_server_notifications.sql` dosyasını çalıştır. Takip, beğeni, yorum ve mesaj bildirimleri artık veritabanı tetikleyicileriyle üretilir; istemci uygulaması başka kullanıcılara sahte bildirim ekleyemez.
+
+## 10. ATLAS uygulamasını aç ve test et
 1. GitHub Pages üzerinden yayınlanan ATLAS adresini aç.
 2. Sağ üstteki Giriş yap düğmesinden kayıt ve giriş ekranını aç.
 3. E-posta doğrulaması kullanacaksan Supabase Authentication → URL Configuration bölümünde yayın adresini Site URL / Redirect URLs listesine ekle.
