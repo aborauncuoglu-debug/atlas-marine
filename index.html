@@ -32,9 +32,23 @@
     .stories{display:flex;gap:12px;overflow-x:auto;padding:12px;margin-bottom:14px;scrollbar-width:thin}.story-tile{border:0;background:transparent;min-width:66px;max-width:76px;padding:0;color:var(--ink);font-size:11px;text-align:center}.story-ring{width:58px;height:58px;margin:0 auto 5px;border-radius:50%;padding:3px;background:linear-gradient(135deg,#11a9c2,#f3b84b)}.story-ring.seen{background:#b8c7ce}.story-avatar{height:100%;width:100%;border-radius:50%;border:2px solid white;background:#dff3f6;display:grid;place-items:center;overflow:hidden;font-size:21px;font-weight:800}.story-avatar img{width:100%;height:100%;object-fit:cover}.story-name{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.story-progress{height:3px;background:#ffffff55;border-radius:5px;overflow:hidden;margin:0 0 12px}.story-progress span{display:block;width:100%;height:100%;background:#fff}.story-view-media{width:100%;max-height:65vh;object-fit:contain;background:#071c2b;border-radius:12px}.story-caption{color:#fff;margin:10px 0 0;overflow-wrap:anywhere}.story-stage{background:#071c2b;color:#fff;border-radius:14px;padding:12px;min-height:260px}.story-stage .posthead{color:#fff;margin-bottom:10px}.story-stage .postmeta small{color:#d1e7ee}
     .people-search{display:flex;gap:8px;margin:12px 0}.people-search input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:12px}.people-results{display:grid;gap:10px}.person-row{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:13px;background:#fff}.person-row .postmeta{min-width:0}.person-row .postmeta small{overflow-wrap:anywhere}.person-row button{flex:none}.person-stats{font-size:12px;color:var(--muted);margin-top:3px}.profile-social{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.profile-social button{border:1px solid var(--line);border-radius:10px;background:#f5fafb;padding:9px 12px}.notice-row{padding:12px;border:1px solid var(--line);border-radius:12px;margin:8px 0}.notice-row small{display:block;color:var(--muted);margin-top:4px}.notice-actions{display:flex;gap:8px;margin-top:9px}
     .comments-panel{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}.comment-list{display:grid;gap:8px;margin-bottom:10px}.comment-item{background:#f3f7f8;border-radius:10px;padding:9px 11px;font-size:13px}.comment-item strong{display:block;font-size:12px;margin-bottom:2px}.comment-compose{display:flex;gap:8px}.comment-compose input{min-width:0;flex:1;border:1px solid var(--line);border-radius:20px;padding:10px 13px;background:#fff}.save-post.saved{color:#087eaa;font-weight:800}.save-post{white-space:nowrap}.comment-compose button{border:0;border-radius:20px;padding:0 14px;background:var(--navy2);color:#fff;font-weight:700}
+
+    .welcome-screen{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:28px 20px;background:radial-gradient(ellipse at 50% 35%,#123d52 0%,#071c2b 65%);color:#fff;text-align:center}
+    .welcome-inner{width:min(100%,420px);display:flex;flex-direction:column;align-items:center}
+    .welcome-logo{width:clamp(150px,42vw,205px);height:auto;aspect-ratio:1;object-fit:contain;border-radius:34px;filter:drop-shadow(0 14px 28px #0005)}
+    .welcome-wordmark{font-size:34px;letter-spacing:8px;font-weight:850;margin:14px 0 3px;padding-left:8px}
+    .welcome-tagline{font-size:14px;letter-spacing:.4px;color:#c4dce5;margin:0 0 30px}
+    .welcome-actions{width:100%;display:grid;gap:11px}
+    .welcome-actions button{width:100%;min-height:50px;border-radius:13px;font-size:15px;font-weight:750}
+    .welcome-signup{border:0;background:#39c5d9;color:#062536}
+    .welcome-login{border:1px solid #ffffff66;background:transparent;color:#fff}
+    .welcome-note{font-size:11px;color:#91aebc;margin-top:24px}
+    body:not(.app-ready)>header,body:not(.app-ready)>.layout,body:not(.app-ready)>.mobile-nav{display:none!important}
+    body.app-ready>.welcome-screen{display:none}
   </style>
 </head>
 <body>
+<section class="welcome-screen" id="welcome-screen" aria-label="ATLAS hoş geldin ekranı"><div class="welcome-inner"><img class="welcome-logo" src="./atlas-icon.svg" alt="ATLAS çapa logosu"><div class="welcome-wordmark">ATLAS</div><p class="welcome-tagline">Denizcilerin sosyal ağı</p><div class="welcome-actions"><button class="welcome-signup" type="button" onclick="openAuth('signup')">Üye ol</button><button class="welcome-login" type="button" onclick="openAuth('login')">Giriş yap</button></div><p class="welcome-note">Denizden insanlarla tanış. Keşfet. Paylaş.</p></div></section>
 <header class="top"><div class="brand"><img src="./atlas-icon.svg" alt="" class="brand-logo"> ATLAS</div><div class="top-actions"><button class="btn" id="auth-open" style="padding:8px 13px" onclick="openAuth()">Giriş yap</button><button class="iconbtn" aria-label="Bildirimler" title="Bildirimler" onclick="showView('notifications')">♧<span class="notification-count" id="notification-count" aria-live="polite"></span></button><button class="iconbtn" aria-label="Profil" onclick="showView('profile')">☻</button></div></header>
 <div class="layout">
   <aside class="left"><div class="sidecard"><div class="nav" id="sidenav">
@@ -569,7 +583,7 @@ let atlasReportPostId=null;
 function reportAtlasPost(button){const post=button.closest('.post');if(!atlasClient||!atlasSession){toast('Bildirim göndermek için giriş yapmalısın');openAuth();return;}if(!post?.dataset.postId||! /^[0-9a-f-]{36}$/i.test(post.dataset.postId)){toast('Örnek gönderiler bildirilemez.');return;}atlasReportPostId=post.dataset.postId;document.getElementById('report-details').value='';document.getElementById('report-modal').classList.add('open');}
 function closeAtlasReport(){document.getElementById('report-modal').classList.remove('open');atlasReportPostId=null;}
 async function submitAtlasReport(){if(!atlasClient||!atlasSession||!atlasReportPostId)return;const reason=document.getElementById('report-reason').value,details=document.getElementById('report-details').value.trim(),button=document.querySelector('#report-modal .modalrow .btn:last-child');button.disabled=true;const {error}=await atlasClient.from('reports').insert({reporter_id:atlasSession.user.id,reported_post_id:atlasReportPostId,reason,details});button.disabled=false;if(error){toast(error.code==='23505'?'Bu gönderiyi daha önce bildirdin.':'Bildirim gönderilemedi: '+error.message);return;}closeAtlasReport();toast('Bildirimin kaydedildi.');}
-function openAuth(){setAuthMode('login');document.getElementById('auth-modal').classList.add('open');}
+function openAuth(mode='login'){setAuthMode(mode);document.getElementById('auth-modal').classList.add('open');}
 function closeAuth(){document.getElementById('auth-modal').classList.remove('open');}
 function authMessage(message){document.getElementById('auth-status').textContent=message;}
 async function checkAtlasAdmin(){
@@ -617,6 +631,7 @@ function initAtlasAuth(){
  }catch(error){authMessage('Supabase bağlantısı başlatılamadı: '+error.message);}
 }
 function renderAtlasAuth(){
+ document.body.classList.toggle('app-ready',!!atlasSession?.user);
  const button=document.getElementById('auth-open');
  const logout=document.getElementById('auth-logout');
  if(atlasSession?.user){button.textContent='Hesabım';logout.style.display='inline-block';authMessage('Giriş yapıldı: '+atlasSession.user.email);}
