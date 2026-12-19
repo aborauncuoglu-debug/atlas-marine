@@ -97,6 +97,8 @@ create table if not exists public.notifications (
   created_at timestamptz not null default now()
 );
 create index if not exists notifications_recipient_created_idx on public.notifications(recipient_id, created_at desc);
+alter table public.notifications drop constraint if exists notifications_kind_check;
+alter table public.notifications add constraint notifications_kind_check check(kind in ('follow','follow_request','like','comment','message'));
 
 create or replace function public.create_profile_for_new_user()
 returns trigger language plpgsql security definer set search_path = public
