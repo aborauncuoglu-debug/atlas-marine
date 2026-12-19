@@ -54,6 +54,7 @@ Bu iki değeri yalnızca istemci tarafında kullan. service_role/secret key'i as
 
 ## 10. 24 saatlik hikâyeleri etkinleştir
 1. `supabase/migrations/20261219_stories_24h.sql` dosyasının tamamını SQL Editor'de çalıştır.
+2. `supabase/migrations/20261219_group_member_management.sql` dosyasının tamamını çalıştır. Grup kurucusu grup üyelerini çıkarabilir; diğer üyeler gruptan ayrılabilir.
 2. Storage bölümünde `story-media` bucket'ının **private** olduğunu doğrula. Bu bucket hikâye medyalarını herkese açık URL ile sunmaz; ATLAS yalnızca hikâyeyi görmeye yetkili oturumlara imzalı bağlantı üretir.
 3. Hikâyeler en fazla 20 MB JPEG, PNG, WebP, GIF, MP4, WebM veya MOV kabul eder. Hikâyeler veritabanında 24 saat sonra erişim dışı kalır.
 4. Gizli profildeki hikâyeleri yalnızca profil sahibi ve kabul edilmiş takipçiler görebilir. Engelleme ilişkisi olan hesaplar birbirlerinin hikâyelerini göremez.
@@ -66,7 +67,7 @@ Bu iki değeri yalnızca istemci tarafında kullan. service_role/secret key'i as
 4. SQL dosyaları uygulanıp iki ayrı kullanıcı hesabıyla test edilene kadar kayıt, mesajlaşma ve sosyal işlemleri canlı kullanım için değerlendirme.
 
 ## Güvenlik notu
-Şema başlangıç altyapısıdır. Özel profil ve gönderi görünürlüğü migration ile sınırlandırılır; yine de iki ayrı hesapla RLS testleri yapılmalıdır. Gönderi ve profil medyası bucket'ları herkese açık URL ile okunur. Hikâye medyası ayrı private bucket'ta tutulur ve imzalı URL ile sunulur. Grup üyeliği ve bildirim üretimi de yayın öncesi ayrıca test edilmelidir.
+Şema başlangıç altyapısıdır. Özel profil ve gönderi görünürlüğü migration ile sınırlandırılır; yine de iki ayrı hesapla RLS testleri yapılmalıdır. Gönderi ve profil medyası bucket'ları herkese açık URL ile okunur. Hikâye medyası ayrı private bucket'ta tutulur ve imzalı URL ile sunulur. Grup üyeliği yönetimi migration ile açılır; kurucu/üye yetkileri iki ayrı hesapla test edilmelidir.
 
 ## Mobil tarayıcı notu
 SQL dosyasını GitHub'dan açarken tarayıcının sayfa çevirisini kapat. SQL kodu çevrilirse PostgreSQL anahtar kelimeleri bozulabilir. SQL'i çalıştırmadan önce editörde tam dosyanın orijinal İngilizce kodunun bulunduğunu kontrol et.
