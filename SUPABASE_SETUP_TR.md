@@ -20,5 +20,11 @@ Bu iki değeri yalnızca istemci tarafında kullan. service_role/secret key'i as
 ## 4. Sonraki bağlantı adımı
 Frontend'e Supabase istemcisi eklenecek; kayıt/giriş, profil, gönderi akışı ve medya depolama sırayla bağlanacak. Gerçek hesap ve veri akışı test edilmeden uygulamayı halka açık sosyal ağ olarak duyurma.
 
+
+## 5. Engelleme ve şikâyet altyapısı
+1. `supabase/schema.sql` çalıştıktan sonra `supabase/moderation.sql` dosyasının tamamını SQL Editor'de çalıştır.
+2. Table Editor'de `user_blocks` ve `reports` tablolarının oluştuğunu doğrula.
+3. Bu aşama veritabanı tablolarını ve temel RLS kurallarını hazırlar; uygulama içi şikâyet ekranı, yönetici inceleme paneli ve engellenen kullanıcıların akış/mesaj görünürlüğünden filtrelenmesi ayrıca geliştirilmelidir.
+
 ## Güvenlik notu
 Şema başlangıç altyapısıdır. Yayın öncesi özel profil görünürlüğü, takip istekleri, engelleme/şikâyet, medya bucket politikaları, grup üyeliği ve bildirim üretimi için ek güvenlik incelemesi ve test gerekir.
