@@ -673,7 +673,7 @@ function setAuthMode(mode){
  const loginButton=document.getElementById('auth-login-button'),signupButton=document.getElementById('auth-signup-button');
  if(loginButton)loginButton.style.display=signup?'none':'inline-block';
  if(signupButton){signupButton.textContent=signup?'Hesap oluştur':'Kayıt ol';signupButton.className=signup?'btn':'btn secondary';signupButton.onclick=signup?signupAtlas:()=>setAuthMode('signup');}
- authMessage(signup?'Yeni ATLAS üyeliğini oluştur.':'E-posta ve şifrenle giriş yap.');
+ authMessage(signup?'Yeni ATLAS üyeliğini oluştur.':'E-posta ve şifrenle giriş yap.');showAtlasResend(false);
 }
 function showAtlasResend(show){
  const button=document.getElementById('auth-resend-confirmation');
