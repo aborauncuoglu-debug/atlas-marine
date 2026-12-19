@@ -30,6 +30,17 @@ jobs:
           node --check supabase-config.js
           grep -q 'function signupAtlas' index.html
           grep -q 'function saveAtlasProfile' index.html
+          grep -q 'async function loadAtlasPosts' index.html
+          grep -q 'async function toggleComments' index.html
+          node - <<'NODE'
+          const fs = require('fs');
+          const vm = require('vm');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const scripts = [...html.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)].map(match => match[1]).filter(code => code.trim());
+          if (!scripts.length) throw new Error('No inline application scripts found');
+          scripts.forEach((code, index) => new vm.Script(code, { filename: 'index-inline-' + index + '.js' }));
+          console.log('Validated ' + scripts.length + ' inline JavaScript blocks.');
+          NODE
           ! grep -R -E 'service_role[[:space:]]*[:=]' --include='*.js' .
       - name: Configure Pages
         uses: actions/configure-pages@v5
