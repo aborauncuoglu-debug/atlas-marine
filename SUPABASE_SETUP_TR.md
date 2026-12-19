@@ -74,7 +74,7 @@ SQL dosyasını GitHub'dan açarken tarayıcının sayfa çevirisini kapat. SQL 
 
 
 ## 12. Denizcilik ve yerel işletme rehberi
-1. Önceki migration'lar tamamlandıktan sonra `supabase/migrations/20261219_business_directory.sql` dosyasını SQL Editor'de çalıştır. Ardından `20261219_function_privileges_and_story_block_guard.sql` ve `20261219_move_atlas_security_helpers_to_private_schema.sql` dosyalarını sırayla uygula. Son olarak `20261219_authenticated_data_api_grants.sql` ve `20261219_revoke_story_update_privilege.sql` dosyalarını çalıştır.
+1. Önceki migration'lar tamamlandıktan sonra `supabase/migrations/20261219_business_directory.sql` dosyasını SQL Editor'de çalıştır. Ardından `20261219_function_privileges_and_story_block_guard.sql` ve `20261219_move_atlas_security_helpers_to_private_schema.sql` dosyalarını sırayla uygula. Son olarak `20261219_authenticated_data_api_grants.sql` ve `20261219_revoke_story_update_privilege.sql` ve `20261219_rls_performance_policy_cleanup.sql` dosyalarını çalıştır.
 2. Yakınımda ekranında marina, tekne servisi/bakım, yakıt, tekne ekipmanı, restoran/kafe ve deniz turizmi kategorileri görünür.
 3. Giriş yapmış üyeler işletme önerisi gönderebilir. Öneriler varsayılan olarak `pending` durumundadır ve herkese gösterilmez.
 4. Yönetici hesabı, `business_listings` tablosundaki `status` alanını `approved` veya `rejected` yaparak önerileri denetler. Yalnızca `approved` kayıtlar rehberde listelenir.
