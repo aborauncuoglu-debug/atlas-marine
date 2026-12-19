@@ -589,7 +589,7 @@ let atlasReportPostId=null;
 function reportAtlasPost(button){const post=button.closest('.post');if(!atlasClient||!atlasSession){toast('Bildirim göndermek için giriş yapmalısın');openAuth();return;}if(!post?.dataset.postId||! /^[0-9a-f-]{36}$/i.test(post.dataset.postId)){toast('Örnek gönderiler bildirilemez.');return;}atlasReportPostId=post.dataset.postId;document.getElementById('report-details').value='';document.getElementById('report-modal').classList.add('open');}
 function closeAtlasReport(){document.getElementById('report-modal').classList.remove('open');atlasReportPostId=null;}
 async function submitAtlasReport(){if(!atlasClient||!atlasSession||!atlasReportPostId)return;const reason=document.getElementById('report-reason').value,details=document.getElementById('report-details').value.trim(),button=document.querySelector('#report-modal .modalrow .btn:last-child');button.disabled=true;const {error}=await atlasClient.from('reports').insert({reporter_id:atlasSession.user.id,reported_post_id:atlasReportPostId,reason,details});button.disabled=false;if(error){toast(error.code==='23505'?'Bu gönderiyi daha önce bildirdin.':'Bildirim gönderilemedi: '+error.message);return;}closeAtlasReport();toast('Bildirimin kaydedildi.');}
-function openAuth(mode='login'){setAuthMode(mode);document.getElementById('auth-modal').classList.add('open');}
+function openAuth(mode='login'){window.atlasEnteredApp=true;if(atlasSession?.user){renderAtlasAuth();toast('Oturumun açık. ATLAS’a hoş geldin!');return;}renderAtlasAuth();setAuthMode(mode);document.getElementById('auth-modal').classList.add('open');}
 function closeAuth(){document.getElementById('auth-modal').classList.remove('open');}
 function authMessage(message){document.getElementById('auth-status').textContent=message;}
 async function checkAtlasAdmin(){
@@ -633,11 +633,11 @@ function initAtlasAuth(){
  try{
   atlasClient=window.supabase.createClient(cfg.url,cfg.anonKey);
   atlasClient.auth.getSession().then(({data,error})=>{if(error)throw error;atlasSession=data.session;renderAtlasAuth();if(atlasSession){loadAtlasProfile();loadAtlasPosts();loadAtlasStories();loadAtlasConversations();loadAtlasNotifications();checkAtlasAdmin();}});
-  atlasClient.auth.onAuthStateChange((_event,session)=>{atlasSession=session;if(_event==='PASSWORD_RECOVERY'){document.getElementById('password-recovery-panel').style.display='block';document.getElementById('auth-modal').classList.add('open');authMessage('Yeni şifreni belirleyebilirsin.');}renderAtlasAuth();if(atlasSession){loadAtlasProfile();loadAtlasPosts();loadAtlasConversations();loadAtlasNotifications();checkAtlasAdmin();}else{atlasIsAdmin=false;const adminButton=document.getElementById('admin-open');if(adminButton)adminButton.style.display='none';closeAtlasChat();document.getElementById('conversation-list').textContent='Sohbetleri görmek için giriş yap.';const badge=document.getElementById('notification-count');if(badge)badge.textContent='';}});
+  atlasClient.auth.onAuthStateChange((_event,session)=>{atlasSession=session;if(_event==='SIGNED_IN')window.atlasEnteredApp=true;if(_event==='PASSWORD_RECOVERY'){document.getElementById('password-recovery-panel').style.display='block';document.getElementById('auth-modal').classList.add('open');authMessage('Yeni şifreni belirleyebilirsin.');}renderAtlasAuth();if(atlasSession){loadAtlasProfile();loadAtlasPosts();loadAtlasConversations();loadAtlasNotifications();checkAtlasAdmin();}else{atlasIsAdmin=false;const adminButton=document.getElementById('admin-open');if(adminButton)adminButton.style.display='none';closeAtlasChat();document.getElementById('conversation-list').textContent='Sohbetleri görmek için giriş yap.';const badge=document.getElementById('notification-count');if(badge)badge.textContent='';}});
  }catch(error){authMessage('Supabase bağlantısı başlatılamadı: '+error.message);}
 }
 function renderAtlasAuth(){
- document.body.classList.toggle('app-ready',!!atlasSession?.user);
+ document.body.classList.toggle('app-ready',!!window.atlasEnteredApp&&!!atlasSession?.user);
  const button=document.getElementById('auth-open');
  const logout=document.getElementById('auth-logout');
  if(atlasSession?.user){button.textContent='Hesabım';logout.style.display='inline-block';authMessage('Giriş yapıldı: '+atlasSession.user.email);}
