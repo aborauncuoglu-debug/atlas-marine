@@ -626,8 +626,22 @@ async function loginAtlas(){
  if(!atlasClient){toast('Önce Supabase bağlantı bilgileri eklenmeli');return;}
  const email=document.getElementById('auth-email').value.trim(),password=document.getElementById('auth-password').value;
  if(!email||!password){authMessage('E-posta ve şifre gerekli.');return;}
- const {error}=await atlasClient.auth.signInWithPassword({email,password});
- authMessage(error?'Giriş yapılamadı: '+error.message:'Giriş başarılı.');
+ const {data,error}=await atlasClient.auth.signInWithPassword({email,password});
+ if(error){authMessage('Giriş yapılamadı: '+error.message);return;}
+ authMessage('Giriş başarılı. Profil bilgilerin kontrol ediliyor…');
+ closeAuth();
+ const {data:profile,error:profileError}=await atlasClient.from('profiles').select('username,home_area').eq('id',data.user.id).maybeSingle();
+ if(profileError){toast('Giriş başarılı. Profil bilgileri daha sonra tamamlanabilir.');return;}
+ if(!profile?.username||!profile?.home_area){
+  const heading=document.querySelector('#profile-modal h2');
+  if(heading)heading.textContent='ATLAS’a hoş geldin! Profilini tamamla';
+  openProfileEditor();
+  toast('İlk giriş: birkaç profil bilgisini tamamla.');
+ }else{
+  const heading=document.querySelector('#profile-modal h2');
+  if(heading)heading.textContent='Profilini düzenle';
+  toast('ATLAS’a hoş geldin!');
+ }
 }
 async function signupAtlas(){
  if(!atlasClient){toast('Önce Supabase bağlantı bilgileri eklenmeli');return;}
