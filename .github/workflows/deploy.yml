@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v39
+        uses: actions/checkout@v4
       - name: Validate ATLAS app shell
         run: echo "ATLAS static assets will be checked in the following validation step."
       - name: Validate inline JavaScript
@@ -36,7 +36,7 @@ jobs:
           const required = ['function signupAtlas', 'function saveAtlasProfile', 'async function loadAtlasPosts', 'async function loadAtlasStories', 'async function loadAtlasReels', 'async function renderAtlasGroupControls', 'async function loadAtlasConversations', 'async function publishAtlasStory', 'async function checkAtlasAdmin', 'async function loadAtlasAdminPanel', 'async function loadAtlasPlaces', 'async function submitAtlasPlace', 'async function createAtlasInvite', 'async function loadAtlasInvites', 'name="atlas-interest"', 'id="profile-private"', 'interests,is_private,updated_at', 'data-place-category="entertainment"'];
           const missing = required.filter(token => !html.includes(token));
           if (missing.length) throw new Error('Missing ATLAS features: ' + missing.join(', '));
-          if (!sw.includes('atlas-shell-v39')) throw new Error('ATLAS cache version mismatch');
+          if (!sw.includes('atlas-shell-v40')) throw new Error('ATLAS cache version mismatch');
           const scripts = html.split('<script').slice(1).map(part => part.split('</script>')[0].replace(/^[^>]*>/, '').replace(/^\\n/, '')).filter(code => code.trim());
           if (!scripts.length) throw new Error('No inline application scripts found');
           scripts.forEach((code, index) => new vm.Script(code, { filename: 'index-inline-' + index + '.js' }));
@@ -53,11 +53,11 @@ jobs:
           console.log('Public Supabase client configuration validated.');
           NODE
       - name: Configure Pages
-        uses: actions/configure-pages@v39
+        uses: actions/configure-pages@v4
         with:
           enablement: true
       - name: Upload static site
-        uses: actions/upload-pages-artifact@v39
+        uses: actions/upload-pages-artifact@v4
         with:
           path: .
   deploy:
@@ -69,4 +69,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v39
+        uses: actions/deploy-pages@v4
