@@ -172,7 +172,7 @@ for each row execute procedure public.add_atlas_conversation_creator();
 alter table public.profiles enable row level security;
 alter table public.posts enable row level security;
 alter table public.follows enable row level security;
-alter table public.post_likes enable row level security;
+alter table public.posts add column if not exists media_url text;\nalter table public.posts add column if not exists media_type text;\n\nalter table public.post_likes enable row level security;
 alter table public.saved_posts enable row level security;
 alter table public.comments enable row level security;
 alter table public.conversations enable row level security;
@@ -227,3 +227,21 @@ create policy "Users read own notifications" on public.notifications for select 
 create policy "Users mark own notifications read" on public.notifications for update to authenticated using (auth.uid() = recipient_id) with check (auth.uid() = recipient_id);
 
 -- IMPORTANT: Never put a Supabase service_role key in browser code.
+
+
+-- ATLAS public post media storage (photos and short videos).
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('post-media', 'post-media', true, 20971520, array['image/jpeg','image/png','image/webp','image/gif','video/mp4','video/webm'])
+on conflict (id) do update set public = true, file_size_limit = 20971520, allowed_mime_types = excluded.allowed_mime_types;
+
+create policy "ATLAS post media is publicly readable"
+on storage.objects for select
+using (bucket_id = 'post-media');
+
+create policy "ATLAS users upload own post media"
+on storage.objects for insert to authenticated
+with check (bucket_id = 'post-media' and (storage.foldername(name))[1] = auth.uid()::text);
+
+create policy "ATLAS users delete own post media"
+on storage.objects for delete to authenticated
+using (bucket_id = 'post-media' and (storage.foldername(name))[1] = auth.uid()::text);
