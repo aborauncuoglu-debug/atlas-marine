@@ -14,7 +14,8 @@
 - [x] Add Supabase Auth frontend flows for signup, login, logout and password reset (requires project credentials and live testing)
 - [x] Prepare initial Supabase PostgreSQL schema and starter RLS policies (deployment and security review still required)
 - [ ] Create Supabase project, apply schema and verify server-side authorization
-- [ ] Persist posts, comments, follows and profile changes on server
+- [ ] Persist posts, comments and follows on server
+- [x] Add profile editing and persistence against Supabase profiles table (requires live project testing)
 - [ ] Add secure photo/video storage and upload limits
 - [ ] Implement direct/group messaging and abuse reporting
 - [ ] Implement moderation, blocking, rate limits and spam controls
@@ -26,6 +27,7 @@
 ## Latest engineering notes
 - Added conversation membership helper functions with security-definer checks.
 - Added browser-safe Supabase configuration template and email authentication UI; project URL/key still need to be supplied.
+- Added Supabase-backed profile editing for display name, username, bio, home area and selected marina.
 - Added user blocking and reporting tables with starter RLS policies.
 - New conversations automatically add their creator as a member.
 - Added Turkish Supabase setup guide (`SUPABASE_SETUP_TR.md`).
