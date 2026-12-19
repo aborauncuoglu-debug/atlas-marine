@@ -10,7 +10,7 @@ ATLAS, denizcileri, tekne sahiplerini ve deniz tutkunlarını bir araya getirmey
 - Gönderileri kaydetme/kaydedilenler ekranı; Supabase ve yerel cihaz desteği
 - Son 50 yerel gönderiyi aynı cihaz/tarayıcıda saklama ve Web Share API / pano üzerinden paylaşım
 - Keşfet, Yakınımda, Mesajlar ve Profil ekranları
-- Supabase tabanlı birebir sohbet başlatma, mesaj geçmişi ve Realtime mesaj güncellemeleri (şema kurulumundan sonra)
+- Supabase tabanlı birebir ve grup sohbeti oluşturma, mesaj geçmişi ve Realtime mesaj güncellemeleri (şema kurulumundan sonra)
 - Denizcilik ilgi alanları
 - 25 km varsayılan keşif mesafesi yaklaşımı
 - Marina/bölge bazlı görünürlük metni
@@ -38,7 +38,7 @@ GitHub Pages gibi HTTPS sağlayan statik bir barındırma üzerinde yayınlandı
 ## Yol haritası
 1. Fotoğraf/video depolama ve gönderi medyası
 2. Takip etme/istek kabulü ve kullanıcı keşfi
-3. Grup sohbetleri, mesaj bildirimleri ve sohbet güvenlik testleri
+3. Grup sohbeti üye yönetimi, mesaj bildirimleri ve sohbet güvenlik testleri
 4. Marina dizini, harita ve güvenli konum görünürlüğü
 5. Moderasyon yönetici paneli, gelişmiş engelleme filtreleri ve gizlilik ayarları
 
