@@ -48,6 +48,14 @@ create table if not exists public.post_likes (
   primary key(user_id, post_id)
 );
 
+create table if not exists public.saved_posts (
+  user_id uuid not null references public.profiles(id) on delete cascade,
+  post_id uuid not null references public.posts(id) on delete cascade,
+  created_at timestamptz not null default now(),
+  primary key(user_id, post_id)
+);
+create index if not exists saved_posts_user_created_idx on public.saved_posts(user_id, created_at desc);
+
 create table if not exists public.comments (
   id uuid primary key default gen_random_uuid(),
   post_id uuid not null references public.posts(id) on delete cascade,
@@ -165,6 +173,7 @@ alter table public.profiles enable row level security;
 alter table public.posts enable row level security;
 alter table public.follows enable row level security;
 alter table public.post_likes enable row level security;
+alter table public.saved_posts enable row level security;
 alter table public.comments enable row level security;
 alter table public.conversations enable row level security;
 alter table public.conversation_members enable row level security;
@@ -190,6 +199,10 @@ create policy "Followed users accept requests" on public.follows for update to a
 create policy "Likes visible to members" on public.post_likes for select to authenticated using (true);
 create policy "Users like as themselves" on public.post_likes for insert to authenticated with check (auth.uid() = user_id);
 create policy "Users remove own likes" on public.post_likes for delete to authenticated using (auth.uid() = user_id);
+
+create policy "Users view own saved posts" on public.saved_posts for select to authenticated using (auth.uid() = user_id);
+create policy "Users save posts as themselves" on public.saved_posts for insert to authenticated with check (auth.uid() = user_id);
+create policy "Users unsave own posts" on public.saved_posts for delete to authenticated using (auth.uid() = user_id);
 
 create policy "Comments visible to members" on public.comments for select to authenticated using (true);
 create policy "Users comment as themselves" on public.comments for insert to authenticated with check (auth.uid() = author_id);
