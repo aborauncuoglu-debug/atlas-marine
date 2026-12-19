@@ -35,6 +35,8 @@ jobs:
           grep -q 'function saveAtlasProfile' index.html
           grep -q 'async function loadAtlasPosts' index.html
           grep -q 'async function loadAtlasStories' index.html
+          grep -q 'async function loadAtlasReels' index.html
+          grep -q "data-view=\"reels\"" index.html
           grep -q 'async function publishAtlasStory' index.html
           grep -q "from('story-media')" index.html
           grep -q 'story-media' supabase/migrations/20261219_stories_24h.sql
