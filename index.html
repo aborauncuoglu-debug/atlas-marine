@@ -455,6 +455,23 @@ async function renderAtlasGroupControls(conversationId){
   }
   panel.append(row);
  });
+ if(isCreator){
+  const tools=document.createElement('div');tools.className='people-search';tools.style.marginTop='10px';
+  const input=document.createElement('input');input.type='search';input.placeholder='Gruba eklenecek kullanıcı adı';input.maxLength=60;
+  const add=document.createElement('button');add.className='btn';add.textContent='Üye ekle';
+  add.onclick=async()=>{
+   const q=input.value.trim().replace(/[,%()]/g,' ');if(q.length<2){toast('En az 2 karakter yaz');return;}
+   add.disabled=true;
+   const {data:people,error:searchError}=await atlasClient.from('profiles').select('id,username,display_name').or('username.ilike.%'+q+'%,display_name.ilike.%'+q+'%').neq('id',atlasSession.user.id).limit(8);
+   if(searchError){add.disabled=false;toast('Kullanıcı aranamadı: '+searchError.message);return;}
+   const candidate=(people||[]).find(p=>!members.some(m=>m.user_id===p.id));
+   if(!candidate){add.disabled=false;toast('Yeni bir grup üyesi bulunamadı');return;}
+   const {error:addError}=await atlasClient.from('conversation_members').insert({conversation_id:conversationId,user_id:candidate.id});
+   add.disabled=false;if(addError){toast('Üye eklenemedi: '+addError.message);return;}
+   toast((candidate.display_name||candidate.username||'Kullanıcı')+' gruba eklendi.');await renderAtlasGroupControls(conversationId);
+  };
+  tools.append(input,add);panel.append(tools);
+ }
  if(!isCreator){
   const leave=document.createElement('button');leave.className='btn secondary';leave.style.marginTop='9px';leave.textContent='Gruptan ayrıl';leave.onclick=async()=>{if(!confirm('Bu gruptan ayrılmak istiyor musun?'))return;leave.disabled=true;const {error}=await atlasClient.from('conversation_members').delete().eq('conversation_id',conversationId).eq('user_id',atlasSession.user.id);if(error){leave.disabled=false;toast('Gruptan ayrılamadın: '+error.message);return;}closeAtlasChat();await loadAtlasConversations();toast('Gruptan ayrıldın.');};panel.append(leave);
  }
