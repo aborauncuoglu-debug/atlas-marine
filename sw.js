@@ -1,4 +1,4 @@
-const CACHE_NAME = "atlas-shell-v48";
+const CACHE_NAME = "atlas-shell-v49";
 const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./atlas-icon.svg", "./atlas-logo.svg", "./supabase-config.js"];
 
 self.addEventListener("install", event => {
@@ -31,7 +31,16 @@ self.addEventListener("fetch", event => {
         }
         return response;
       } catch (error) {
-        return (await caches.match("./index.html")) || Response.error();
+        // Only the app's real home page may use the offline shell.
+        // Never substitute index.html for a versioned test page: that
+        // disguises a failed navigation as an old application release.
+        if (url.pathname === "/atlas-marine/" || url.pathname.endsWith("/index.html")) {
+          return (await caches.match("./index.html")) || Response.error();
+        }
+        return new Response("ATLAS sayfası şu anda ağa erişemiyor. İnternet bağlantısını kontrol edip yeniden deneyin.", {
+          status: 503,
+          headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" }
+        });
       }
     })());
     return;
