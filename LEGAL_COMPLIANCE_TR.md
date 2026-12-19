@@ -17,7 +17,8 @@
 - avatars ve post-media bucket'ları public; story-media private. Kullanıcıya public medya içeriğinin erişim niteliği açıkça anlatılmalı.
 - Supabase projesinin canlı proje bilgisinde bölgesi `eu-west-1` (Europe West / Ireland) olarak görünüyor. Bu konum Türkiye dışındadır. Türkiye'den kişisel verilerin bu altyapıya aktarımı KVKK m.9 kapsamında ayrıca değerlendirilmelidir. AB'de sunucu kullanılması tek başına hukuka uygun aktarım anlamına gelmez.
 - Kodda gönderi şikâyeti ve kullanıcı engelleme işlevleri mevcut.
-- İncelenen index.html içinde tamamlanmış, görünür hesap silme/veri talebi akışı veya gizlilik/kullanım koşulları bağlantıları tespit edilmedi.
+- v55 kodunda parola yeniden doğrulaması ve açık metin onayı isteyen hesap silme arayüzü ile JWT doğrulamalı Edge Function eklendi; profil ilişkili kayıtlar için ON DELETE CASCADE ve kullanıcı klasörlerindeki üç medya bucket'ı temizleniyor. Gerçek hesap üzerinde uçtan uca test edilmediği için işlevin tamamlandığı henüz doğrulanmış değildir.
+- Gizlilik/kullanım koşulları bağlantıları henüz uygulamaya yayımlanmadı; hukuk metinleri iç taslak durumunda.
 - Veri sorumlusu kimliği kullanıcı beyanına göre Ahmet Bora Uncuoğlu (şahıs işletmesi) olarak güncellendi. Destek/KVKK e-postası borauncuoglu@hotmail.com; tebligat adresi kullanıcı tarafından bildirildi. Resmî kayıt ve operasyonel takip doğrulaması bekleniyor.
 
 ## Yayın öncesi uyum işleri
