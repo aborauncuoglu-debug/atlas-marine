@@ -418,7 +418,7 @@ async function createAtlasGroup(){
  }catch(error){toast('Grup oluşturulamadı: '+error.message);}
  finally{button.disabled=false;}
 }
-async function loadAtlasConversations(){
+async async function loadAtlasConversations(){
  if(!atlasClient||!atlasSession)return;
  const target=document.getElementById('conversation-list');
  const {data,error}=await atlasClient.from('conversation_members').select('conversation_id,conversations(id,is_group,title,created_at,conversation_members(user_id,profiles(display_name,username)))').eq('user_id',atlasSession.user.id).order('joined_at',{ascending:false}).limit(50);
