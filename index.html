@@ -66,14 +66,40 @@
   function openComposer(){document.getElementById('composer').classList.add('open');document.getElementById('posttext').focus()}
   function closeComposer(){document.getElementById('composer').classList.remove('open')}
   const POSTS_KEY='atlas-local-posts-v1';
-  function bindLike(button){button.addEventListener('click',()=>{button.classList.toggle('liked');const n=button.querySelector('b');n.textContent=Number(n.textContent)+(button.classList.contains('liked')?1:-1);button.firstChild.textContent=button.classList.contains('liked')?'♥ ':'♡ ';});}
+  function bindLike(button){button.addEventListener('click',async()=>{const post=button.closest('.post'),id=post?.dataset.postId;const serverPost=!!(atlasClient&&atlasSession&&id&&/^[0-9a-f-]{36}$/i.test(id));if(serverPost){button.disabled=true;const liked=button.classList.contains('liked');const result=liked?await atlasClient.from('post_likes').delete().eq('post_id',id).eq('user_id',atlasSession.user.id):await atlasClient.from('post_likes').insert({post_id:id,user_id:atlasSession.user.id});button.disabled=false;if(result.error){toast('Beğeni kaydedilemedi: '+result.error.message);return;}button.classList.toggle('liked',!liked);button.firstChild.textContent=!liked?'♥ ':'♡ ';const {count}=await atlasClient.from('post_likes').select('*',{count:'exact',head:true}).eq('post_id',id);button.querySelector('b').textContent=count??0;return;}button.classList.toggle('liked');const n=button.querySelector('b');n.textContent=Number(n.textContent)+(button.classList.contains('liked')?1:-1);button.firstChild.textContent=button.classList.contains('liked')?'♥ ':'♡ ';});}
   function renderLocalPost(item){const p=document.createElement('article');p.className='card post';p.dataset.category=item.category||'Yelken';if(item.id)p.dataset.postId=item.id;const head=document.createElement('div');head.className='posthead';head.innerHTML='<div class="avatar">A</div><div class="postmeta"><strong></strong><small></small></div>';head.querySelector('strong').textContent=item.author_name||'ATLAS Denizcisi';head.querySelector('small').textContent=item.date||'Bu cihazda kayıtlı';const body=document.createElement('p');body.textContent=item.text;const actions=document.createElement('div');actions.className='postactions';actions.innerHTML='<button class="like">♡ <b>0</b></button><button type="button" onclick="toggleComments(this)">♧ Yorum</button><button type="button" onclick="sharePost(this)">↗ Paylaş</button>';p.append(head,body,actions);bindLike(p.querySelector('.like'));return p;}
   function loadLocalPosts(){try{const saved=JSON.parse(localStorage.getItem(POSTS_KEY)||'[]');saved.reverse().forEach(item=>document.getElementById('posts').prepend(renderLocalPost(item)));}catch(error){console.warn('ATLAS yerel gönderileri okunamadı',error);}}
-  async function publishPost(){const t=document.getElementById('posttext').value.trim();if(!t){toast('Önce paylaşımını yaz');return}const category=document.getElementById('postcategory').value;const item={id:(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random()),text:t,category,date:'Şimdi',author_name:atlasSession?.user?.user_metadata?.display_name||'ATLAS Denizcisi'};if(atlasClient&&atlasSession){const {data,error}=await atlasClient.from('posts').insert({author_id:atlasSession.user.id,body:t,category}).select('id,body,category,created_at').single();if(!error&&data){item.id=data.id;item.date=new Date(data.created_at).toLocaleString('tr-TR');item.server_saved=true;}else{console.warn('ATLAS server post unavailable; using local fallback',error);}}const p=renderLocalPost(item);document.getElementById('posts').prepend(p);if(!item.server_saved){try{const saved=JSON.parse(localStorage.getItem(POSTS_KEY)||'[]');saved.push(item);localStorage.setItem(POSTS_KEY,JSON.stringify(saved.slice(-50)));}catch(error){toast('Gönderi eklendi ancak cihazda saklanamadı');return}}document.getElementById('posttext').value='';closeComposer();showView('feed');toast(item.server_saved?'Gönderin ATLAS sunucusuna kaydedildi':'Gönderin bu cihazda saklandı; sunucu için veritabanı kurulumu gerekli');}
+  async function publishPost(){const t=document.getElementById('posttext').value.trim();if(!t){toast('Önce paylaşımını yaz');return}const category=document.getElementById('postcategory').value;const item={id:(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random()),text:t,category,date:'Şimdi',author_name:atlasSession?.user?.user_metadata?.display_name||'ATLAS Denizcisi'};if(atlasClient&&atlasSession){const {data,error}=await atlasClient.from('posts').insert({author_id:atlasSession.user.id,body:t,category}).select('id,body,category,created_at').single();if(!error&&data){item.id=data.id;item.date=new Date(data.created_at).toLocaleString('tr-TR');item.server_saved=true;}else{console.warn('ATLAS server post unavailable; using local fallback',error);}}const p=renderLocalPost(item);if(item.server_saved)p.dataset.serverPost='true';document.getElementById('posts').prepend(p);if(!item.server_saved){try{const saved=JSON.parse(localStorage.getItem(POSTS_KEY)||'[]');saved.push(item);localStorage.setItem(POSTS_KEY,JSON.stringify(saved.slice(-50)));}catch(error){toast('Gönderi eklendi ancak cihazda saklanamadı');return}}document.getElementById('posttext').value='';closeComposer();showView('feed');toast(item.server_saved?'Gönderin ATLAS sunucusuna kaydedildi':'Gönderin bu cihazda saklandı; sunucu için veritabanı kurulumu gerekli');}
   const COMMENTS_KEY='atlas-comments-v1';
   function postKey(post){if(!post.dataset.postId){const text=post.querySelector('p')?.textContent||'post';post.dataset.postId='sample-'+Array.from(text).reduce((h,ch)=>((h*31)+ch.charCodeAt(0))>>>0,7).toString(36)}return post.dataset.postId}
   function readComments(){try{return JSON.parse(localStorage.getItem(COMMENTS_KEY)||'{}')}catch(e){return {}}}
-  function toggleComments(button){const post=button.closest('.post');if(!post)return;let panel=post.querySelector('.comments-panel');if(panel){panel.remove();return}const key=postKey(post);panel=document.createElement('div');panel.className='comments-panel';const list=document.createElement('div');list.className='comment-list';const comments=readComments()[key]||[];comments.forEach(c=>{const item=document.createElement('div');item.className='comment-item';const name=document.createElement('strong');name.textContent=c.name||'ATLAS Denizcisi';const body=document.createElement('span');body.textContent=c.text;item.append(name,body);list.append(item)});const form=document.createElement('form');form.className='comment-compose';const input=document.createElement('input');input.placeholder='Yorumunu yaz...';input.maxLength=500;input.required=true;const send=document.createElement('button');send.type='submit';send.textContent='Gönder';form.append(input,send);form.addEventListener('submit',e=>{e.preventDefault();const text=input.value.trim();if(!text)return;const data=readComments();data[key]=data[key]||[];data[key].push({name:'ATLAS Denizcisi',text,date:new Date().toISOString()});try{localStorage.setItem(COMMENTS_KEY,JSON.stringify(data))}catch(err){toast('Yorum cihazda saklanamadı');return}const item=document.createElement('div');item.className='comment-item';const name=document.createElement('strong');name.textContent='ATLAS Denizcisi';const body=document.createElement('span');body.textContent=text;item.append(name,body);list.append(item);input.value='';toast('Yorumun bu cihazda saklandı')});panel.append(list,form);post.append(panel);input.focus()}
+  async function toggleComments(button){
+    const post=button.closest('.post');if(!post)return;
+    let panel=post.querySelector('.comments-panel');if(panel){panel.remove();return;}
+    const key=postKey(post),serverPost=!!(atlasClient&&atlasSession&&/^[0-9a-f-]{36}$/i.test(key));
+    panel=document.createElement('div');panel.className='comments-panel';
+    const list=document.createElement('div');list.className='comment-list';
+    const form=document.createElement('form');form.className='comment-compose';
+    const input=document.createElement('input');input.placeholder='Yorumunu yaz...';input.maxLength=2000;input.required=true;
+    const send=document.createElement('button');send.type='submit';send.textContent='Gönder';form.append(input,send);
+    const addComment=(name,text)=>{const item=document.createElement('div');item.className='comment-item';const strong=document.createElement('strong');strong.textContent=name||'ATLAS Denizcisi';const body=document.createElement('span');body.textContent=text;item.append(strong,body);list.append(item);};
+    if(serverPost){
+      const {data,error}=await atlasClient.from('comments').select('body,created_at,profiles(display_name,username)').eq('post_id',key).order('created_at',{ascending:true}).limit(100);
+      if(error){toast('Yorumlar yüklenemedi: '+error.message);}else (data||[]).forEach(c=>addComment(c.profiles?.display_name||c.profiles?.username||'ATLAS Denizcisi',c.body));
+    }else (readComments()[key]||[]).forEach(c=>addComment(c.name,c.text));
+    form.addEventListener('submit',async e=>{
+      e.preventDefault();const text=input.value.trim();if(!text)return;
+      if(serverPost){
+        send.disabled=true;const {data,error}=await atlasClient.from('comments').insert({post_id:key,author_id:atlasSession.user.id,body:text}).select('id').single();send.disabled=false;
+        if(error){toast('Yorum kaydedilemedi: '+error.message);return;}
+        addComment(atlasSession.user.user_metadata?.display_name||'ATLAS Denizcisi',text);input.value='';toast('Yorumun ATLAS sunucusuna kaydedildi.');return;
+      }
+      const data=readComments();data[key]=data[key]||[];data[key].push({name:'ATLAS Denizcisi',text,date:new Date().toISOString()});
+      try{localStorage.setItem(COMMENTS_KEY,JSON.stringify(data));}catch(err){toast('Yorum cihazda saklanamadı');return;}
+      addComment('ATLAS Denizcisi',text);input.value='';toast('Yorumun bu cihazda saklandı');
+    });
+    panel.append(list,form);post.append(panel);input.focus();
+  }
   async function sharePost(button){const post=button.closest('.post');const text=post?.querySelector('p')?.textContent||'ATLAS — Denizcilerin Sosyal Ağı';try{if(navigator.share)await navigator.share({title:'ATLAS',text,url:location.href});else if(navigator.clipboard){await navigator.clipboard.writeText(text+' — ATLAS');toast('Paylaşım metni kopyalandı')}else toast('Paylaşım bu tarayıcıda desteklenmiyor')}catch(e){if(e.name!=='AbortError')toast('Paylaşım başlatılamadı')}}
   loadLocalPosts();
   function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),2400)}
@@ -90,10 +116,18 @@ async function loadAtlasPosts(){
  const {data,error}=await atlasClient.from('posts').select('id,body,category,created_at,profiles(display_name,username)').order('created_at',{ascending:false}).limit(30);
  if(error){console.warn('ATLAS server feed not ready:',error.message);return;}
  document.querySelectorAll('#posts .post[data-server-post="true"]').forEach(node=>node.remove());
- (data||[]).reverse().forEach(item=>{
+ for(const item of (data||[]).reverse()){
   const p=renderLocalPost({id:item.id,text:item.body,category:item.category,date:new Date(item.created_at).toLocaleString('tr-TR'),author_name:item.profiles?.display_name||item.profiles?.username||'ATLAS Denizcisi'});
-  p.dataset.serverPost='true';document.getElementById('posts').prepend(p);
- });
+  p.dataset.serverPost='true';
+  const like=p.querySelector('.like');
+  const [{count},{data:mine}]=await Promise.all([
+   atlasClient.from('post_likes').select('*',{count:'exact',head:true}).eq('post_id',item.id),
+   atlasClient.from('post_likes').select('post_id').eq('post_id',item.id).eq('user_id',atlasSession.user.id).maybeSingle()
+  ]);
+  like.querySelector('b').textContent=count??0;
+  if(mine){like.classList.add('liked');like.firstChild.textContent='♥ ';}
+  document.getElementById('posts').prepend(p);
+ }
 }
 function openProfileEditor(){
  if(!atlasClient||!atlasSession){toast('Profilini düzenlemek için önce giriş yap');openAuth();return;}
