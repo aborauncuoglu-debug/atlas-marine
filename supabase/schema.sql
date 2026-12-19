@@ -284,3 +284,17 @@ drop policy if exists "ATLAS users delete own post media" on storage.objects;
 create policy "ATLAS users delete own post media"
 on storage.objects for delete to authenticated
 using (bucket_id = 'post-media' and (storage.foldername(name))[1] = auth.uid()::text);
+
+-- Enable Supabase Realtime for direct message inserts (safe to re-run).
+do $$
+begin
+  if not exists (
+    select 1 from pg_publication_tables
+    where pubname = 'supabase_realtime'
+      and schemaname = 'public'
+      and tablename = 'messages'
+  ) then
+    alter publication supabase_realtime add table public.messages;
+  end if;
+end
+$$;
