@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#071c2b">
+  <meta name="theme-color" content="#164b70">
   <meta name="description" content="ATLAS — Denizcilerin sosyal ağı. Denizden insanlarla tanış, keşfet ve paylaş.">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="./atlas-icon.svg">
@@ -33,15 +33,15 @@
     .people-search{display:flex;gap:8px;margin:12px 0}.people-search input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:12px}.people-results{display:grid;gap:10px}.person-row{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:13px;background:#fff}.person-row .postmeta{min-width:0}.person-row .postmeta small{overflow-wrap:anywhere}.person-row button{flex:none}.person-stats{font-size:12px;color:var(--muted);margin-top:3px}.profile-social{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.profile-social button{border:1px solid var(--line);border-radius:10px;background:#f5fafb;padding:9px 12px}.notice-row{padding:12px;border:1px solid var(--line);border-radius:12px;margin:8px 0}.notice-row small{display:block;color:var(--muted);margin-top:4px}.notice-actions{display:flex;gap:8px;margin-top:9px}
     .comments-panel{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}.comment-list{display:grid;gap:8px;margin-bottom:10px}.comment-item{background:#f3f7f8;border-radius:10px;padding:9px 11px;font-size:13px}.comment-item strong{display:block;font-size:12px;margin-bottom:2px}.comment-compose{display:flex;gap:8px}.comment-compose input{min-width:0;flex:1;border:1px solid var(--line);border-radius:20px;padding:10px 13px;background:#fff}.save-post.saved{color:#087eaa;font-weight:800}.save-post{white-space:nowrap}.comment-compose button{border:0;border-radius:20px;padding:0 14px;background:var(--navy2);color:#fff;font-weight:700}
 
-    .welcome-screen{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:24px 20px;background:radial-gradient(ellipse at 50% 34%,#123d68 0%,#061b3a 54%,#020d22 100%);color:#fff;text-align:center;overflow:hidden}
+    .welcome-screen{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:24px 20px;background:linear-gradient(180deg,#dce9ed 0%,#f1d9b8 33%,#2c7294 34%,#124766 100%);color:#fff;text-align:center;overflow:hidden}
     .welcome-inner{width:min(100%,440px);display:flex;flex-direction:column;align-items:center}
-    .welcome-logo{width:clamp(230px,60vw,310px);height:auto;aspect-ratio:1;object-fit:contain;border-radius:0;filter:drop-shadow(0 16px 32px #0008)}
-    .welcome-wordmark{font-size:clamp(42px,11vw,58px);letter-spacing:10px;font-weight:850;margin:0 0 4px;padding-left:10px;color:#f0bd62;text-shadow:0 3px 18px #0007}
-    .welcome-tagline{font-size:clamp(14px,3.7vw,17px);letter-spacing:2px;text-transform:uppercase;color:#f4f7fc;margin:0 0 38px}
+    .welcome-logo{width:clamp(280px,78vw,390px);height:auto;max-height:48svh;object-fit:contain;border-radius:18px;filter:drop-shadow(0 12px 24px #092b3d55)}
+    .welcome-wordmark{display:none}
+    .welcome-tagline{display:none}
     .welcome-actions{width:min(100%,330px);display:grid;gap:13px}
     .welcome-actions button{width:100%;min-height:54px;border-radius:14px;font-size:16px;font-weight:800;letter-spacing:.2px}
-    .welcome-signup{border:0;background:linear-gradient(135deg,#f7d58b,#d99a3d);color:#071b35;box-shadow:0 8px 24px #0004}
-    .welcome-login{border:1px solid #e8bd70;background:#ffffff08;color:#fff}
+    .welcome-signup{border:0;background:#f2dfbd;color:#173f59;box-shadow:0 8px 24px #092b3d33}
+    .welcome-login{border:1px solid #f4ead9;background:#ffffff18;color:#fff}
     body:not(.app-ready)>header,body:not(.app-ready)>.layout,body:not(.app-ready)>.mobile-nav{display:none!important}
     body.app-ready>.welcome-screen{display:none}
   
@@ -54,7 +54,7 @@
 </style>
 </head>
 <body>
-<section class="welcome-screen" id="welcome-screen" aria-label="ATLAS Denizcilerin Sosyal Ağı"><div class="welcome-inner"><img class="welcome-logo" src="./atlas-icon.svg" alt="ATLAS pusula ve yelken logosu"><div class="welcome-wordmark">ATLAS</div><p class="welcome-tagline">DENİZCİLERİN SOSYAL AĞI</p><div class="welcome-actions"><button class="welcome-signup" type="button" onclick="openAuth('signup')">Yeni Üye Ol</button><button class="welcome-login" type="button" onclick="openAuth('login')">Giriş Yap</button></div></div></section>
+<section class="welcome-screen" id="welcome-screen" aria-label="ATLAS Denizcilerin Sosyal Ağı"><div class="welcome-inner"><img class="welcome-logo" src="./atlas-logo.svg" alt="ATLAS — Denizcilerin Sosyal Ağı"><div class="welcome-actions"><button class="welcome-signup" type="button" onclick="openAuth('signup')">Yeni Üye Ol</button><button class="welcome-login" type="button" onclick="openAuth('login')">Giriş Yap</button></div></div></section>
 <header class="top"><div class="brand"><img src="./atlas-icon.svg" alt="" class="brand-logo"> ATLAS</div><div class="top-actions"><button class="btn" id="auth-open" style="padding:8px 13px" onclick="openAuth()">Giriş yap</button><button class="iconbtn" aria-label="Bildirimler" title="Bildirimler" onclick="showView('notifications')">♧<span class="notification-count" id="notification-count" aria-live="polite"></span></button><button class="iconbtn" aria-label="Profil" onclick="showView('profile')">☻</button></div></header>
 <div class="layout">
   <aside class="left"><div class="sidecard"><div class="nav" id="sidenav">
