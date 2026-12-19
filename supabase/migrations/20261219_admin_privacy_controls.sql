@@ -27,6 +27,18 @@ $$;
 revoke all on function public.is_atlas_admin() from public;
 grant execute on function public.is_atlas_admin() to authenticated;
 
+create or replace function public.atlas_profile_is_private(profile_uuid uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $
+  select coalesce((select p.is_private from public.profiles p where p.id = profile_uuid), false);
+$;
+revoke all on function public.atlas_profile_is_private(uuid) from public;
+grant execute on function public.atlas_profile_is_private(uuid) to authenticated;
+
 -- Private profiles and their posts are visible only to the owner and accepted followers.
 drop policy if exists "Profiles are viewable" on public.profiles;
 create policy "Profiles are viewable"
@@ -49,10 +61,7 @@ create policy "Authenticated users read posts"
     not public.atlas_users_blocked(auth.uid(), author_id)
     and (
       auth.uid() = author_id
-      or not exists (
-        select 1 from public.profiles p
-        where p.id = posts.author_id and p.is_private = true
-      )
+      or not public.atlas_profile_is_private(author_id)
       or exists (
         select 1 from public.follows f
         where f.follower_id = auth.uid()
