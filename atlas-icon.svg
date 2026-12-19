@@ -1,20 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
 <defs>
- <linearGradient id="sea" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0c4568"/><stop offset="1" stop-color="#061a32"/></linearGradient>
- <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eaffff"/><stop offset=".55" stop-color="#74e7f2"/><stop offset="1" stop-color="#159bc5"/></linearGradient>
+ <linearGradient id="ocean" x2="1" y2="1"><stop stop-color="#174f68"/><stop offset=".55" stop-color="#092b43"/><stop offset="1" stop-color="#061b30"/></linearGradient>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffe9ae"/><stop offset="1" stop-color="#c58b3b"/></linearGradient>
+ <linearGradient id="coat" x2="0" y2="1"><stop stop-color="#f8fbf7"/><stop offset="1" stop-color="#a9c5cf"/></linearGradient>
+ <clipPath id="inner"><circle cx="256" cy="238" r="184"/></clipPath>
 </defs>
-<rect width="512" height="512" rx="112" fill="url(#sea)"/>
-<circle cx="256" cy="238" r="190" fill="none" stroke="#39c5d9" stroke-width="9" opacity=".9"/>
-<circle cx="256" cy="238" r="166" fill="none" stroke="#ffffff" stroke-width="3" opacity=".28"/>
-<path d="M256 48l15 49-15-9-15 9zM446 238l-49 15 9-15-9-15zM256 428l-15-49 15 9 15-9zM66 238l49-15-9 15 9 15z" fill="#eaffff"/>
-<!-- bold maritime anchor -->
-<g fill="none" stroke="url(#metal)" stroke-width="25" stroke-linecap="round" stroke-linejoin="round">
- <path d="M256 139v188"/>
- <circle cx="256" cy="111" r="30"/>
- <path d="M181 235v48c0 51 33 88 75 88s75-37 75-88v-48"/>
- <path d="M137 271c18 0 31-13 44-36 12 24 34 39 75 39s63-15 75-39c13 23 26 36 44 36"/>
+<rect width="512" height="512" rx="112" fill="url(#ocean)"/>
+<circle cx="256" cy="238" r="202" fill="none" stroke="url(#gold)" stroke-width="8"/>
+<circle cx="256" cy="238" r="187" fill="none" stroke="#d9f5f4" stroke-width="2" opacity=".55"/>
+<g clip-path="url(#inner)">
+ <path d="M52 355Q130 317 208 350T365 350T520 346V470H52Z" fill="#0b4961"/>
+ <path d="M48 386Q125 355 204 384T360 383T520 378" fill="none" stroke="#51c5d0" stroke-width="8" opacity=".8"/>
+ <!-- captain left -->
+ <path d="M85 365Q92 280 151 267Q194 264 220 311L235 405H76Z" fill="url(#coat)" stroke="#d6e8e9" stroke-width="4"/>
+ <path d="M132 277L153 310L176 277" fill="#123b50" stroke="#c9dce0" stroke-width="5"/>
+ <path d="M113 202Q108 143 151 125Q196 116 214 161L211 222Q198 271 159 273Q120 260 113 202Z" fill="#d8a477" stroke="#704d3c" stroke-width="5"/>
+ <path d="M112 180Q104 124 155 108Q206 108 219 158L210 168Q185 145 150 158Q132 166 112 180Z" fill="#263747"/>
+ <path d="M104 148Q155 89 224 139L214 151Q166 132 118 166Z" fill="#f2f5f0" stroke="url(#gold)" stroke-width="6"/>
+ <path d="M135 203Q147 192 159 203M177 202Q190 192 201 202" fill="none" stroke="#49362f" stroke-width="5" stroke-linecap="round"/>
+ <path d="M158 228Q171 236 185 225" fill="none" stroke="#704d3c" stroke-width="4" stroke-linecap="round"/>
+ <path d="M145 245Q166 258 191 243" fill="none" stroke="#604235" stroke-width="7" stroke-linecap="round"/>
+ <!-- co-captain right -->
+ <path d="M278 365Q292 282 351 266Q402 264 432 313L447 405H268Z" fill="url(#coat)" stroke="#d6e8e9" stroke-width="4"/>
+ <path d="M328 277L350 310L373 276" fill="#123b50" stroke="#c9dce0" stroke-width="5"/>
+ <path d="M310 204Q305 145 350 126Q397 117 418 163L415 221Q400 269 359 273Q320 258 310 204Z" fill="#e8b98f" stroke="#805b46" stroke-width="5"/>
+ <path d="M307 178Q300 130 350 111Q401 110 423 159L415 174Q383 144 347 157Q326 164 307 178Z" fill="#25394b"/>
+ <path d="M299 145Q353 91 431 141L418 155Q370 132 314 164Z" fill="#f5f7f2" stroke="url(#gold)" stroke-width="6"/>
+ <path d="M330 204Q342 194 354 204M373 204Q386 194 399 204" fill="none" stroke="#49362f" stroke-width="5" stroke-linecap="round"/>
+ <path d="M354 228Q368 235 382 225" fill="none" stroke="#805b46" stroke-width="4" stroke-linecap="round"/>
+ <path d="M341 245Q363 256 388 243" fill="none" stroke="#76513f" stroke-width="7" stroke-linecap="round"/>
 </g>
-<path d="M104 386c43-22 88-22 132 0s89 22 132 0 55-22 40-14" fill="none" stroke="#39c5d9" stroke-width="13" stroke-linecap="round"/>
-<path d="M95 418c43-22 88-22 132 0s89 22 132 0 55-22 58-20" fill="none" stroke="#eaffff" stroke-width="7" stroke-linecap="round" opacity=".9"/>
-<text x="256" y="480" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" font-weight="800" letter-spacing="9" fill="#fff">ATLAS</text>
+<path d="M65 421Q145 394 225 421T385 421T500 416" fill="none" stroke="#6ad3d8" stroke-width="7" stroke-linecap="round"/>
+<path d="M82 442Q158 420 232 442T382 442T490 438" fill="none" stroke="#e3f7f4" stroke-width="3" opacity=".8"/>
+<rect x="110" y="455" width="292" height="46" rx="20" fill="#08263a" stroke="url(#gold)" stroke-width="3"/>
+<text x="256" y="487" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" font-weight="800" letter-spacing="8" fill="#fff">ATLAS</text>
 </svg>
