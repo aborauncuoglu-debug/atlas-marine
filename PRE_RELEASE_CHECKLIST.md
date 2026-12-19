@@ -11,6 +11,9 @@
 - [x] Profil, sosyal akış, hikâyeler, mesajlaşma, davet ve işletme rehberi için temel arayüz/veritabanı altyapısı
 
 ## Genel kullanıma açılmadan önce
+- [x] Kayıt ekranına doğrulama e-postası yeniden gönderme ve doğrulanmamış e-posta için açıklayıcı hata akışı eklendi (v54 kod değişikliği; SMTP olmadan teslimat doğrulanamaz)
+- [ ] Supabase Auth için özel SMTP yapılandır; varsayılan gönderici 2 e-posta/saat sınırına sahip ve yalnızca ekip adreslerine gönderim yapıyor
+- [ ] Gerçek e-posta adresine doğrulama teslimatı, bağlantı dönüşü ve ilk giriş uçtan uca test edilsin
 - [ ] Supabase Auth içinde sızdırılmış parola korumasını etkinleştir
 - [ ] İki ayrı gerçek hesapla kayıt, e-posta doğrulama, giriş ve parola sıfırlamayı uçtan uca test et
 - [ ] İki hesapla takip, gönderi, yorum, beğeni, engelleme, şikâyet ve gizli profil RLS testlerini tamamla
@@ -26,7 +29,7 @@
 - [x] KVKK, gizlilik, kullanım koşulları ve topluluk kuralları için iç taslak oluşturuldu (`LEGAL_TEXTS_DRAFT_TR.md`); yayıma hazır değil
 - [ ] LEGAL_COMPLIANCE_TR.md içindeki veri envanteri, veri sorumlusu kimliği ve hukuki inceleme tamamlanmalı
 - [ ] Hesap silme ve ilgili kişi başvuru akışı gerçek veriler üzerinde test edilmeli
-- [ ] Supabase EU Central konumu için yurt dışına veri aktarım mekanizması hukukçu tarafından doğrulanmalı
+- [ ] Supabase eu-west-1 (Ireland) konumu için yurt dışına veri aktarım mekanizması hukukçu tarafından doğrulanmalı
 - [ ] Aydınlatma metni ve açık rıza ayrı tasarlanmalı; pazarlama izinleri ve çerez tercihleri ayrıca ele alınmalı
 - [ ] Gizlilik, kullanım koşulları, topluluk kuralları ve destek iletişim bilgileri doğrulanıp yayımlanmalı
 - [ ] KVKK/GDPR kapsamı ve VERBİS yükümlülüğü hukukçu tarafından değerlendirilmelidir
