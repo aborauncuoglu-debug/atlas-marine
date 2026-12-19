@@ -26,6 +26,8 @@ ATLAS, denizcileri, tekne sahiplerini ve deniz tutkunlarını bir araya getirmey
 - `supabase/migrations/20261219_stories_24h.sql`: 24 saatlik hikâyeler, takipçi/gizli profil erişim kuralları ve private medya bucket'ı
 - `supabase/migrations/20261219_group_member_management.sql`: grup kurucusunun üye çıkarması ve üyelerin gruptan ayrılması için RLS kuralları
 - `supabase/migrations/20261219_business_directory.sql`: marina, tekne servisi, yakıt, ekipman, restoran/kafe ve deniz turizmi işletmeleri için onaylı rehber
+- `supabase/migrations/20261219_function_privileges_and_story_block_guard.sql`: güvenlik yardımcılarının çağrı izinleri ve hikâyelerde engelleme kontrolü
+- `supabase/migrations/20261219_move_atlas_security_helpers_to_private_schema.sql`: SECURITY DEFINER yardımcılarını API'ye açık olmayan private şemaya taşıma
 - `index.html`: uygulama arayüzü ve istemci etkileşimleri
 - `manifest.webmanifest`: ana ekrana eklenebilir uygulama tanımı
 - `sw.js`: temel statik dosya önbelleği
@@ -45,7 +47,7 @@ GitHub Pages gibi HTTPS sağlayan statik bir barındırma üzerinde yayınlandı
 ## Kurulum
 Türkçe adım adım kurulum: [SUPABASE_SETUP_TR.md](./SUPABASE_SETUP_TR.md).
 
-Kurulum sırası: `schema.sql` → `moderation.sql` → `storage.sql` → `20261219_follow_identity_guard.sql` → `20261219_admin_privacy_controls.sql` → `20261219_server_notifications.sql` → `20261219_stories_24h.sql` → `20261219_group_member_management.sql` → `20261219_business_directory.sql`. Yönetici rolü SQL Editor'den ayrıca ve açıkça atanır.
+Kurulum sırası: `schema.sql` → `moderation.sql` → `storage.sql` → `20261219_follow_identity_guard.sql` → `20261219_admin_privacy_controls.sql` → `20261219_server_notifications.sql` → `20261219_stories_24h.sql` → `20261219_group_member_management.sql` → `20261219_business_directory.sql` → `20261219_function_privileges_and_story_block_guard.sql` → `20261219_move_atlas_security_helpers_to_private_schema.sql`. Yönetici rolü SQL Editor'den ayrıca ve açıkça atanır.
 
 **Önemli:** `20261219_support_tables_and_avatars.sql` tekrarlı eski bir taslaktır; çalıştırılmamalıdır.
 
