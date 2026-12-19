@@ -74,7 +74,7 @@ SQL dosyasını GitHub'dan açarken tarayıcının sayfa çevirisini kapat. SQL 
 
 
 ## 12. Denizcilik rehberi ve davet sistemi
-- Denizcilik rehberi; marina, tekne servisi/bakım, yakıt, tekne ekipmanı, restoran/kafe ve deniz turizmi kategorilerini içerir. Üye önerileri önce incelemeye alınır; yalnızca onaylanan kayıtlar listelenir.
+- Denizcilik rehberi; marina, tekne servisi/bakım, yakıt, tekne ekipmanı, restoran/kafe, deniz turizmi ve eğlence/etkinlik kategorilerini içerir. Üye önerileri önce incelemeye alınır; yalnızca onaylanan kayıtlar listelenir.
 - Profil ekranındaki “Arkadaşlarını ATLAS'a davet et” alanı kişisel davet bağlantısı oluşturur. Bağlantı WhatsApp veya cihazın paylaşım menüsüyle gönderilebilir.
 - Davet bağlantısıyla kayıt olan kullanıcılar davet geçmişine kaydedilir. Her davet bağlantısı varsayılan olarak 20 kayıtla ve 90 gün süreyle sınırlandırılır.
 
