@@ -9,6 +9,7 @@ ATLAS, denizcileri, tekne sahiplerini ve deniz tutkunlarını bir araya getirmey
 - Son 50 yerel gönderiyi aynı cihaz/tarayıcıda saklama
 - Keşfet, Yakınımda, Mesajlar ve Profil ekranları
 - Onaylı marina, tekne servisi, yakıt, ekipman, restoran/kafe ve deniz turizmi işletme rehberi; üye önerileri moderasyon kuyruğuna alınır
+- Kişisel davet bağlantıları/kodları ve davet üzerinden gerçekleşen kayıtların takibi
 - Supabase tabanlı birebir ve grup sohbeti, mesaj geçmişi ve Realtime güncellemeleri (veritabanı kurulumundan sonra)
 - Profil düzenleme ve profil fotoğrafı yükleme
 - 24 saatlik fotoğraf/video hikâyeleri; private bucket ve imzalı medya bağlantıları
@@ -45,7 +46,7 @@ GitHub Pages gibi HTTPS sağlayan statik bir barındırma üzerinde yayınlandı
 ## Geliştirme durumu
 - E-posta kayıt/giriş, parola sıfırlama ve profil düzenleme arayüzü hazır.
 - Sunucu akışı, gönderi oluşturma, beğeni ve yorum işlemleri Supabase istemcisine bağlandı.
-- Gerçek kullanıcılar arasında veri senkronizasyonu için Supabase SQL dosyalarının kurulup test edilmesi gerekir.
+- Supabase temel şeması ve 15 migration canlı ATLAS projesine uygulanmıştır; 17 tabloda RLS etkindir. Gerçek kullanıcılarla uçtan uca testler sürmektedir.
 - GitHub Actions, uygulama dosyalarını ve satır içi JavaScript sözdizimini doğrular.
 
 ## Kurulum
@@ -56,6 +57,6 @@ Kurulum sırası: `schema.sql` → `moderation.sql` → `storage.sql` → `20261
 **Önemli:** `20261219_support_tables_and_avatars.sql` tekrarlı eski bir taslaktır; çalıştırılmamalıdır.
 
 ## Önemli sınırlar
-Yerel gönderi ve yorum saklama yalnızca aynı cihaz ve tarayıcıda çalışır; kullanıcılar arasında senkronizasyon sağlamaz. Bu sürüm ön yüz prototipidir. Yönetici moderasyon paneli ve özel profil RLS kuralları kodlandı; canlı kullanımdan önce SQL migration'larının uygulanması ve iki ayrı hesapla test edilmesi gerekir. Grup sohbetinde kurucunun grup adını değiştirmesi, kullanıcı arayıp üye eklemesi/çıkarması ve üyelerin gruptan ayrılması arayüzü eklendi; yeni RLS migration uygulanıp iki hesapla test edilmelidir. Canlı konum özellikleri henüz tamamlanmamıştır. Hikâye özelliği arayüz ve migration olarak eklendi; gerçek hesaplarla medya erişimi/24 saatlik sona erme testleri yapılmalıdır. Service Worker yalnızca uygulama kabuğunu önbelleğe alır; çevrimdışı gönderi senkronizasyonu sağlamaz.
+Yerel örnek gönderi ve yorum saklama yalnızca aynı cihaz ve tarayıcıda çalışır; kullanıcılar arasında senkronizasyon sağlamaz. Supabase veritabanı ve güvenlik migration'ları uygulanmıştır. Yönetici rolü henüz bir kullanıcıya atanmadı; ilk hesap oluşturulduktan sonra güvenli şekilde atanmalıdır. Sosyal işlemler, medya ve davet akışları iki ayrı gerçek hesapla uçtan uca test edilmelidir. Grup sohbetinde kurucunun grup adını değiştirmesi, kullanıcı arayıp üye eklemesi/çıkarması ve üyelerin gruptan ayrılması arayüzü eklendi; yeni RLS migration uygulanıp iki hesapla test edilmelidir. Canlı konum özellikleri henüz tamamlanmamıştır. Hikâye özelliği arayüz ve migration olarak eklendi; gerçek hesaplarla medya erişimi/24 saatlik sona erme testleri yapılmalıdır. Service Worker yalnızca uygulama kabuğunu önbelleğe alır; çevrimdışı gönderi senkronizasyonu sağlamaz.
 
 Şema başlangıç altyapısıdır ve genel kullanıma açılmadan önce iki hesapla RLS testleri, medya erişim testleri ve güvenlik incelemesi gerektirir. Tarayıcı koduna asla service_role/secret key eklenmemelidir.
