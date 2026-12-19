@@ -18,6 +18,7 @@ ATLAS, denizcileri, tekne sahiplerini ve deniz tutkunlarını bir araya getirmey
 - `supabase/moderation.sql`: engelleme, şikâyet ve RLS tabanlı erişim kontrolleri
 - `supabase/storage.sql`: gönderi medyası ve profil fotoğrafı depolama politikaları
 - `supabase/migrations/20261219_follow_identity_guard.sql`: takip kimliklerinin değiştirilmesini önleyen ek koruma
+- `supabase/migrations/20261219_admin_privacy_controls.sql`: özel profil/gönderi RLS kuralları ve rol tabanlı moderasyon erişimi
 - `index.html`: uygulama arayüzü ve istemci etkileşimleri
 - `manifest.webmanifest`: ana ekrana eklenebilir uygulama tanımı
 - `sw.js`: temel statik dosya önbelleği
@@ -37,11 +38,11 @@ GitHub Pages gibi HTTPS sağlayan statik bir barındırma üzerinde yayınlandı
 ## Kurulum
 Türkçe adım adım kurulum: [SUPABASE_SETUP_TR.md](./SUPABASE_SETUP_TR.md).
 
-Kurulum sırası: `schema.sql` → `moderation.sql` → `storage.sql` → `20261219_follow_identity_guard.sql`.
+Kurulum sırası: `schema.sql` → `moderation.sql` → `storage.sql` → `20261219_follow_identity_guard.sql` → `20261219_admin_privacy_controls.sql`. Yönetici rolü SQL Editor'den ayrıca ve açıkça atanır.
 
 **Önemli:** `20261219_support_tables_and_avatars.sql` tekrarlı eski bir taslaktır; çalıştırılmamalıdır.
 
 ## Önemli sınırlar
-Yerel gönderi ve yorum saklama yalnızca aynı cihaz ve tarayıcıda çalışır; kullanıcılar arasında senkronizasyon sağlamaz. Bu sürüm ön yüz prototipidir. Özel profil görünürlüğü, yönetici moderasyon paneli, grup sohbeti üye yönetimi, bildirim üretimi ve canlı konum özellikleri henüz tamamlanmamıştır. Service Worker yalnızca uygulama kabuğunu önbelleğe alır; çevrimdışı gönderi senkronizasyonu sağlamaz.
+Yerel gönderi ve yorum saklama yalnızca aynı cihaz ve tarayıcıda çalışır; kullanıcılar arasında senkronizasyon sağlamaz. Bu sürüm ön yüz prototipidir. Yönetici moderasyon paneli ve özel profil RLS kuralları kodlandı; canlı kullanımdan önce SQL migration'larının uygulanması ve iki ayrı hesapla test edilmesi gerekir. Grup sohbeti üye yönetimi, güvenilir sunucu tarafı bildirim üretimi ve canlı konum özellikleri henüz tamamlanmamıştır. Service Worker yalnızca uygulama kabuğunu önbelleğe alır; çevrimdışı gönderi senkronizasyonu sağlamaz.
 
 Şema başlangıç altyapısıdır ve genel kullanıma açılmadan önce iki hesapla RLS testleri, medya erişim testleri ve güvenlik incelemesi gerektirir. Tarayıcı koduna asla service_role/secret key eklenmemelidir.
