@@ -72,37 +72,37 @@ create policy "Users submit reports as themselves"
 -- This migration does not yet filter feeds or messages based on blocks.
 
 
+-- Security-definer helper can detect blocks in either direction without
+-- exposing another user's private block list through the browser API.
+create or replace function public.atlas_users_blocked(user_a uuid, user_b uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select exists (
+    select 1 from public.user_blocks
+    where (blocker_id = user_a and blocked_id = user_b)
+       or (blocker_id = user_b and blocked_id = user_a)
+  );
+$$;
+
 -- Enforce blocks at the database layer, not only in the browser feed.
 drop policy if exists "Authenticated users read posts" on public.posts;
 create policy "Authenticated users read posts"
   on public.posts for select to authenticated
-  using (
-    not exists (
-      select 1 from public.user_blocks b
-      where (b.blocker_id = auth.uid() and b.blocked_id = posts.author_id)
-         or (b.blocker_id = posts.author_id and b.blocked_id = auth.uid())
-    )
-  );
+  using (not public.atlas_users_blocked(auth.uid(), author_id));
 
 drop policy if exists "Members read messages" on public.messages;
 create policy "Members read messages" on public.messages for select to authenticated
   using (
     public.is_atlas_conversation_member(conversation_id)
     and not exists (
-      select 1
-      from public.user_blocks b
-      join public.conversation_members cm
-        on cm.conversation_id = messages.conversation_id
-       and cm.user_id = b.blocked_id
-      where b.blocker_id = auth.uid()
-    )
-    and not exists (
-      select 1
-      from public.user_blocks b
-      join public.conversation_members cm
-        on cm.conversation_id = messages.conversation_id
-       and cm.user_id = b.blocker_id
-      where b.blocked_id = auth.uid()
+      select 1 from public.conversation_members cm
+      where cm.conversation_id = messages.conversation_id
+        and cm.user_id <> auth.uid()
+        and public.atlas_users_blocked(auth.uid(), cm.user_id)
     )
   );
 
@@ -112,19 +112,9 @@ create policy "Members send messages as themselves" on public.messages for inser
     auth.uid() = sender_id
     and public.is_atlas_conversation_member(conversation_id)
     and not exists (
-      select 1
-      from public.user_blocks b
-      join public.conversation_members cm
-        on cm.conversation_id = messages.conversation_id
-       and cm.user_id = b.blocked_id
-      where b.blocker_id = auth.uid()
-    )
-    and not exists (
-      select 1
-      from public.user_blocks b
-      join public.conversation_members cm
-        on cm.conversation_id = messages.conversation_id
-       and cm.user_id = b.blocker_id
-      where b.blocked_id = auth.uid()
+      select 1 from public.conversation_members cm
+      where cm.conversation_id = messages.conversation_id
+        and cm.user_id <> auth.uid()
+        and public.atlas_users_blocked(auth.uid(), cm.user_id)
     )
   );
