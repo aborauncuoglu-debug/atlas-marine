@@ -257,6 +257,8 @@ drop policy if exists "Users read own notifications" on public.notifications;
 create policy "Users read own notifications" on public.notifications for select to authenticated using (auth.uid() = recipient_id);
 drop policy if exists "Users mark own notifications read" on public.notifications;
 create policy "Users mark own notifications read" on public.notifications for update to authenticated using (auth.uid() = recipient_id) with check (auth.uid() = recipient_id);
+drop policy if exists "Users create notifications as actors" on public.notifications;
+create policy "Users create notifications as actors" on public.notifications for insert to authenticated with check (auth.uid() = actor_id);
 
 -- IMPORTANT: Never put a Supabase service_role key in browser code.
 
@@ -266,14 +268,17 @@ insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_typ
 values ('post-media', 'post-media', true, 20971520, array['image/jpeg','image/png','image/webp','image/gif','video/mp4','video/webm'])
 on conflict (id) do update set public = true, file_size_limit = 20971520, allowed_mime_types = excluded.allowed_mime_types;
 
+drop policy if exists "ATLAS post media is publicly readable" on storage.objects;
 create policy "ATLAS post media is publicly readable"
 on storage.objects for select
 using (bucket_id = 'post-media');
 
+drop policy if exists "ATLAS users upload own post media" on storage.objects;
 create policy "ATLAS users upload own post media"
 on storage.objects for insert to authenticated
 with check (bucket_id = 'post-media' and (storage.foldername(name))[1] = auth.uid()::text);
 
+drop policy if exists "ATLAS users delete own post media" on storage.objects;
 create policy "ATLAS users delete own post media"
 on storage.objects for delete to authenticated
 using (bucket_id = 'post-media' and (storage.foldername(name))[1] = auth.uid()::text);
