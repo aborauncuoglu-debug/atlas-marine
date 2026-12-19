@@ -430,10 +430,34 @@ async function loadAtlasConversations(){
 async function openAtlasChat(conversationId,label){
  if(!atlasClient||!atlasSession)return;
  atlasActiveConversationId=conversationId;document.getElementById('active-chat').style.display='block';document.getElementById('chat-title').textContent=label;document.getElementById('chat-messages').textContent='Mesajlar yükleniyor…';
+ await renderAtlasGroupControls(conversationId);
  await loadAtlasMessages();
  if(atlasMessageChannel)atlasClient.removeChannel(atlasMessageChannel);
  atlasMessageChannel=atlasClient.channel('atlas-chat-'+conversationId).on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:'conversation_id=eq.'+conversationId},payload=>{if(payload.new.sender_id!==atlasSession.user.id)loadAtlasMessages();}).subscribe();
  document.getElementById('active-chat').scrollIntoView({behavior:'smooth',block:'start'});
+}
+async function renderAtlasGroupControls(conversationId){
+ const chat=document.getElementById('active-chat');let panel=document.getElementById('atlas-group-controls');
+ if(!panel){panel=document.createElement('div');panel.id='atlas-group-controls';panel.className='comments-panel';chat.insertBefore(panel,document.getElementById('chat-messages'));}
+ panel.replaceChildren();
+ const {data:conversation,error}=await atlasClient.from('conversations').select('id,is_group,created_by').eq('id',conversationId).maybeSingle();
+ if(error||!conversation?.is_group){panel.style.display='none';return;}
+ panel.style.display='block';
+ const heading=document.createElement('strong');heading.textContent='Grup üyeleri';panel.append(heading);
+ const {data:members, error:memberError}=await atlasClient.from('conversation_members').select('user_id,profiles(display_name,username)').eq('conversation_id',conversationId);
+ if(memberError){const msg=document.createElement('p');msg.textContent='Üyeler yüklenemedi.';panel.append(msg);return;}
+ const isCreator=conversation.created_by===atlasSession.user.id;
+ (members||[]).forEach(member=>{
+  const row=document.createElement('div');row.className='person-row';row.style.marginTop='7px';
+  const name=document.createElement('span');name.style.flex='1';name.textContent=member.profiles?.display_name||member.profiles?.username||'ATLAS Denizcisi';row.append(name);
+  if(isCreator&&member.user_id!==atlasSession.user.id){
+   const remove=document.createElement('button');remove.className='btn secondary';remove.textContent='Çıkar';remove.onclick=async()=>{if(!confirm('Bu üyeyi gruptan çıkarmak istiyor musun?'))return;remove.disabled=true;const {error}=await atlasClient.from('conversation_members').delete().eq('conversation_id',conversationId).eq('user_id',member.user_id);if(error){remove.disabled=false;toast('Üye çıkarılamadı: '+error.message);return;}await renderAtlasGroupControls(conversationId);toast('Üye gruptan çıkarıldı.');};row.append(remove);
+  }
+  panel.append(row);
+ });
+ if(!isCreator){
+  const leave=document.createElement('button');leave.className='btn secondary';leave.style.marginTop='9px';leave.textContent='Gruptan ayrıl';leave.onclick=async()=>{if(!confirm('Bu gruptan ayrılmak istiyor musun?'))return;leave.disabled=true;const {error}=await atlasClient.from('conversation_members').delete().eq('conversation_id',conversationId).eq('user_id',atlasSession.user.id);if(error){leave.disabled=false;toast('Gruptan ayrılamadın: '+error.message);return;}closeAtlasChat();await loadAtlasConversations();toast('Gruptan ayrıldın.');};panel.append(leave);
+ }
 }
 async function loadAtlasMessages(){
  if(!atlasClient||!atlasSession||!atlasActiveConversationId)return;
