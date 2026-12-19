@@ -73,15 +73,31 @@ Bu iki değeri yalnızca istemci tarafında kullan. service_role/secret key'i as
 SQL dosyasını GitHub'dan açarken tarayıcının sayfa çevirisini kapat. SQL kodu çevrilirse PostgreSQL anahtar kelimeleri bozulabilir. SQL'i çalıştırmadan önce editörde tam dosyanın orijinal İngilizce kodunun bulunduğunu kontrol et.
 
 
-## 12. Denizcilik ve yerel işletme rehberi
-1. Önceki migration'lar tamamlandıktan sonra `supabase/migrations/20261219_business_directory.sql` dosyasını SQL Editor'de çalıştır. Ardından `20261219_function_privileges_and_story_block_guard.sql` ve `20261219_move_atlas_security_helpers_to_private_schema.sql` dosyalarını sırayla uygula. Son olarak `20261219_authenticated_data_api_grants.sql` ve `20261219_revoke_story_update_privilege.sql` ve `20261219_rls_performance_policy_cleanup.sql` ve `20261219_atlas_invite_links_and_signup_tracking.sql` dosyalarını çalıştır.
-2. Yakınımda ekranında marina, tekne servisi/bakım, yakıt, tekne ekipmanı, restoran/kafe ve deniz turizmi kategorileri görünür.
-3. Giriş yapmış üyeler işletme önerisi gönderebilir. Öneriler varsayılan olarak `pending` durumundadır ve herkese gösterilmez.
-4. Yönetici hesabı, `business_listings` tablosundaki `status` alanını `approved` veya `rejected` yaparak önerileri denetler. Yalnızca `approved` kayıtlar rehberde listelenir.
-5. Gerçek işletme bilgileri, adresler ve telefonlar doğrulanmadan rehbere eklenmemelidir. Bu sürüm harita/mesafe hesaplama servisine henüz bağlı değildir.
+## 12. Denizcilik rehberi ve davet sistemi
+- Denizcilik rehberi; marina, tekne servisi/bakım, yakıt, tekne ekipmanı, restoran/kafe ve deniz turizmi kategorilerini içerir. Üye önerileri önce incelemeye alınır; yalnızca onaylanan kayıtlar listelenir.
+- Profil ekranındaki “Arkadaşlarını ATLAS'a davet et” alanı kişisel davet bağlantısı oluşturur. Bağlantı WhatsApp veya cihazın paylaşım menüsüyle gönderilebilir.
+- Davet bağlantısıyla kayıt olan kullanıcılar davet geçmişine kaydedilir. Her davet bağlantısı varsayılan olarak 20 kayıtla ve 90 gün süreyle sınırlandırılır.
 
+## 13. Canlı projeye uygulanan migration sırası
+ATLAS projesinde aşağıdaki dosyalar doğrudan uygulanmıştır. Başka bir Supabase projesi kurarken sıralamayı koru:
+1. supabase/schema.sql
+2. supabase/moderation.sql
+3. supabase/storage.sql
+4. 20261219_follow_identity_guard.sql
+5. 20261219_admin_privacy_controls.sql
+6. 20261219_server_notifications.sql
+7. 20261219_stories_24h.sql
+8. 20261219_group_member_management.sql
+9. 20261219_business_directory.sql
+10. 20261219_function_privileges_and_story_block_guard.sql
+11. 20261219_move_atlas_security_helpers_to_private_schema.sql
+12. 20261219_authenticated_data_api_grants.sql
+13. 20261219_revoke_story_update_privilege.sql
+14. 20261219_rls_performance_policy_cleanup.sql
+15. 20261219_atlas_invite_links_and_signup_tracking.sql
 
+20261219_support_tables_and_avatars.sql eski/tekrarlı taslaktır; çalıştırma.
 ## 13. Güncel ATLAS Supabase kurulum durumu
-ATLAS Supabase projesine temel şema ve tüm mevcut migration'lar bağlanıp uygulanmıştır. Oturum açmış istemcinin Data API üzerinden tabloları kullanabilmesi için gerekli en düşük tablo izinleri de tanımlanmıştır. Projede 15 adet public tablo bulunur ve 15'inde de RLS aktiftir. `post-media`, `avatars` ve `story-media` bucket'ları oluşturulmuştur; mesajlar Realtime yayınına eklenmiştir. Güvenlik yardımcı fonksiyonları API'ye açık olmayan `private` şemasına taşınmış, anonim erişimleri kapatılmıştır.
+ATLAS Supabase projesine temel şema ve tüm mevcut migration'lar bağlanıp uygulanmıştır. Oturum açmış istemcinin Data API üzerinden tabloları kullanabilmesi için gerekli en düşük tablo izinleri de tanımlanmıştır. Projede 17 adet public tablo bulunur ve 17'sinde de RLS aktiftir. Davet bağlantısı ve davet üzerinden kayıt takibi tabloları da eklendi. `post-media`, `avatars` ve `story-media` bucket'ları oluşturulmuştur; mesajlar Realtime yayınına eklenmiştir. Güvenlik yardımcı fonksiyonları API'ye açık olmayan `private` şemasına taşınmış, anonim erişimleri kapatılmıştır.
 
-Canlı kullanıcı akışları henüz iki ayrı gerçek hesapla uçtan uca test edilmemiştir. Yayına almadan önce kayıt/e-posta doğrulama, profil gizliliği, takip isteği, engelleme, mesajlaşma, hikâye imzalı URL'leri ve işletme önerisi/onay akışları test edilmelidir.
+Canlı kullanıcı akışları henüz iki ayrı gerçek hesapla uçtan uca test edilmemiştir. İlk kontrol anında Auth kullanıcı sayısı sıfırdı; yönetici hesabı henüz atanmadı. Yayına almadan önce kayıt/e-posta doğrulama, profil gizliliği, takip isteği, engelleme, mesajlaşma, hikâye imzalı URL'leri ve işletme önerisi/onay ve davet bağlantısı akışları test edilmelidir.
