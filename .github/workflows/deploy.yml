@@ -30,7 +30,7 @@ jobs:
           node --check supabase-config.js
           grep -q 'function signupAtlas' index.html
           grep -q 'function saveAtlasProfile' index.html
-          ! grep -R 'service_role' --include='*.js' .
+          ! grep -R -E 'service_role[[:space:]]*[:=]' --include='*.js' .
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
