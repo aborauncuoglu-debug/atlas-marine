@@ -190,7 +190,7 @@ async function searchAtlasPeople(){
   meta.append(name,detail,bio);
   const button=document.createElement('button');button.className='follow';const status=relationMap.get(p.id);
   button.textContent=status==='accepted'?'Takibi bırak':status==='pending'?'İsteği iptal et':'Takip et';
-  button.dataset.followStatus=status||'';button.addEventListener('click',()=>status?unfollowAtlasPerson(p.id,button):followAtlasPerson(p.id,p.is_private,button));
+  button.dataset.followStatus=status||'';button.onclick=()=>status?unfollowAtlasPerson(p.id,button):followAtlasPerson(p.id,p.is_private,button);
   row.append(avatar,meta,button);target.append(row);
  });
  if(relError)console.warn('ATLAS follow lookup:',relError.message);
@@ -209,7 +209,7 @@ async function followAtlasPerson(userId,isPrivate,button){
  if(error){button.disabled=false;toast(error.code==='23505'?'Bu hesabı zaten takip ediyorsun.':'Takip işlemi yapılamadı: '+error.message);return;}
  await atlasClient.from('notifications').insert({recipient_id:userId,actor_id:atlasSession.user.id,kind:isPrivate?'follow_request':'follow'});
  button.textContent=isPrivate?'İsteği iptal et':'Takibi bırak';button.dataset.followStatus=isPrivate?'pending':'accepted';button.onclick=()=>unfollowAtlasPerson(userId,button);
- toast(isPrivate?'Takip isteği gönderildi':'Takip etmeye başladın');
+ toast(isPrivate?'Takip isteği gönderildi':'Takip etmeye başladın');refreshAtlasFollowCounts();
 }
 
 
