@@ -17,7 +17,9 @@ ATLAS, denizcileri, tekne sahiplerini ve deniz tutkunlarını bir araya getirmey
 - PWA manifesti, uygulama ikonu ve çevrimdışı uygulama kabuğu
 
 ## Dosyalar
-- `supabase/storage.sql`: Gönderi fotoğraf/video bucket'ı ve güvenli yükleme politikaları
+- `supabase/storage.sql`: Gönderi fotoğraf/video ve profil fotoğrafı bucket'ları ile yükleme politikaları
+- `supabase/moderation.sql`: Engelleme ve gönderi şikâyeti altyapısı
+- `supabase/migrations/`: Takip kimliği güvenliği ve destek tabloları için ek migration'lar
 - `index.html`: Uygulama arayüzü ve istemci etkileşimleri
 - `manifest.webmanifest`: Ana ekrana eklenebilir uygulama tanımı
 - `sw.js`: Temel statik dosya önbelleği
