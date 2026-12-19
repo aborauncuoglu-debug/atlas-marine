@@ -3,7 +3,7 @@
 ATLAS, denizcileri, tekne sahiplerini ve deniz tutkunlarını bir araya getirmeyi hedefleyen mobil öncelikli bir sosyal ağdır.
 
 ## Mevcut prototip
-- Mobil uyumlu sosyal akış ve örnek gönderiler
+- Mobil uyumlu sosyal akış; yeni kurulumda gerçek kullanıcı içeriği gelene kadar boş akış durumu
 - Gönderi oluşturma, kategori seçimi ve kategori filtreleme
 - Beğeni, yorum, kaydetme ve paylaşma etkileşimleri
 - Son 50 yerel gönderiyi aynı cihaz/tarayıcıda saklama
@@ -43,7 +43,7 @@ ATLAS, denizcileri, tekne sahiplerini ve deniz tutkunlarını bir araya getirmey
 Basit prototip `index.html` dosyasıyla açılabilir. PWA ve Service Worker özelliklerini test etmek için HTTPS veya localhost üzerinde sunulmalıdır.
 
 ## Sürüm notu
-- 19 Aralık 2026: Tarayıcı istemcisi için Supabase JS sürümü sabitlendi ve statik önbellek sürümü v52'ye yükseltildi.
+- 19 Aralık 2026: Tarayıcı istemcisi için Supabase JS sürümü sabitlendi, statik önbellek sürümü v52'ye yükseltildi ve yayın doğrulaması güçlendirildi.
 
 ## Yayınlama
 GitHub Pages gibi HTTPS sağlayan statik bir barındırma üzerinde yayınlandığında tarayıcı destekliyorsa ana ekrana ekleme ve önbellek özellikleri kullanılabilir.
@@ -51,8 +51,8 @@ GitHub Pages gibi HTTPS sağlayan statik bir barındırma üzerinde yayınlandı
 ## Geliştirme durumu
 - E-posta kayıt/giriş, parola sıfırlama ve profil düzenleme arayüzü hazır.
 - Sunucu akışı, gönderi oluşturma, beğeni ve yorum işlemleri Supabase istemcisine bağlandı.
-- Supabase temel şeması ve 16 migration canlı ATLAS projesine uygulanmıştır; 17 tabloda RLS etkindir. Gerçek kullanıcılarla uçtan uca testler sürmektedir.
-- GitHub Actions, uygulama dosyalarını ve satır içi JavaScript sözdizimini doğrular.
+- Supabase temel şeması ve güvenlik/özellik migration'ları canlı ATLAS projesine uygulanmıştır; 17 tabloda RLS etkindir. Son migration listesinin canlı projeyle tekrar karşılaştırılması yayın öncesi kontrol maddesidir. Gerçek kullanıcılarla uçtan uca testler sürmektedir.
+- GitHub Actions; gerekli uygulama dosyalarını, özellik işaretlerini, sürüm eşleşmesini, istemci SDK sürümünü, public anahtar kullanımını ve satır içi JavaScript sözdizimini doğrular.
 
 ## Kurulum
 Türkçe adım adım kurulum: [SUPABASE_SETUP_TR.md](./SUPABASE_SETUP_TR.md).
