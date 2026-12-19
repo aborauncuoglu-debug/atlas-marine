@@ -33,6 +33,7 @@ jobs:
           test -f supabase/migrations/20261219_business_directory.sql
           test -f supabase/migrations/20261219_authenticated_data_api_grants.sql
           test -f supabase/migrations/20261219_revoke_story_update_privilege.sql
+          test -f supabase/migrations/20261219_atlas_invite_links_and_signup_tracking.sql
           node -e "JSON.parse(require('fs').readFileSync('manifest.webmanifest','utf8'))"
           node --check supabase-config.js
           grep -q 'function signupAtlas' index.html
@@ -45,7 +46,7 @@ jobs:
           grep -q 'Kullanıcıları bul' index.html
           grep -q 'async function loadAtlasConversations' index.html
           ! grep -q 'async async function' index.html
-          grep -q 'atlas-shell-v30' sw.js
+          grep -q 'atlas-shell-v31' sw.js
           grep -q "data-view=\"reels\"" index.html
           grep -q 'async function publishAtlasStory' index.html
           grep -q "from('story-media')" index.html
@@ -56,6 +57,8 @@ jobs:
           grep -q 'async function loadAtlasAdminPanel' index.html
           grep -q 'async function loadAtlasPlaces' index.html
           grep -q 'async function submitAtlasPlace' index.html
+          grep -q 'async function createAtlasInvite' index.html
+          grep -q 'async function loadAtlasInvites' index.html
           grep -q 'async function unfollowAtlasPerson' index.html
           ! grep -q "from('notifications').insert" index.html
           node - <<'NODE'
