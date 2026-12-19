@@ -1,1 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 720"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#8fb9cd"/><stop offset=".58" stop-color="#f3d3ad"/><stop offset="1" stop-color="#f5e2c8"/></linearGradient><linearGradient id="sea" x2="0" y2="1"><stop stop-color="#397f9e"/><stop offset="1" stop-color="#123e5b"/></linearGradient><linearGradient id="sun" x2="0" y2="1"><stop stop-color="#fff0c9"/><stop offset="1" stop-color="#e8ad70"/></linearGradient></defs><rect width="720" height="720" rx="44" fill="url(#sky)"/><circle cx="535" cy="310" r="62" fill="url(#sun)"/><path d="M0 345Q120 312 220 338T430 333T720 340V720H0Z" fill="url(#sea)"/><path d="M0 365Q130 335 235 356T470 354T720 360" fill="none" stroke="#f6d9b1" stroke-width="4" opacity=".7"/><path d="M0 422Q120 395 235 418T470 416T720 420M0 490Q120 462 235 485T470 483T720 487" fill="none" stroke="#a8cbd2" stroke-width="5" opacity=".55"/><path d="M360 80V382" stroke="#fffdf7" stroke-width="9" stroke-linecap="round"/><path d="M346 112L346 345L180 345Z" fill="#fffdf7"/><path d="M374 158L374 345L530 345Z" fill="#f7ead7"/><path d="M150 366Q250 328 354 364T585 360" fill="none" stroke="#fffdf7" stroke-width="14" stroke-linecap="round"/><path d="M170 394Q270 365 372 392T565 389" fill="none" stroke="#e9c49b" stroke-width="7" stroke-linecap="round"/><text x="360" y="520" text-anchor="middle" font-family="Arial,sans-serif" font-size="94" font-weight="700" letter-spacing="13" fill="#fffdf7">ATLAS</text><path d="M185 552H535" stroke="#f4e6d2" stroke-width="3"/><text x="360" y="598" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" letter-spacing="5" fill="#fffdf7">DENİZCİLERİN SOSYAL AĞI</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 720" role="img" aria-labelledby="title desc">
+<title id="title">ATLAS — Denizcilerin Sosyal Ağı</title><desc id="desc">Akdeniz gün batımı, pusula halkası ve beyaz yelkenli.</desc>
+<defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8fb9cd"/><stop offset=".52" stop-color="#e8c6a3"/><stop offset="1" stop-color="#f5e4ca"/></linearGradient>
+ <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#397f9e"/><stop offset="1" stop-color="#123e5b"/></linearGradient>
+ <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff2d3"/><stop offset="1" stop-color="#e9b27a"/></linearGradient>
+ <clipPath id="round"><rect width="720" height="720" rx="48"/></clipPath>
+</defs>
+<g clip-path="url(#round)">
+ <rect width="720" height="720" fill="url(#sky)"/>
+ <circle cx="535" cy="245" r="66" fill="url(#sun)" opacity=".96"/>
+ <path d="M0 350Q120 319 235 344T470 340T720 346V720H0Z" fill="url(#sea)"/>
+ <path d="M0 365Q120 337 235 359T470 355T720 361" fill="none" stroke="#f6dfc2" stroke-width="4" opacity=".72"/>
+ <path d="M0 430Q120 404 235 425T470 421T720 427M0 505Q120 478 235 499T470 495T720 501" fill="none" stroke="#a8cbd2" stroke-width="5" opacity=".48"/>
+ <circle cx="360" cy="323" r="224" fill="none" stroke="#fff8e9" stroke-width="3.5" opacity=".88"/>
+ <circle cx="360" cy="323" r="210" fill="none" stroke="#fff8e9" stroke-width="1.5" opacity=".45"/>
+ <g stroke="#fff8e9" stroke-width="3" stroke-linecap="round" opacity=".9">
+  <path d="M360 91v18M360 537v18M128 323h18M574 323h18"/>
+  <path d="m196 159 13 13M511 474l13 13M524 159l-13 13M209 474l-13 13" opacity=".7"/>
+ </g>
+ <g fill="#fffaf0" stroke="#fffaf0" stroke-linejoin="round">
+  <path d="M354 153v210H205Z" stroke-width="2"/>
+  <path d="M370 198v165h142Z" fill="#f6ead7" stroke-width="2"/>
+  <path d="M174 380Q264 345 357 378T548 374Q520 416 360 415Q226 414 174 380Z" stroke-width="2"/>
+  <path d="M360 133v253" fill="none" stroke-width="7" stroke-linecap="round"/>
+ </g>
+ <path d="M205 431Q360 456 520 428" fill="none" stroke="#f2d5b1" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+ <text x="360" y="604" text-anchor="middle" font-family="Arial,sans-serif" font-size="78" font-weight="700" letter-spacing="15" fill="#fffaf0">ATLAS</text>
+ <path d="M190 625H530" stroke="#f4e6d2" stroke-width="2" opacity=".9"/>
+ <text x="360" y="660" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" letter-spacing="3.4" fill="#fffaf0">DENİZCİLERİN SOSYAL AĞI</text>
+</g></svg>
