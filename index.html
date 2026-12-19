@@ -31,7 +31,7 @@
   </style>
 </head>
 <body>
-<header class="top"><div class="brand"><span class="mark">A</span> ATLAS</div><div class="top-actions"><button class="iconbtn" aria-label="Bildirimler" onclick="toast('Bildirimler yakında aktif olacak')">♧</button><button class="iconbtn" aria-label="Profil" onclick="showView('profile')">☻</button></div></header>
+<header class="top"><div class="brand"><span class="mark">A</span> ATLAS</div><div class="top-actions"><button class="btn" id="auth-open" style="padding:8px 13px" onclick="openAuth()">Giriş yap</button><button class="iconbtn" aria-label="Bildirimler" onclick="toast('Bildirimler yakında aktif olacak')">♧</button><button class="iconbtn" aria-label="Profil" onclick="showView('profile')">☻</button></div></header>
 <div class="layout">
   <aside class="left"><div class="sidecard"><div class="nav" id="sidenav">
     <button class="active" data-view="feed"><span class="navico">⌂</span> Ana akış</button><button data-view="explore"><span class="navico">⌕</span> Keşfet</button><button data-view="nearby"><span class="navico">◎</span> Yakınımda</button><button data-view="messages"><span class="navico">✉</span> Mesajlar</button><button data-view="profile"><span class="navico">☻</span> Profilim</button>
@@ -54,6 +54,7 @@
   <aside class="right"><div class="sidecard"><div class="righttitle">Öne çıkan ilgi alanları</div><div class="interest"><span>Yelken</span><span>Marinalar</span><span>Tekne yaşamı</span><span>Rotalar</span><span>Bakım</span></div></div><div class="sidecard" style="margin-top:14px"><div class="righttitle">ATLAS'ta keşfet</div><div class="suggest"><div class="avatar">⚓</div><div><strong>Kaş Marina</strong><small>Marina ve buluşma noktası</small></div></div><div class="suggest"><div class="avatar">⛵</div><div><strong>Yelken topluluğu</strong><small>Denizciler bir arada</small></div></div></div></aside>
 </div>
 <nav class="mobile-nav" id="mobilenav"><button class="active" data-view="feed"><span>⌂</span>Ana akış</button><button data-view="explore"><span>⌕</span>Keşfet</button><button data-view="nearby"><span>◎</span>Yakınımda</button><button data-view="messages"><span>✉</span>Mesajlar</button><button data-view="profile"><span>☻</span>Profil</button></nav>
+<div class="modalback" id="auth-modal"><div class="modal"><h2>ATLAS hesabın</h2><p id="auth-status" style="color:#6d8290;font-size:13px">Giriş yap veya yeni hesap oluştur.</p><label style="display:block;font-size:13px;margin:10px 0 4px">E-posta</label><input id="auth-email" type="email" autocomplete="email" placeholder="ornek@eposta.com" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:11px"><label style="display:block;font-size:13px;margin:10px 0 4px">Şifre</label><input id="auth-password" type="password" autocomplete="current-password" minlength="8" placeholder="En az 8 karakter" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:11px"><label style="display:block;font-size:13px;margin:10px 0 4px">Görünen ad (kayıt için)</label><input id="auth-name" type="text" autocomplete="name" placeholder="ATLAS Denizcisi" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:11px"><div class="modalrow" style="justify-content:space-between;flex-wrap:wrap"><button class="btn secondary" onclick="resetAtlasPassword()">Şifremi unuttum</button><div style="display:flex;gap:8px"><button class="btn secondary" onclick="closeAuth()">Kapat</button><button class="btn" onclick="loginAtlas()">Giriş</button><button class="btn" onclick="signupAtlas()">Kayıt ol</button></div></div><button id="auth-logout" class="btn secondary" style="display:none;margin-top:12px" onclick="logoutAtlas()">Çıkış yap</button></div></div>
 <div class="modalback" id="composer"><div class="modal"><h2>Yeni paylaşım</h2><textarea id="posttext" placeholder="Denizden neler paylaşmak istersin?"></textarea><label for="postcategory" style="display:block;margin-top:10px;font-size:13px;color:#607582">Kategori</label><select id="postcategory" style="width:100%;margin-top:5px;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff"><option>Yelken</option><option>Tekne yaşamı</option><option>Seyahat</option><option>Marinalar</option><option>Tekne bakımı</option><option>Denizcilik teknolojileri</option></select><div class="modalrow"><button class="btn secondary" onclick="closeComposer()">Vazgeç</button><button class="btn" onclick="publishPost()">Paylaş</button></div></div></div><div class="toast" id="toast"></div>
 <script>
   const views=['feed','explore','nearby','messages','profile'];
@@ -77,4 +78,51 @@
   function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),2400)}
 </script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase-config.js"></script>
+<script>
+let atlasClient=null, atlasSession=null;
+function openAuth(){document.getElementById('auth-modal').classList.add('open');}
+function closeAuth(){document.getElementById('auth-modal').classList.remove('open');}
+function authMessage(message){document.getElementById('auth-status').textContent=message;}
+function initAtlasAuth(){
+ const cfg=window.ATLAS_SUPABASE_CONFIG||{};
+ if(!cfg.url||!cfg.anonKey||!window.supabase){authMessage('Hesap sistemi hazır. Supabase proje URL ve anon/publishable key bilgileri henüz eklenmedi.');return;}
+ try{
+  atlasClient=window.supabase.createClient(cfg.url,cfg.anonKey);
+  atlasClient.auth.getSession().then(({data,error})=>{if(error)throw error;atlasSession=data.session;renderAtlasAuth();});
+  atlasClient.auth.onAuthStateChange((_event,session)=>{atlasSession=session;renderAtlasAuth();});
+ }catch(error){authMessage('Supabase bağlantısı başlatılamadı: '+error.message);}
+}
+function renderAtlasAuth(){
+ const button=document.getElementById('auth-open');
+ const logout=document.getElementById('auth-logout');
+ if(atlasSession?.user){button.textContent='Hesabım';logout.style.display='inline-block';authMessage('Giriş yapıldı: '+atlasSession.user.email);}
+ else{button.textContent='Giriş yap';logout.style.display='none';authMessage('Giriş yap veya yeni hesap oluştur.');}
+}
+async function loginAtlas(){
+ if(!atlasClient){toast('Önce Supabase bağlantı bilgileri eklenmeli');return;}
+ const email=document.getElementById('auth-email').value.trim(),password=document.getElementById('auth-password').value;
+ if(!email||!password){authMessage('E-posta ve şifre gerekli.');return;}
+ const {error}=await atlasClient.auth.signInWithPassword({email,password});
+ authMessage(error?'Giriş yapılamadı: '+error.message:'Giriş başarılı.');
+}
+async function signupAtlas(){
+ if(!atlasClient){toast('Önce Supabase bağlantı bilgileri eklenmeli');return;}
+ const email=document.getElementById('auth-email').value.trim(),password=document.getElementById('auth-password').value,name=document.getElementById('auth-name').value.trim()||'ATLAS Denizcisi';
+ if(!email||password.length<8){authMessage('Geçerli e-posta ve en az 8 karakterli şifre gir.');return;}
+ const {data,error}=await atlasClient.auth.signUp({email,password,options:{data:{display_name:name}}});
+ authMessage(error?'Kayıt yapılamadı: '+error.message:(data.session?'Hesabın oluşturuldu.':'Kayıt alındı. E-posta doğrulaması gerekiyorsa gelen kutunu kontrol et.'));
+}
+async function resetAtlasPassword(){
+ if(!atlasClient){toast('Önce Supabase bağlantı bilgileri eklenmeli');return;}
+ const email=document.getElementById('auth-email').value.trim();if(!email){authMessage('Şifre sıfırlama bağlantısı için e-posta adresini yaz.');return;}
+ const {error}=await atlasClient.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+ authMessage(error?'İstek gönderilemedi: '+error.message:'E-posta adresin kayıtlıysa şifre sıfırlama bağlantısı gönderildi.');
+}
+async function logoutAtlas(){if(!atlasClient)return;const {error}=await atlasClient.auth.signOut();authMessage(error?'Çıkış yapılamadı: '+error.message:'Çıkış yapıldı.');}
+initAtlasAuth();
+</script>
+
 </body></html>
