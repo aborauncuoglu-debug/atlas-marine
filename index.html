@@ -384,7 +384,7 @@ function initAtlasAuth(){
  try{
   atlasClient=window.supabase.createClient(cfg.url,cfg.anonKey);
   atlasClient.auth.getSession().then(({data,error})=>{if(error)throw error;atlasSession=data.session;renderAtlasAuth();if(atlasSession){loadAtlasProfile();loadAtlasPosts();loadAtlasConversations();}});
-  atlasClient.auth.onAuthStateChange((_event,session)=>{atlasSession=session;renderAtlasAuth();if(atlasSession){loadAtlasProfile();loadAtlasPosts();}});
+  atlasClient.auth.onAuthStateChange((_event,session)=>{atlasSession=session;renderAtlasAuth();if(atlasSession){loadAtlasProfile();loadAtlasPosts();loadAtlasConversations();}else{closeAtlasChat();document.getElementById('conversation-list').textContent='Sohbetleri görmek için giriş yap.';}});
  }catch(error){authMessage('Supabase bağlantısı başlatılamadı: '+error.message);}
 }
 function renderAtlasAuth(){
