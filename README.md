@@ -42,6 +42,9 @@ ATLAS, denizcileri, tekne sahiplerini ve deniz tutkunlarını bir araya getirmey
 ## Yerelde çalıştırma
 Basit prototip `index.html` dosyasıyla açılabilir. PWA ve Service Worker özelliklerini test etmek için HTTPS veya localhost üzerinde sunulmalıdır.
 
+## Sürüm notu
+- 19 Aralık 2026: Tarayıcı istemcisi için Supabase JS sürümü sabitlendi ve statik önbellek sürümü v52'ye yükseltildi.
+
 ## Yayınlama
 GitHub Pages gibi HTTPS sağlayan statik bir barındırma üzerinde yayınlandığında tarayıcı destekliyorsa ana ekrana ekleme ve önbellek özellikleri kullanılabilir.
 
