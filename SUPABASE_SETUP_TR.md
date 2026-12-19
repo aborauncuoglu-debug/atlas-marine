@@ -23,7 +23,7 @@ Bu iki değeri yalnızca istemci tarafında kullan. service_role/secret key'i as
 ## 5. Engelleme ve şikâyet altyapısı
 1. `supabase/schema.sql` çalıştıktan sonra `supabase/moderation.sql` dosyasının tamamını SQL Editor'de çalıştır.
 2. Table Editor'de `user_blocks` ve `reports` tablolarının oluştuğunu doğrula.
-3. Sunucuya kaydedilmiş gönderiler için Bildir ve Engelle kontrolleri bulunur. Bildirimler `reports` tablosuna kaydedilir; engellenen kullanıcıların gönderileri ve engellenen kişilerle mesaj erişimi RLS politikalarıyla sınırlandırılır. Yönetici inceleme paneli ve gelişmiş moderasyon araçları henüz tamamlanmamıştır.
+3. Sunucuya kaydedilmiş gönderiler için Bildir ve Engelle kontrolleri bulunur. Bildirimler `reports` tablosuna kaydedilir; engelleme kuralları veritabanı RLS politikalarıyla uygulanır.
 
 ## 6. Fotoğraf/video ve profil fotoğrafı depolamayı etkinleştir
 1. `supabase/storage.sql` dosyasının tamamını SQL Editor'e yapıştırıp Run ile çalıştır.
@@ -36,14 +36,27 @@ Bu iki değeri yalnızca istemci tarafında kullan. service_role/secret key'i as
 
 > Önemli: `20261219_support_tables_and_avatars.sql` eski/tekrarlı bir taslak migration'dır. `moderation.sql` ve `storage.sql` ile aynı tabloları, bucket'ları ve politikaları yeniden tanımlayabildiği için çalıştırmayın.
 
-## 8. ATLAS uygulamasını aç ve test et
+## 8. Özel profiller ve yönetici moderasyon paneli
+1. `supabase/migrations/20261219_admin_privacy_controls.sql` dosyasını SQL Editor'de çalıştır. Bu migration özel profillerin ve gönderilerinin yalnızca profil sahibine ve kabul edilmiş takipçilere görünmesini sağlar; şikâyet yönetimini de yönetici rolüyle sınırlar.
+2. Yönetici yetkisi otomatik verilmez. Önce ATLAS'ta yönetici olacak kullanıcı hesabını normal kayıt akışıyla oluştur.
+3. SQL Editor'de aşağıdaki komutu çalıştırarak yalnızca kendi yönetici e-posta adresin için rol tanımla (e-posta adresini kendin değiştir):
+
+   ```sql
+   insert into public.atlas_admins(user_id)
+   select id from auth.users where email = 'ADMIN_EMAIL_HERE'
+   on conflict (user_id) do nothing;
+   ```
+4. Yönetici hesabıyla çıkış yapıp yeniden giriş yap. Profil ekranında Yönetim paneli düğmesi görünür; burada şikâyetleri listeleyebilir ve durumlarını değiştirebilirsin.
+5. Bu rolü yalnızca güvenilir yönetici hesaplarına ver. Yönetici tablosuna kullanıcı uygulamasından kayıt eklenemez.
+
+## 9. ATLAS uygulamasını aç ve test et
 1. GitHub Pages üzerinden yayınlanan ATLAS adresini aç.
 2. Sağ üstteki Giriş yap düğmesinden kayıt ve giriş ekranını aç.
 3. E-posta doğrulaması kullanacaksan Supabase Authentication → URL Configuration bölümünde yayın adresini Site URL / Redirect URLs listesine ekle.
 4. SQL dosyaları uygulanıp iki ayrı kullanıcı hesabıyla test edilene kadar kayıt, mesajlaşma ve sosyal işlemleri canlı kullanım için değerlendirme.
 
 ## Güvenlik notu
-Şema başlangıç altyapısıdır. Yayın öncesi özel profil görünürlüğü, takip istekleri, engelleme/şikâyet, medya bucket politikaları, grup üyeliği ve bildirim üretimi için ek güvenlik incelemesi ve test gerekir.
+Şema başlangıç altyapısıdır. Özel profil ve gönderi görünürlüğü migration ile sınırlandırılır; yine de iki ayrı hesapla RLS testleri yapılmalıdır. Medya bucket'ları herkese açık URL ile okunur; gizli medya gerekiyorsa private bucket ve imzalı URL mimarisi ayrıca kurulmalıdır. Grup üyeliği ve bildirim üretimi de yayın öncesi ayrıca test edilmelidir.
 
 ## Mobil tarayıcı notu
 SQL dosyasını GitHub'dan açarken tarayıcının sayfa çevirisini kapat. SQL kodu çevrilirse PostgreSQL anahtar kelimeleri bozulabilir. SQL'i çalıştırmadan önce editörde tam dosyanın orijinal İngilizce kodunun bulunduğunu kontrol et.
