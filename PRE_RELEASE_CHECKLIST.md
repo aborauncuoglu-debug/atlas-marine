@@ -22,6 +22,8 @@
 - [ ] Yedekleme, hata izleme ve kötüye kullanım/rate-limit kontrollerini doğrula
 
 ## Hukuk ve KVKK uyum kapısı
+- [x] İşletme iletişim bilgileri kullanıcı beyanıyla hukuk çalışma dosyasına işlendi (resmî kayıt doğrulaması bekliyor)
+- [x] KVKK, gizlilik, kullanım koşulları ve topluluk kuralları için iç taslak oluşturuldu (`LEGAL_TEXTS_DRAFT_TR.md`); yayıma hazır değil
 - [ ] LEGAL_COMPLIANCE_TR.md içindeki veri envanteri, veri sorumlusu kimliği ve hukuki inceleme tamamlanmalı
 - [ ] Hesap silme ve ilgili kişi başvuru akışı gerçek veriler üzerinde test edilmeli
 - [ ] Supabase EU Central konumu için yurt dışına veri aktarım mekanizması hukukçu tarafından doğrulanmalı
