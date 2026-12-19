@@ -28,11 +28,16 @@ jobs:
           test -f supabase-config.js
           test -f supabase/migrations/20261219_admin_privacy_controls.sql
           test -f supabase/migrations/20261219_server_notifications.sql
+          test -f supabase/migrations/20261219_stories_24h.sql
           node -e "JSON.parse(require('fs').readFileSync('manifest.webmanifest','utf8'))"
           node --check supabase-config.js
           grep -q 'function signupAtlas' index.html
           grep -q 'function saveAtlasProfile' index.html
           grep -q 'async function loadAtlasPosts' index.html
+          grep -q 'async function loadAtlasStories' index.html
+          grep -q 'async function publishAtlasStory' index.html
+          grep -q "from('story-media')" index.html
+          grep -q 'story-media' supabase/migrations/20261219_stories_24h.sql
           grep -q 'async function toggleComments' index.html
           grep -q 'async function checkAtlasAdmin' index.html
           grep -q 'atlas_profile_is_private' supabase/migrations/20261219_admin_privacy_controls.sql
