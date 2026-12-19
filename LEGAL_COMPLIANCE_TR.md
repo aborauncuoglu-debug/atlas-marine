@@ -3,11 +3,10 @@
 > **TASLAK / İÇ KULLANIM.** Bu belge yayımlanacak gizlilik politikası veya hukuki görüş değildir. Gerçek veri akışları, veri sorumlusu kimliği, saklama süreleri ve tedarikçi sözleşmeleri doğrulanmadan kullanıcıya sunulamaz. Yayın öncesinde KVKK ve gerekiyorsa GDPR konusunda çalışan hukukçu incelemelidir.
 
 ## İşletme / veri sorumlusu bilgisi — kullanıcı beyanı
-- İşletme sahibinin adı: Ahmet Bora Uncuoğlu.
-- İşletme türü: şahıs işletmesi.
-- Kullanılan işletme adı: Afina.
-- **Geçici çalışma tanımı:** “Ahmet Bora Uncuoğlu — Afina (şahıs işletmesi)”.
-- [ ] Bu ifade resmî ticari unvan olarak kullanılmadan önce güncel vergi levhası veya ilgili resmî kayıt üzerinden tam unvan doğrulanmalı.
+- Kullanıcının teyit ettiği işletme unvanı: **Ahmet Bora Uncuoğlu (şahıs işletmesi)**.
+- ATLAS bu şahıs işletmesi adına yürütülecek.
+- “Afina” adı, kullanıcı tarafından son mesajda resmî işletme unvanı olarak teyit edilmediği için yasal metinlerde işletme unvanı olarak kullanılmayacak.
+- [ ] Kullanıcı beyanındaki unvanın vergi levhası/ticari kayıttaki yazımıyla birebir aynı olduğu yayın öncesinde güvenli kanaldan doğrulanmalı.
 - [ ] İşletmenin tebligata elverişli iş adresi ve ATLAS için kullanılacak destek/başvuru e-posta adresi belirlenmeli.
 - [ ] Vergi kimlik numarası gibi hassas işletme bilgileri sohbet üzerinden paylaşılmamalı; gerekli belgeler güvenli kanaldan muhasebeci/hukukçu ile teyit edilmeli.
 
@@ -17,12 +16,13 @@
 - Supabase projesi EU Central bölgesinde. Türkiye'den kişisel verilerin bu altyapıya aktarımı KVKK m.9 kapsamında ayrıca değerlendirilmelidir. AB'de sunucu kullanılması tek başına hukuka uygun aktarım anlamına gelmez.
 - Kodda gönderi şikâyeti ve kullanıcı engelleme işlevleri mevcut.
 - İncelenen index.html içinde tamamlanmış, görünür hesap silme/veri talebi akışı veya gizlilik/kullanım koşulları bağlantıları tespit edilmedi.
-- Veri sorumlusu kimliği, adresi ve destek kanalı henüz doğrulanmadı.
+- Veri sorumlusu kimliği kullanıcı beyanına göre Ahmet Bora Uncuoğlu (şahıs işletmesi) olarak güncellendi; tebligat adresi ve destek/başvuru e-posta kanalı henüz doğrulanmadı.
 
 ## Yayın öncesi uyum işleri
 
 ### Veri sorumlusu ve envanter
-- [ ] Hizmeti işleten gerçek/tüzel kişinin tam adı/unvanı, adresi ve iletişim kanalı belirlenmeli.
+- [x] İşletme unvanı kullanıcı beyanına göre belirlendi: Ahmet Bora Uncuoğlu (şahıs işletmesi).
+- [ ] Unvanın resmî kayıttaki yazımı, tebligat adresi ve destek/başvuru e-posta kanalı güvenli kanaldan doğrulanmalı.
 - [ ] KVKK başvuru kanalı ve başvuruların takibi kurulmalı.
 - [ ] VERBİS kayıt yükümlülüğü/istisnası işletmenin gerçek yapısına göre hukukçu tarafından belirlenmeli.
 - [ ] E-posta, profil, içerik, mesaj, medya, cihaz/oturum, davet, şikâyet ve konum tercihleri için veri envanteri hazırlanmalı.
