@@ -23,6 +23,7 @@ ATLAS, denizcileri, tekne sahiplerini ve deniz tutkunlarını bir araya getirmey
 - `supabase/migrations/20261219_admin_privacy_controls.sql`: özel profil/gönderi RLS kuralları ve rol tabanlı moderasyon erişimi
 - `supabase/migrations/20261219_server_notifications.sql`: takip, beğeni, yorum ve mesaj bildirimlerinin sunucu tarafında güvenli üretimi
 - `supabase/migrations/20261219_stories_24h.sql`: 24 saatlik hikâyeler, takipçi/gizli profil erişim kuralları ve private medya bucket'ı
+- `supabase/migrations/20261219_group_member_management.sql`: grup kurucusunun üye çıkarması ve üyelerin gruptan ayrılması için RLS kuralları
 - `index.html`: uygulama arayüzü ve istemci etkileşimleri
 - `manifest.webmanifest`: ana ekrana eklenebilir uygulama tanımı
 - `sw.js`: temel statik dosya önbelleği
@@ -42,11 +43,11 @@ GitHub Pages gibi HTTPS sağlayan statik bir barındırma üzerinde yayınlandı
 ## Kurulum
 Türkçe adım adım kurulum: [SUPABASE_SETUP_TR.md](./SUPABASE_SETUP_TR.md).
 
-Kurulum sırası: `schema.sql` → `moderation.sql` → `storage.sql` → `20261219_follow_identity_guard.sql` → `20261219_admin_privacy_controls.sql` → `20261219_server_notifications.sql` → `20261219_stories_24h.sql`. Yönetici rolü SQL Editor'den ayrıca ve açıkça atanır.
+Kurulum sırası: `schema.sql` → `moderation.sql` → `storage.sql` → `20261219_follow_identity_guard.sql` → `20261219_admin_privacy_controls.sql` → `20261219_server_notifications.sql` → `20261219_stories_24h.sql` → `20261219_group_member_management.sql`. Yönetici rolü SQL Editor'den ayrıca ve açıkça atanır.
 
 **Önemli:** `20261219_support_tables_and_avatars.sql` tekrarlı eski bir taslaktır; çalıştırılmamalıdır.
 
 ## Önemli sınırlar
-Yerel gönderi ve yorum saklama yalnızca aynı cihaz ve tarayıcıda çalışır; kullanıcılar arasında senkronizasyon sağlamaz. Bu sürüm ön yüz prototipidir. Yönetici moderasyon paneli ve özel profil RLS kuralları kodlandı; canlı kullanımdan önce SQL migration'larının uygulanması ve iki ayrı hesapla test edilmesi gerekir. Grup sohbeti üye yönetimi ve canlı konum özellikleri henüz tamamlanmamıştır. Hikâye özelliği arayüz ve migration olarak eklendi; gerçek hesaplarla medya erişimi/24 saatlik sona erme testleri yapılmalıdır. Service Worker yalnızca uygulama kabuğunu önbelleğe alır; çevrimdışı gönderi senkronizasyonu sağlamaz.
+Yerel gönderi ve yorum saklama yalnızca aynı cihaz ve tarayıcıda çalışır; kullanıcılar arasında senkronizasyon sağlamaz. Bu sürüm ön yüz prototipidir. Yönetici moderasyon paneli ve özel profil RLS kuralları kodlandı; canlı kullanımdan önce SQL migration'larının uygulanması ve iki ayrı hesapla test edilmesi gerekir. Grup sohbetinde kurucu üye çıkarma ve üyenin gruptan ayrılması arayüzü eklendi; yeni RLS migration uygulanıp iki hesapla test edilmelidir. Canlı konum özellikleri henüz tamamlanmamıştır. Hikâye özelliği arayüz ve migration olarak eklendi; gerçek hesaplarla medya erişimi/24 saatlik sona erme testleri yapılmalıdır. Service Worker yalnızca uygulama kabuğunu önbelleğe alır; çevrimdışı gönderi senkronizasyonu sağlamaz.
 
 Şema başlangıç altyapısıdır ve genel kullanıma açılmadan önce iki hesapla RLS testleri, medya erişim testleri ve güvenlik incelemesi gerektirir. Tarayıcı koduna asla service_role/secret key eklenmemelidir.
