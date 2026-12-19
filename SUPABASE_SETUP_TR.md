@@ -71,3 +71,11 @@ Bu iki değeri yalnızca istemci tarafında kullan. service_role/secret key'i as
 
 ## Mobil tarayıcı notu
 SQL dosyasını GitHub'dan açarken tarayıcının sayfa çevirisini kapat. SQL kodu çevrilirse PostgreSQL anahtar kelimeleri bozulabilir. SQL'i çalıştırmadan önce editörde tam dosyanın orijinal İngilizce kodunun bulunduğunu kontrol et.
+
+
+## 12. Denizcilik ve yerel işletme rehberi
+1. Önceki migration'lar tamamlandıktan sonra `supabase/migrations/20261219_business_directory.sql` dosyasını SQL Editor'de çalıştır.
+2. Yakınımda ekranında marina, tekne servisi/bakım, yakıt, tekne ekipmanı, restoran/kafe ve deniz turizmi kategorileri görünür.
+3. Giriş yapmış üyeler işletme önerisi gönderebilir. Öneriler varsayılan olarak `pending` durumundadır ve herkese gösterilmez.
+4. Yönetici hesabı, `business_listings` tablosundaki `status` alanını `approved` veya `rejected` yaparak önerileri denetler. Yalnızca `approved` kayıtlar rehberde listelenir.
+5. Gerçek işletme bilgileri, adresler ve telefonlar doğrulanmadan rehbere eklenmemelidir. Bu sürüm harita/mesafe hesaplama servisine henüz bağlı değildir.
