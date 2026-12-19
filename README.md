@@ -14,7 +14,7 @@ ATLAS, denizcileri, tekne sahiplerini ve deniz tutkunlarını bir araya getirmey
 - Profil düzenleme ve profil fotoğrafı yükleme
 - 24 saatlik fotoğraf/video hikâyeleri; private bucket ve imzalı medya bağlantıları
 - Kısa dikey video Reels akışı; video gönderileri tek ekranda keşfedilebilir
-- Düzenlenebilir denizcilik ilgi alanları, 25 km varsayılan keşif mesafesi ve marina/bölge bazlı görünürlük yaklaşımı
+- Düzenlenebilir denizcilik ilgi alanları, gizli profil seçeneği, 25 km varsayılan keşif mesafesi ve marina/bölge bazlı görünürlük yaklaşımı
 - PWA manifesti, uygulama ikonu ve çevrimdışı uygulama kabuğu
 
 ## Dosyalar
