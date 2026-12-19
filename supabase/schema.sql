@@ -117,14 +117,14 @@ language sql
 stable
 security definer
 set search_path = public
-as $
+as $$
   select exists (
     select 1
     from public.conversation_members cm
     where cm.conversation_id = conversation_uuid
       and cm.user_id = auth.uid()
   );
-$;
+$$;
 
 create or replace function public.is_atlas_conversation_creator(conversation_uuid uuid)
 returns boolean
@@ -132,14 +132,14 @@ language sql
 stable
 security definer
 set search_path = public
-as $
+as $$
   select exists (
     select 1
     from public.conversations c
     where c.id = conversation_uuid
       and c.created_by = auth.uid()
   );
-$;
+$$;
 
 -- Every new conversation automatically includes its creator.
 create or replace function public.add_atlas_conversation_creator()
@@ -147,14 +147,14 @@ returns trigger
 language plpgsql
 security definer
 set search_path = public
-as $
+as $$
 begin
   insert into public.conversation_members(conversation_id, user_id)
   values (new.id, new.created_by)
   on conflict (conversation_id, user_id) do nothing;
   return new;
 end;
-$;
+$$;
 
 drop trigger if exists atlas_conversation_creator_member on public.conversations;
 create trigger atlas_conversation_creator_member
