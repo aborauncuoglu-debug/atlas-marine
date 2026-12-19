@@ -70,7 +70,10 @@ jobs:
           scripts.forEach((code, index) => new vm.Script(code, { filename: 'index-inline-' + index + '.js' }));
           console.log('Validated ' + scripts.length + ' inline JavaScript blocks.');
           NODE
-          ! grep -R -E 'service_role[[:space:]]*[:=]' --include='*.js' .
+          if git grep -n -E 'service_role[[:space:]]*[:=]' -- '*.js'; then
+            echo 'Unexpected service_role credential in browser JavaScript.'
+            exit 1
+          fi
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
