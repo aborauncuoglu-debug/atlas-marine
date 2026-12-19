@@ -193,7 +193,8 @@ async function saveAtlasProfile(){
  document.getElementById('profile-save-status').textContent='Profilin sunucuya kaydedildi.';
  closeProfileEditor();toast('Profilin kaydedildi');
 }
-\nfunction openAuth(){document.getElementById('auth-modal').classList.add('open');}
+
+function openAuth(){document.getElementById('auth-modal').classList.add('open');}
 function closeAuth(){document.getElementById('auth-modal').classList.remove('open');}
 function authMessage(message){document.getElementById('auth-status').textContent=message;}
 function initAtlasAuth(){
