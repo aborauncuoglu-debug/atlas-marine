@@ -67,9 +67,9 @@
   function closeComposer(){document.getElementById('composer').classList.remove('open')}
   const POSTS_KEY='atlas-local-posts-v1';
   function bindLike(button){button.addEventListener('click',()=>{button.classList.toggle('liked');const n=button.querySelector('b');n.textContent=Number(n.textContent)+(button.classList.contains('liked')?1:-1);button.firstChild.textContent=button.classList.contains('liked')?'♥ ':'♡ ';});}
-  function renderLocalPost(item){const p=document.createElement('article');p.className='card post';p.dataset.category=item.category||'Yelken';if(item.id)p.dataset.postId=item.id;const head=document.createElement('div');head.className='posthead';head.innerHTML='<div class="avatar">A</div><div class="postmeta"><strong>ATLAS Denizcisi</strong><small></small></div>';head.querySelector('small').textContent=item.date||'Bu cihazda kayıtlı';const body=document.createElement('p');body.textContent=item.text;const actions=document.createElement('div');actions.className='postactions';actions.innerHTML='<button class="like">♡ <b>0</b></button><button type="button" onclick="toggleComments(this)">♧ Yorum</button><button type="button" onclick="sharePost(this)">↗ Paylaş</button>';p.append(head,body,actions);bindLike(p.querySelector('.like'));return p;}
+  function renderLocalPost(item){const p=document.createElement('article');p.className='card post';p.dataset.category=item.category||'Yelken';if(item.id)p.dataset.postId=item.id;const head=document.createElement('div');head.className='posthead';head.innerHTML='<div class="avatar">A</div><div class="postmeta"><strong></strong><small></small></div>';head.querySelector('strong').textContent=item.author_name||'ATLAS Denizcisi';head.querySelector('small').textContent=item.date||'Bu cihazda kayıtlı';const body=document.createElement('p');body.textContent=item.text;const actions=document.createElement('div');actions.className='postactions';actions.innerHTML='<button class="like">♡ <b>0</b></button><button type="button" onclick="toggleComments(this)">♧ Yorum</button><button type="button" onclick="sharePost(this)">↗ Paylaş</button>';p.append(head,body,actions);bindLike(p.querySelector('.like'));return p;}
   function loadLocalPosts(){try{const saved=JSON.parse(localStorage.getItem(POSTS_KEY)||'[]');saved.reverse().forEach(item=>document.getElementById('posts').prepend(renderLocalPost(item)));}catch(error){console.warn('ATLAS yerel gönderileri okunamadı',error);}}
-  function publishPost(){const t=document.getElementById('posttext').value.trim();if(!t){toast('Önce paylaşımını yaz');return}const item={id:(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random()),text:t,category:document.getElementById('postcategory').value,date:'Şimdi'};const p=renderLocalPost(item);document.getElementById('posts').prepend(p);try{const saved=JSON.parse(localStorage.getItem(POSTS_KEY)||'[]');saved.push(item);localStorage.setItem(POSTS_KEY,JSON.stringify(saved.slice(-50)));}catch(error){toast('Gönderi eklendi ancak cihazda saklanamadı')}document.getElementById('posttext').value='';closeComposer();showView('feed');toast('Gönderin bu cihazda saklandı');}
+  async function publishPost(){const t=document.getElementById('posttext').value.trim();if(!t){toast('Önce paylaşımını yaz');return}const category=document.getElementById('postcategory').value;const item={id:(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random()),text:t,category,date:'Şimdi',author_name:atlasSession?.user?.user_metadata?.display_name||'ATLAS Denizcisi'};if(atlasClient&&atlasSession){const {data,error}=await atlasClient.from('posts').insert({author_id:atlasSession.user.id,body:t,category}).select('id,body,category,created_at').single();if(!error&&data){item.id=data.id;item.date=new Date(data.created_at).toLocaleString('tr-TR');item.server_saved=true;}else{console.warn('ATLAS server post unavailable; using local fallback',error);}}const p=renderLocalPost(item);document.getElementById('posts').prepend(p);if(!item.server_saved){try{const saved=JSON.parse(localStorage.getItem(POSTS_KEY)||'[]');saved.push(item);localStorage.setItem(POSTS_KEY,JSON.stringify(saved.slice(-50)));}catch(error){toast('Gönderi eklendi ancak cihazda saklanamadı');return}}document.getElementById('posttext').value='';closeComposer();showView('feed');toast(item.server_saved?'Gönderin ATLAS sunucusuna kaydedildi':'Gönderin bu cihazda saklandı; sunucu için veritabanı kurulumu gerekli');}
   const COMMENTS_KEY='atlas-comments-v1';
   function postKey(post){if(!post.dataset.postId){const text=post.querySelector('p')?.textContent||'post';post.dataset.postId='sample-'+Array.from(text).reduce((h,ch)=>((h*31)+ch.charCodeAt(0))>>>0,7).toString(36)}return post.dataset.postId}
   function readComments(){try{return JSON.parse(localStorage.getItem(COMMENTS_KEY)||'{}')}catch(e){return {}}}
@@ -85,6 +85,16 @@
 <script>
 let atlasClient=null, atlasSession=null;
 
+async function loadAtlasPosts(){
+ if(!atlasClient||!atlasSession)return;
+ const {data,error}=await atlasClient.from('posts').select('id,body,category,created_at,profiles(display_name,username)').order('created_at',{ascending:false}).limit(30);
+ if(error){console.warn('ATLAS server feed not ready:',error.message);return;}
+ document.querySelectorAll('#posts .post[data-server-post="true"]').forEach(node=>node.remove());
+ (data||[]).reverse().forEach(item=>{
+  const p=renderLocalPost({id:item.id,text:item.body,category:item.category,date:new Date(item.created_at).toLocaleString('tr-TR'),author_name:item.profiles?.display_name||item.profiles?.username||'ATLAS Denizcisi'});
+  p.dataset.serverPost='true';document.getElementById('posts').prepend(p);
+ });
+}
 function openProfileEditor(){
  if(!atlasClient||!atlasSession){toast('Profilini düzenlemek için önce giriş yap');openAuth();return;}
  document.getElementById('profile-modal').classList.add('open');loadAtlasProfile();
@@ -127,8 +137,8 @@ function initAtlasAuth(){
  if(!cfg.url||!cfg.anonKey||!window.supabase){authMessage('Hesap sistemi hazır. Supabase proje URL ve anon/publishable key bilgileri henüz eklenmedi.');return;}
  try{
   atlasClient=window.supabase.createClient(cfg.url,cfg.anonKey);
-  atlasClient.auth.getSession().then(({data,error})=>{if(error)throw error;atlasSession=data.session;renderAtlasAuth();if(atlasSession)loadAtlasProfile();});
-  atlasClient.auth.onAuthStateChange((_event,session)=>{atlasSession=session;renderAtlasAuth();if(atlasSession)loadAtlasProfile();});
+  atlasClient.auth.getSession().then(({data,error})=>{if(error)throw error;atlasSession=data.session;renderAtlasAuth();if(atlasSession){loadAtlasProfile();loadAtlasPosts();}});
+  atlasClient.auth.onAuthStateChange((_event,session)=>{atlasSession=session;renderAtlasAuth();if(atlasSession){loadAtlasProfile();loadAtlasPosts();}});
  }catch(error){authMessage('Supabase bağlantısı başlatılamadı: '+error.message);}
 }
 function renderAtlasAuth(){
