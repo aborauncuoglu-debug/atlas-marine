@@ -11,7 +11,7 @@ Bu rehber, ATLAS prototipini gerçek kullanıcı hesapları ve sunucu verisiyle 
 1. Supabase projesinde SQL Editor bölümünü aç.
 2. GitHub deposundaki `supabase/schema.sql` dosyasının tamamını kopyala.
 3. SQL Editor'e yapıştırıp Run ile çalıştır.
-4. Table Editor bölümünde profiles, posts, follows, post_likes, comments, conversations, conversation_members, messages ve notifications tablolarının oluştuğunu doğrula.
+4. Table Editor bölümünde profiles, posts, follows, post_likes, comments, conversations, conversation_members, messages ve notifications tablolarının oluştuğunu doğrula. `messages` tablosunun `supabase_realtime` yayınına eklendiğini de kontrol et.
 
 ## 3. Uygulama anahtarlarını al
 Supabase Project Settings → API bölümünden Project URL ve anon/publishable key değerlerini al.
@@ -24,13 +24,13 @@ Bu iki değeri yalnızca istemci tarafında kullan. service_role/secret key'i as
 ## 5. Engelleme ve şikâyet altyapısı
 1. `supabase/schema.sql` çalıştıktan sonra `supabase/moderation.sql` dosyasının tamamını SQL Editor'de çalıştır.
 2. Table Editor'de `user_blocks` ve `reports` tablolarının oluştuğunu doğrula.
-3. Bu aşamada ATLAS akışında sunucuya kaydedilmiş gönderiler için **Bildir** ve **Engelle** kontrolleri bulunur. Bildirimler `reports` tablosuna kaydedilir; engellenen kullanıcıların gönderileri oturum açmış kullanıcının akışından filtrelenir. Yönetici inceleme paneli, mesajlarda engelleme filtresi ve gelişmiş moderasyon araçları henüz tamamlanmamıştır. Engelleme özelliğinin akış filtresi istemci tarafındadır; yayına çıkmadan önce sunucu tarafı görünürlük politikalarıyla güçlendirilmelidir.
+3. Bu aşamada ATLAS akışında sunucuya kaydedilmiş gönderiler için **Bildir** ve **Engelle** kontrolleri bulunur. Bildirimler `reports` tablosuna kaydedilir; engellenen kullanıcıların gönderileri oturum açmış kullanıcının akışından filtrelenir. Yönetici inceleme paneli ve gelişmiş moderasyon araçları henüz tamamlanmamıştır. Engelleme, akış ve mesaj erişiminde veritabanı RLS politikalarıyla da uygulanır.
 
 ## 6. ATLAS uygulamasını aç ve test et
 1. GitHub Pages üzerinden yayınlanan ATLAS adresini aç.
 2. Sağ üstteki **Giriş yap** düğmesinden kayıt ve giriş ekranını aç.
 3. E-posta doğrulaması kullanacaksan Supabase Authentication → URL Configuration bölümünde yayın adresini Site URL / Redirect URLs listesine ekle.
-4. SQL şeması kurulup test edilene kadar kayıt ve profil işlemlerini canlı kullanım için değerlendirme.
+4. SQL şeması ve moderasyon migration'ı kurulup test edilene kadar kayıt, mesajlaşma ve sosyal işlemleri canlı kullanım için değerlendirme.
 
 ## Güvenlik notu
 Şema başlangıç altyapısıdır. Yayın öncesi özel profil görünürlüğü, takip istekleri, engelleme/şikâyet, medya bucket politikaları, grup üyeliği ve bildirim üretimi için ek güvenlik incelemesi ve test gerekir.
