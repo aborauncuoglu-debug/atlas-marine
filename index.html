@@ -778,6 +778,23 @@ async function saveAtlasNewPassword(){
  finally{if(button)button.disabled=false;}
 }
 async function logoutAtlas(){if(!atlasClient){authMessage('Hesap sistemi şu anda hazır değil.');return;}const button=document.getElementById('profile-logout');if(button)button.disabled=true;const {error}=await atlasClient.auth.signOut();if(button)button.disabled=false;if(error){authMessage('Çıkış yapılamadı: '+error.message);toast('Çıkış yapılamadı. Oturumun açık kaldı.');return;}atlasSession=null;window.atlasEnteredApp=false;atlasIsAdmin=false;renderAtlasAuth();closeAuth();showView('feed');toast('Güvenli şekilde çıkış yaptın.');}
+async function deleteAtlasAccount(){
+ if(!atlasClient||!atlasSession?.user){toast('Hesabını silmek için önce giriş yapmalısın.');return;}
+ const typed=window.prompt('Hesabını ve ilişkili verilerini kalıcı olarak silmek için HESABIMI SİL yaz. Bu işlem geri alınamaz.');
+ if(typed===null)return;
+ if(typed.trim()!=='HESABIMI SİL'){toast('Onay metni eşleşmedi. Hesabın silinmedi.');return;}
+ const button=document.getElementById('profile-delete-account');if(button)button.disabled=true;
+ try{
+  const {data,error}=await atlasClient.functions.invoke('atlas-delete-account',{body:{confirmation:'HESABIMI SİL'}});
+  if(error)throw error;
+  if(!data?.success)throw new Error(data?.error||'Hesap silme işlemi tamamlanamadı.');
+  await atlasClient.auth.signOut();atlasSession=null;window.atlasEnteredApp=false;atlasIsAdmin=false;renderAtlasAuth();closeAuth();showView('feed');toast('Hesabın ve ilişkili verilerin silindi.');
+ }catch(error){
+  const message=String(error?.message||error);
+  if(message.includes('reauthenticate')||message.includes('403'))toast('Güvenlik için yeniden giriş yapman gerekiyor. Çıkış yapıp tekrar giriş yaptıktan sonra hesabını silebilirsin.');
+  else toast('Hesap silinemedi: '+message);
+ }finally{if(button)button.disabled=false;}
+}
 initAtlasAuth();
 
 function setupAtlasProfilePickers(){
