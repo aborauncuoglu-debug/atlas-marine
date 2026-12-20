@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#164b70">
   <meta name="description" content="ATLAS — Denizcilerin sosyal ağı. Denizden insanlarla tanış, keşfet ve paylaş.">
-  <link rel="manifest" href="./manifest.webmanifest?v=55">
-  <link rel="icon" type="image/svg+xml" href="./atlas-icon.svg?v=55">
+  <link rel="manifest" href="./manifest.webmanifest?v=56">
+  <link rel="icon" type="image/svg+xml" href="./atlas-icon.svg?v=56">
   <title>ATLAS — Denizcilerin Sosyal Ağı</title>
   <style>
     :root{--navy:#071c2b;--navy2:#0d2b3d;--blue:#087eaa;--cyan:#39c5d9;--ink:#102536;--muted:#6d8290;--paper:#f3f7f8;--line:#e1e9ed;--white:#fff;--gold:#f3b84b}
@@ -679,13 +679,14 @@ function showAtlasResend(show){
  const button=document.getElementById('auth-resend-confirmation');
  if(button)button.style.display=show?'block':'none';
 }
+const ATLAS_AUTH_REDIRECT='https://atlasmarine.com.co/';
 async function resendAtlasConfirmation(){
  if(!atlasClient){authMessage('Hesap sistemi şu anda hazır değil.');return;}
  const email=document.getElementById('auth-email').value.trim();
  if(!email){authMessage('Doğrulama bağlantısı için kayıt sırasında kullandığın e-posta adresini yaz.');return;}
  const button=document.getElementById('auth-resend-confirmation');if(button)button.disabled=true;
  try{
-  const {error}=await atlasClient.auth.resend({type:'signup',email,options:{emailRedirectTo:'https://atlasmarine.com.co/'}});
+  const {error}=await atlasClient.auth.resend({type:'signup',email,options:{emailRedirectTo:ATLAS_AUTH_REDIRECT}});
   if(error){
    const code=error.code||'',msg=(error.message||'').toLowerCase();
    if(code==='over_email_send_rate_limit'||msg.includes('rate limit')||msg.includes('after 45 seconds')){
@@ -724,7 +725,7 @@ async function signupAtlas(){
   const inviteCode=new URLSearchParams(location.search).get('invite')?.trim().toUpperCase();const userMetadata={display_name:name};if(inviteCode&&/^[A-Z0-9]{8,16}$/.test(inviteCode))userMetadata.atlas_invite_code=inviteCode;
   const button=document.getElementById('auth-signup-button');if(button)button.disabled=true;
   try{
-    const {data,error}=await atlasClient.auth.signUp({email,password,options:{data:userMetadata,emailRedirectTo:'https://atlasmarine.com.co/'}});
+    const {data,error}=await atlasClient.auth.signUp({email,password,options:{data:userMetadata,emailRedirectTo:ATLAS_AUTH_REDIRECT}});
     if(error){
       const code=error.code||error.name||'',message=(error.message||'').toLowerCase();
       if(message.includes('535')||message.includes('authentication credentials invalid')||message.includes('smtp authentication')){
@@ -748,30 +749,32 @@ async function signupAtlas(){
   }finally{if(button)button.disabled=false;}
 }
 async function resetAtlasPassword(){
- if(!atlasClient){toast('Önce Supabase bağlantı bilgileri eklenmeli');return;}
- const email=document.getElementById('auth-email').value.trim();if(!email){authMessage('Şifre sıfırlama bağlantısı için e-posta adresini yaz.');return;}
- const {error}=await atlasClient.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
- authMessage(error?'İstek gönderilemedi: '+error.message:'E-posta adresin kayıtlıysa şifre sıfırlama bağlantısı gönderildi.');
-}
-async function saveAtlasNewPassword(){if(!atlasClient)return;const password=document.getElementById('new-password').value,confirmPassword=document.getElementById('new-password-confirm').value;if(password.length<8){authMessage('Şifre en az 8 karakter olmalı.');return;}if(password!==confirmPassword){authMessage('Şifreler eşleşmiyor.');return;}const {error}=await atlasClient.auth.updateUser({password});if(error){authMessage('Şifre güncellenemedi: '+error.message);return;}document.getElementById('password-recovery-panel').style.display='none';document.getElementById('new-password').value='';document.getElementById('new-password-confirm').value='';authMessage('Şifren güncellendi. Artık bu şifreyle giriş yapabilirsin.');}
-async function deleteAtlasAccount(){
- if(!atlasClient||!atlasSession?.user){toast('Hesabını silmek için giriş yapmalısın.');return;}
- const confirmation=prompt('Bu işlem hesabını ve ilişkili profil, gönderi, hikâye, mesaj ve medya kayıtlarını kalıcı olarak siler. Devam etmek için HESABIMI SİL yaz:');
- if(confirmation!=='HESABIMI SİL')return;
- const password=prompt('Güvenlik için mevcut hesap şifreni tekrar gir:');
- if(!password)return;
- const button=document.getElementById('profile-delete-account');if(button)button.disabled=true;
+ if(!atlasClient){authMessage('Hesap sistemi şu anda hazır değil.');return;}
+ const email=document.getElementById('auth-email').value.trim();
+ if(!email){authMessage('Şifre sıfırlama bağlantısı için kayıt sırasında kullandığın e-posta adresini yaz.');return;}
+ const button=document.querySelector('#auth-modal .modalrow .btn.secondary');
+ if(button)button.disabled=true;
  try{
-  const {data:reauth,error:reauthError}=await atlasClient.auth.signInWithPassword({email:atlasSession.user.email,password});
-  if(reauthError||!reauth?.session){authMessage('Kimlik doğrulanamadı. Şifreni kontrol et.');return;}
-  atlasSession=reauth.session;
-  const {data,error}=await atlasClient.functions.invoke('atlas-delete-account',{body:{confirmation:'HESABIMI SİL'}});
-  if(error||data?.error){authMessage('Hesap silinemedi: '+(data?.error||error.message));return;}
-  atlasSession=null;window.atlasEnteredApp=false;atlasIsAdmin=false;
-  try{await atlasClient.auth.signOut({scope:'local'});}catch(e){}
-  alert('ATLAS hesabın ve ilişkili kullanıcı verilerin silindi.');
-  location.reload();
- }catch(error){authMessage('Hesap silme işlemi tamamlanamadı: '+(error?.message||'Bilinmeyen hata'));}
+  const {error}=await atlasClient.auth.resetPasswordForEmail(email,{redirectTo:ATLAS_AUTH_REDIRECT});
+  authMessage(error?'Şifre sıfırlama isteği gönderilemedi: '+error.message:'Bu e-posta kayıtlıysa ATLAS şifre yenileme bağlantısı gönderdi. Gelen kutunu ve Spam klasörünü kontrol et.');
+ }catch(error){authMessage('Şifre sıfırlama isteği şu anda gönderilemedi. Biraz sonra tekrar dene.');}
+ finally{if(button)button.disabled=false;}
+}
+async function saveAtlasNewPassword(){
+ if(!atlasClient)return;
+ const password=document.getElementById('new-password').value,confirmPassword=document.getElementById('new-password-confirm').value;
+ if(password.length<8){authMessage('Şifre en az 8 karakter olmalı.');return;}
+ if(password!==confirmPassword){authMessage('Şifreler eşleşmiyor.');return;}
+ const button=document.querySelector('#password-recovery-panel .btn');if(button)button.disabled=true;
+ try{
+  const {error}=await atlasClient.auth.updateUser({password});
+  if(error){authMessage('Şifre güncellenemedi: '+error.message);return;}
+  document.getElementById('password-recovery-panel').style.display='none';
+  document.getElementById('new-password').value='';document.getElementById('new-password-confirm').value='';
+  document.getElementById('auth-password').value=password;
+  window.history.replaceState({},document.title,window.location.origin+window.location.pathname);
+  authMessage('Şifren başarıyla güncellendi. Artık yeni şifrenle giriş yapabilirsin.');
+ }catch(error){authMessage('Şifre güncellenirken bağlantı hatası oluştu. Tekrar deneyebilirsin.');}
  finally{if(button)button.disabled=false;}
 }
 async function logoutAtlas(){if(!atlasClient){authMessage('Hesap sistemi şu anda hazır değil.');return;}const button=document.getElementById('profile-logout');if(button)button.disabled=true;const {error}=await atlasClient.auth.signOut();if(button)button.disabled=false;if(error){authMessage('Çıkış yapılamadı: '+error.message);toast('Çıkış yapılamadı. Oturumun açık kaldı.');return;}atlasSession=null;window.atlasEnteredApp=false;atlasIsAdmin=false;renderAtlasAuth();closeAuth();showView('feed');toast('Güvenli şekilde çıkış yaptın.');}
