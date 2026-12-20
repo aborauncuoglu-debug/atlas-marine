@@ -1,5 +1,5 @@
 name: Deploy ATLAS to GitHub Pages
-# Release 127: validate the latest ATLAS brand and full-width feed media updates
+# Release 127: validate ATLAS brand, full-width feed media, and aligned cache versions
 
 on:
   push:
