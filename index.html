@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#164b70">
   <meta name="description" content="ATLAS — Denizcilerin sosyal ağı. Denizden insanlarla tanış, keşfet ve paylaş.">
-  <link rel="manifest" href="./manifest.webmanifest?v=86">
+  <link rel="manifest" href="./manifest.webmanifest?v=87">
   <link rel="icon" type="image/svg+xml" href="./atlas-icon.svg?v=81">
   <title>ATLAS — Denizcilerin Sosyal Ağı</title>
   <style>
@@ -63,7 +63,7 @@
     @media(max-width:640px){.layout{max-width:680px;margin:8px auto;padding:0 10px}.stories{padding:8px 0 12px;margin-bottom:4px}.composer{margin-bottom:10px}.post{padding:12px;margin-bottom:10px}.post .seaimg{height:clamp(210px,68vw,360px)}}
 </style>
 </head>
-<body data-atlas-release="86">
+<body data-atlas-release="87">
 <section class="welcome-screen" id="welcome-screen" aria-label="ATLAS Denizcilerin Sosyal Ağı"><div class="welcome-inner"><img class="welcome-logo" src="./atlas-logo.svg?v=81" alt="ATLAS — Denizcilerin Sosyal Ağı"><div class="welcome-actions"><button class="welcome-signup" type="button" onclick="openAuth('signup')">Yeni Üye Ol</button><button class="welcome-login" type="button" onclick="openAuth('login')">Giriş Yap</button></div></div></section>
 <header class="top"><div class="brand"><img src="./atlas-icon.svg?v=81" alt="" class="brand-logo"> ATLAS</div><div class="top-actions"><button class="btn" id="auth-open" style="padding:8px 13px" onclick="openAuth()">Giriş yap</button><button class="iconbtn" aria-label="Bildirimler" title="Bildirimler" onclick="showView('notifications')">♧<span class="notification-count" id="notification-count" aria-live="polite"></span></button><button class="iconbtn" aria-label="Profil" onclick="showView('profile')">☻</button></div></header>
 <div class="layout">
@@ -752,12 +752,30 @@ async function createAtlasGroup(){
 }
 async function loadAtlasConversations(){
  if(!atlasClient||!atlasSession)return;
- const target=document.getElementById('conversation-list');
- const {data,error}=await atlasClient.from('conversation_members').select('conversation_id,conversations(id,is_group,title,created_at,conversation_members(user_id,profiles(display_name,username)))').eq('user_id',atlasSession.user.id).order('joined_at',{ascending:false}).limit(50);
- target.replaceChildren();if(error){target.textContent='Sohbetler yüklenemedi: '+error.message;return;}
- const conversations=(data||[]).map(row=>row.conversations).filter(Boolean);
- if(!conversations.length){target.textContent='Henüz sohbetin yok.';return;}
- conversations.forEach(chat=>{const other=(chat.conversation_members||[]).find(m=>m.user_id!==atlasSession.user.id);const label=chat.is_group?(chat.title||'Grup sohbeti'):(other?.profiles?.display_name||other?.profiles?.username||'ATLAS denizcisi');const row=document.createElement('button');row.className='person-row';row.style.width='100%';row.style.textAlign='left';row.textContent=label;row.onclick=()=>openAtlasChat(chat.id,label);target.append(row);});
+ const target=document.getElementById('conversation-list');if(!target)return;
+ target.replaceChildren();
+ const {data:memberships,error}=await atlasClient.from('conversation_members').select('conversation_id,joined_at').eq('user_id',atlasSession.user.id).order('joined_at',{ascending:false}).limit(50);
+ if(error){target.textContent='Sohbetler yüklenemedi: '+error.message;return;}
+ const ids=[...new Set((memberships||[]).map(row=>row.conversation_id).filter(Boolean))];
+ if(!ids.length){target.textContent='Henüz sohbetin yok.';return;}
+ const [{data:chats,error:chatError},{data:allMembers,error:memberError}]=await Promise.all([
+  atlasClient.from('conversations').select('id,is_group,title,created_at').in('id',ids),
+  atlasClient.from('conversation_members').select('conversation_id,user_id').in('conversation_id',ids)
+ ]);
+ if(chatError||memberError){target.textContent='Sohbetler yüklenemedi: '+(chatError||memberError).message;return;}
+ const userIds=[...new Set((allMembers||[]).map(row=>row.user_id).filter(Boolean))];
+ const {data:profiles,error:profileError}=userIds.length?await atlasClient.from('profiles').select('id,display_name,username').in('id',userIds):{data:[],error:null};
+ if(profileError)console.warn('ATLAS conversation profiles unavailable:',profileError.message);
+ const profileMap=new Map((profiles||[]).map(profile=>[profile.id,profile]));
+ const chatMap=new Map((chats||[]).map(chat=>[chat.id,chat]));
+ memberships.forEach(membership=>{
+  const chat=chatMap.get(membership.conversation_id);if(!chat)return;
+  const other=(allMembers||[]).find(member=>member.conversation_id===chat.id&&member.user_id!==atlasSession.user.id);
+  const profile=other?profileMap.get(other.user_id):null;
+  const label=chat.is_group?(chat.title||'Grup sohbeti'):(profile?.display_name||profile?.username||'ATLAS denizcisi');
+  const row=document.createElement('button');row.className='person-row';row.style.width='100%';row.style.textAlign='left';row.textContent=label;row.onclick=()=>openAtlasChat(chat.id,label);target.append(row);
+ });
+ if(!target.children.length)target.textContent='Henüz sohbetin yok.';
 }
 async function openAtlasChat(conversationId,label){
  if(!atlasClient||!atlasSession)return;
@@ -783,8 +801,13 @@ async function renderAtlasGroupControls(conversationId){
   rename.onclick=async()=>{const title=titleInput.value.trim();if(!title){toast('Grup adı boş olamaz');return;}rename.disabled=true;const {error}=await atlasClient.from('conversations').update({title}).eq('id',conversationId);rename.disabled=false;if(error){toast('Grup adı değiştirilemedi: '+error.message);return;}document.getElementById('chat-title').textContent=title;toast('Grup adı güncellendi.');};
   renameRow.append(titleInput,rename);panel.append(renameRow);
  }
- const {data:members, error:memberError}=await atlasClient.from('conversation_members').select('user_id,profiles(display_name,username)').eq('conversation_id',conversationId);
+ const {data:memberRows,error:memberError}=await atlasClient.from('conversation_members').select('user_id').eq('conversation_id',conversationId);
  if(memberError){const msg=document.createElement('p');msg.textContent='Üyeler yüklenemedi.';panel.append(msg);return;}
+ const memberIds=[...new Set((memberRows||[]).map(member=>member.user_id).filter(Boolean))];
+ const {data:memberProfiles,error:profilesError}=memberIds.length?await atlasClient.from('profiles').select('id,display_name,username').in('id',memberIds):{data:[],error:null};
+ if(profilesError)console.warn('ATLAS group profiles unavailable:',profilesError.message);
+ const profileMap=new Map((memberProfiles||[]).map(profile=>[profile.id,profile]));
+ const members=(memberRows||[]).map(member=>({...member,profiles:profileMap.get(member.user_id)||null}));
  const isCreator=conversation.created_by===atlasSession.user.id;
  (members||[]).forEach(member=>{
   const row=document.createElement('div');row.className='person-row';row.style.marginTop='7px';
