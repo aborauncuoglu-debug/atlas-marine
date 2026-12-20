@@ -33,7 +33,7 @@ jobs:
           if (missingFiles.length) throw new Error('Missing ATLAS files: ' + missingFiles.join(', '));
           JSON.parse(fs.readFileSync('manifest.webmanifest', 'utf8'));
           const sw = fs.readFileSync('sw.js', 'utf8');
-          if (!/data-atlas-release=\?"58\?"/.test(html)) throw new Error('ATLAS release marker mismatch');
+          if (!/data-atlas-release=\"58\"/.test(html)) throw new Error('ATLAS release marker mismatch');
           if (!html.includes('supabase-js@2.120.1')) throw new Error('Supabase JS version is not pinned to the approved release');
           if (!html.includes('manifest.webmanifest?v=58') || !sw.includes('manifest.webmanifest?v=58')) throw new Error('ATLAS asset version mismatch');
           const required = ['const ATLAS_AUTH_REDIRECT', 'async function resetAtlasPassword', 'async function saveAtlasNewPassword', 'function signupAtlas', 'async function resendAtlasConfirmation', 'async function deleteAtlasAccount', 'function saveAtlasProfile', 'async function loadAtlasPosts', 'async function loadAtlasStories', 'async function loadAtlasReels', 'async function renderAtlasGroupControls', 'async function loadAtlasConversations', 'async function publishAtlasStory', 'async function checkAtlasAdmin', 'async function loadAtlasAdminPanel', 'async function loadAtlasPlaces', 'async function submitAtlasPlace', 'async function createAtlasInvite', 'async function loadAtlasInvites', 'name="atlas-interest"', 'id="profile-private"', 'interests,is_private,updated_at', 'data-place-category="entertainment"'];
