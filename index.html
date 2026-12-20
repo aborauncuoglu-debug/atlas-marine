@@ -61,10 +61,11 @@
     .post{border-radius:14px;margin-bottom:14px;padding:14px}
     .post .seaimg{height:clamp(210px,58vw,420px);border-radius:10px}
     @media(max-width:640px){.layout{max-width:680px;margin:8px auto;padding:0 10px}.stories{padding:8px 0 12px;margin-bottom:4px}.composer{margin-bottom:10px}.post{padding:12px;margin-bottom:10px}.post .seaimg{height:clamp(210px,68vw,360px)}}
+  .welcome-install{border:1px solid #f4ead9;background:#ffffff18;color:#fff;min-height:48px;border-radius:14px;font-size:14px;font-weight:750}
 </style>
 </head>
-<body data-atlas-release="87">
-<section class="welcome-screen" id="welcome-screen" aria-label="ATLAS Denizcilerin Sosyal Ağı"><div class="welcome-inner"><img class="welcome-logo" src="./atlas-logo.svg?v=81" alt="ATLAS — Denizcilerin Sosyal Ağı"><div class="welcome-actions"><button class="welcome-signup" type="button" onclick="openAuth('signup')">Yeni Üye Ol</button><button class="welcome-login" type="button" onclick="openAuth('login')">Giriş Yap</button></div></div></section>
+<body data-atlas-release="88">
+<section class="welcome-screen" id="welcome-screen" aria-label="ATLAS Denizcilerin Sosyal Ağı"><div class="welcome-inner"><img class="welcome-logo" src="./atlas-logo.svg?v=81" alt="ATLAS — Denizcilerin Sosyal Ağı"><div class="welcome-actions"><button class="welcome-signup" type="button" onclick="openAuth('signup')">Yeni Üye Ol</button><button class="welcome-login" type="button" onclick="openAuth('login')">Giriş Yap</button><button class="welcome-install" id="atlas-install-button" type="button" onclick="installAtlasApp()">Telefona Yükle</button></div></div></section>
 <header class="top"><div class="brand"><img src="./atlas-icon.svg?v=81" alt="" class="brand-logo"> ATLAS</div><div class="top-actions"><button class="btn" id="auth-open" style="padding:8px 13px" onclick="openAuth()">Giriş yap</button><button class="iconbtn" aria-label="Bildirimler" title="Bildirimler" onclick="showView('notifications')">♧<span class="notification-count" id="notification-count" aria-live="polite"></span></button><button class="iconbtn" aria-label="Profil" onclick="showView('profile')">☻</button></div></header>
 <div class="layout">
   <aside class="left"><div class="sidecard"><div class="nav" id="sidenav">
@@ -261,10 +262,31 @@
   function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),2400)}
 </script>
 <script>
+let atlasInstallPrompt=null;
+const atlasInstallButton=document.getElementById('atlas-install-button');
+window.addEventListener('beforeinstallprompt',event=>{
+ event.preventDefault();
+ atlasInstallPrompt=event;
+ if(atlasInstallButton){atlasInstallButton.style.display='block';atlasInstallButton.textContent='ATLAS’ı Telefona Yükle';}
+});
+window.addEventListener('appinstalled',()=>{
+ atlasInstallPrompt=null;
+ if(atlasInstallButton){atlasInstallButton.textContent='ATLAS Yüklendi';atlasInstallButton.disabled=true;}
+});
+function installAtlasApp(){
+ if(atlasInstallPrompt){
+  atlasInstallPrompt.prompt();
+  atlasInstallPrompt.userChoice.then(()=>{atlasInstallPrompt=null;});
+  return;
+ }
+ alert('Chrome menüsünü (⋮) açıp “Uygulamayı yükle” veya “Ana ekrana ekle” seçeneğini kullan. Bu seçenek görünmüyorsa Chrome sayfayı henüz yüklenebilir uygulama olarak tanımamış olabilir; sayfayı yenileyip tekrar dene.');
+}
+</script>
+<script>
 if("serviceWorker" in navigator){
   window.addEventListener("load",async()=>{
     try{
-      const registration=await navigator.serviceWorker.register("./sw.js?v=77",{updateViaCache:"none"});
+      const registration=await navigator.serviceWorker.register("./sw.js?v=88",{updateViaCache:"none"});
       await registration.update();
       let reloaded=false;
       navigator.serviceWorker.addEventListener("controllerchange",()=>{
