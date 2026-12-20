@@ -846,7 +846,7 @@ function renderAtlasStory(){
   like.innerHTML='<span class="story-like-heart" aria-hidden="true">'+'⚓'+'</span><span class="story-like-label">'+(story.liked_by_me?'Beğendin':'Beğen')+'</span><span class="story-like-count">'+(story.like_count||0)+'</span>';
   like.addEventListener('click',()=>toggleAtlasStoryLike(story.id,like));stage.append(like);
  }
- const deleteButton=document.getElementById('story-delete');if(deleteButton)deleteButton.style.display=story.user_id===atlasSession?.user?.id?'inline-flex':'none';document.getElementById('story-prev').disabled=atlasStoryIndex===0;document.getElementById('story-next').textContent=atlasStoryIndex===atlasStoryGroup.length-1?'Kapat':'Sonraki →';document.getElementById('story-view-modal').classList.add('open');
+ const deleteButton=document.getElementById('story-delete');if(deleteButton)deleteButton.style.display=story.user_id===atlasSession?.user?.id?'inline-flex':'none';document.getElementById('story-prev').disabled=atlasStoryIndex===0;document.getElementById('story-next').textContent=atlasStoryIndex===atlasStoryGroup.length-1?'Bitti':'Sonraki →';document.getElementById('story-view-modal').classList.add('open');
 }
 async function toggleAtlasStoryLike(storyId,button){
  if(!atlasClient||!atlasSession)return;
