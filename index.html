@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="ATLAS — Denizcilerin sosyal ağı. Denizden insanlarla tanış, keşfet ve paylaş.">
-  <link rel="manifest" href="./manifest.webmanifest?v=134">
+  <link rel="manifest" href="./manifest.webmanifest?v=135">
   <link rel="icon" type="image/svg+xml" href="./atlas-icon.svg?v=111">
   <title>ATLAS — Denizcilerin Sosyal Ağı</title>
   <style>
@@ -352,8 +352,16 @@
 #posts article.post .post-media-wrap>img,#posts article.post .post-media-wrap>video,#posts article.post>img,#posts article.post>video{display:block!important;width:100%!important;max-width:100%!important;height:auto!important;min-width:0!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important;object-position:center!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;}
 @media(max-width:600px){#posts article.post .post-media-wrap{width:calc(100% + 32px)!important;margin-left:-16px!important;margin-right:-16px!important;}}
 </style>
+<style id="atlas-story-likes-135">
+.story-like-button{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:48px;margin-top:12px;border:1px solid #ffffff55;border-radius:14px;background:#102f42;color:#fff;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 5px 18px #00121c55;transition:transform .15s,background .15s}
+.story-like-button:active{transform:scale(.98)}
+.story-like-button .story-like-heart{font-size:27px;line-height:1;color:#fff}
+.story-like-button.is-liked{background:#8d2543;border-color:#ff8eaa;color:#fff}
+.story-like-button.is-liked .story-like-heart{color:#ffb3c4}
+.story-like-button:disabled{opacity:.7;cursor:wait}
+</style>
 </head>
-<body data-atlas-release="134">
+<body data-atlas-release="135">
 <section class="welcome-screen" id="welcome-screen" aria-label="ATLAS Denizcilerin Sosyal Ağı"><div class="welcome-inner"><img class="welcome-logo" src="./atlas-logo.svg?v=81" alt="ATLAS — Denizcilerin Sosyal Ağı"><div class="welcome-actions"><button class="welcome-signup" type="button" onclick="openAuth('signup')">Yeni Üye Ol</button><button class="welcome-login" type="button" onclick="openAuth('login')">Giriş Yap</button><button class="welcome-install" id="atlas-install-button" type="button" onclick="installAtlasApp()">Telefona Yükle</button></div></div></section>
 <header class="top"><div class="brand"><span class="brand-copy"><span class="atlas-wordmark">ATLAS</span><span class="brand-tagline">DENİZCİLERİN SOSYAL AĞI</span></span></div><div class="top-actions"><button class="btn" id="auth-open" style="padding:8px 13px" onclick="openAuth()">Giriş yap</button><button class="iconbtn" aria-label="Bildirimler" title="Bildirimler" onclick="showView('notifications')">♧<span class="notification-count" id="notification-count" aria-live="polite"></span></button><button class="iconbtn" aria-label="Profil" onclick="showView('profile')">☻</button></div></header>
 <div class="layout">
@@ -583,7 +591,7 @@ function installAtlasApp(){
 if("serviceWorker" in navigator){
   window.addEventListener("load",async()=>{
     try{
-      const registration=await navigator.serviceWorker.register("./sw.js?v=134",{updateViaCache:"none"});
+      const registration=await navigator.serviceWorker.register("./sw.js?v=135",{updateViaCache:"none"});
       await registration.update();
       let reloaded=false;
       navigator.serviceWorker.addEventListener("controllerchange",()=>{
@@ -787,6 +795,12 @@ async function loadAtlasStories(){
   if(signError)console.warn('ATLAS story media URL unavailable:',signError.message);
   return {...story,profiles:storyProfileMap.get(story.user_id)||null,media_url:asset?.signedUrl||''};
  }));
+ const storyIds=signedStories.map(story=>story.id);
+ const {data:storyLikeRows,error:storyLikeError}=storyIds.length?await atlasClient.from('story_likes').select('story_id,user_id').in('story_id',storyIds):{data:[],error:null};
+ if(storyLikeError)console.warn('ATLAS story likes unavailable:',storyLikeError.message);
+ const storyLikeCounts=new Map(),myStoryLikes=new Set();
+ (storyLikeRows||[]).forEach(row=>{storyLikeCounts.set(row.story_id,(storyLikeCounts.get(row.story_id)||0)+1);if(row.user_id===atlasSession.user.id)myStoryLikes.add(row.story_id);});
+ signedStories.forEach(story=>{story.like_count=storyLikeCounts.get(story.id)||0;story.liked_by_me=myStoryLikes.has(story.id);});
  atlasStories=signedStories.filter(story=>story.user_id!==atlasSession.user.id);
  atlasMyStories=signedStories.filter(story=>story.user_id===atlasSession.user.id);
  if(atlasMyStories.length&&ownStoryTile){
@@ -811,7 +825,31 @@ function renderAtlasStory(){
  const avatar=document.getElementById('story-view-avatar');avatar.textContent=(profile.display_name||'A').slice(0,2).toUpperCase();if(profile.avatar_url){avatar.style.backgroundImage='url("'+profile.avatar_url.replace(/"/g,'')+'")';avatar.style.backgroundSize='cover';}
  const stage=document.getElementById('story-stage');stage.replaceChildren();const media=story.media_type?.startsWith('video/')?document.createElement('video'):document.createElement('img');media.src=story.media_url;media.className='story-view-media';if(media.tagName==='VIDEO'){media.controls=true;media.autoplay=true;media.playsInline=true;}else media.alt='ATLAS hikâyesi';stage.append(media);
  if(story.caption){const caption=document.createElement('p');caption.className='story-caption';caption.textContent=story.caption;stage.append(caption);}
+ if(story.user_id!==atlasSession?.user?.id){
+  const like=document.createElement('button');like.type='button';like.className='story-like-button'+(story.liked_by_me?' is-liked':'');like.setAttribute('aria-pressed',story.liked_by_me?'true':'false');like.setAttribute('aria-label',story.liked_by_me?'Hikâyeyi beğenmekten vazgeç':'Hikâyeyi beğen');
+  like.innerHTML='<span class="story-like-heart" aria-hidden="true">'+(story.liked_by_me?'♥':'♡')+'</span><span class="story-like-label">'+(story.liked_by_me?'Beğendin':'Beğen')+'</span><span class="story-like-count">'+(story.like_count||0)+'</span>';
+  like.addEventListener('click',()=>toggleAtlasStoryLike(story.id,like));stage.append(like);
+ }
  const deleteButton=document.getElementById('story-delete');if(deleteButton)deleteButton.style.display=story.user_id===atlasSession?.user?.id?'inline-flex':'none';document.getElementById('story-prev').disabled=atlasStoryIndex===0;document.getElementById('story-next').textContent=atlasStoryIndex===atlasStoryGroup.length-1?'Kapat':'Sonraki →';document.getElementById('story-view-modal').classList.add('open');
+}
+async function toggleAtlasStoryLike(storyId,button){
+ if(!atlasClient||!atlasSession)return;
+ const story=atlasStoryGroup[atlasStoryIndex];if(!story||story.id!==storyId||story.user_id===atlasSession.user.id)return;
+ if(button.disabled)return;button.disabled=true;
+ const wasLiked=!!story.liked_by_me;
+ try{
+  const result=wasLiked
+   ?await atlasClient.from('story_likes').delete().eq('story_id',storyId).eq('user_id',atlasSession.user.id)
+   :await atlasClient.from('story_likes').insert({story_id:storyId,user_id:atlasSession.user.id});
+  if(result.error)throw result.error;
+  story.liked_by_me=!wasLiked;story.like_count=Math.max(0,(story.like_count||0)+(wasLiked?-1:1));
+  button.classList.toggle('is-liked',story.liked_by_me);button.setAttribute('aria-pressed',story.liked_by_me?'true':'false');
+  button.setAttribute('aria-label',story.liked_by_me?'Hikâyeyi beğenmekten vazgeç':'Hikâyeyi beğen');
+  const heart=button.querySelector('.story-like-heart'),label=button.querySelector('.story-like-label'),count=button.querySelector('.story-like-count');
+  if(heart)heart.textContent=story.liked_by_me?'♥':'♡';if(label)label.textContent=story.liked_by_me?'Beğendin':'Beğen';if(count)count.textContent=String(story.like_count);
+  toast(story.liked_by_me?'Hikâyeyi beğendin':'Beğeni kaldırıldı');
+ }catch(error){console.error('ATLAS story like failed:',error);toast('Beğeni kaydedilemedi: '+(error?.message||'Tekrar dene'));}
+ finally{button.disabled=false;}
 }
 async function deleteAtlasStory(){
  const story=atlasStoryGroup[atlasStoryIndex];
@@ -964,7 +1002,7 @@ async function loadAtlasNotifications(){
  if(error){target.textContent='Bildirimler okunamadı. Supabase şemasını kontrol et.';return;}
  const unread=(data||[]).filter(n=>!n.is_read).length;const badge=document.getElementById('notification-count');if(badge)badge.textContent=unread?String(unread):'';
  target.replaceChildren();if(!data?.length)target.textContent='Henüz bildirimin yok.';
- (data||[]).forEach(n=>{const row=document.createElement('div');row.className='notice-row';const who=n.actor?.display_name||'Bir ATLAS denizcisi';const msg=n.kind==='tag'?'seni bir fotoğrafta etiketledi':n.kind==='follow'?'seni takip etmeye başladı':n.kind==='follow_request'?'seni takip etmek istiyor':n.kind==='like'?'gönderini beğendi':n.kind==='comment'?'gönderine yorum yaptı':'sana mesaj gönderdi';row.textContent=who+' '+msg;const small=document.createElement('small');small.textContent=new Date(n.created_at).toLocaleString('tr-TR');row.append(small);target.append(row);});
+ (data||[]).forEach(n=>{const row=document.createElement('div');row.className='notice-row';const who=n.actor?.display_name||'Bir ATLAS denizcisi';const msg=n.kind==='tag'?'seni bir fotoğrafta etiketledi':n.kind==='follow'?'seni takip etmeye başladı':n.kind==='follow_request'?'seni takip etmek istiyor':n.kind==='like'?'gönderini beğendi':n.kind==='story_like'?'hikâyeni beğendi':n.kind==='comment'?'gönderine yorum yaptı':'sana mesaj gönderdi';row.textContent=who+' '+msg;const small=document.createElement('small');small.textContent=new Date(n.created_at).toLocaleString('tr-TR');row.append(small);target.append(row);});
  if(unread&&document.getElementById('notifications').classList.contains('active')){const {error:readError}=await atlasClient.from('notifications').update({is_read:true}).eq('recipient_id',atlasSession.user.id).eq('is_read',false);if(readError)console.warn('ATLAS notifications could not be marked read:',readError.message);else if(badge)badge.textContent='';}
  const {data:pending,error:pe}=await atlasClient.from('follows').select('follower_id,profiles!follows_follower_id_fkey(display_name,username)').eq('following_id',atlasSession.user.id).eq('status','pending');
  requests.replaceChildren();if(pe){requests.textContent='Takip istekleri yüklenemedi.';return;}if(!pending?.length){requests.textContent='Bekleyen takip isteğin yok.';return;}
