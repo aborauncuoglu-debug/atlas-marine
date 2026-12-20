@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="ATLAS — Denizcilerin sosyal ağı. Denizden insanlarla tanış, keşfet ve paylaş.">
-  <link rel="manifest" href="./manifest.webmanifest?v=140">
+  <link rel="manifest" href="./manifest.webmanifest?v=141">
   <link rel="icon" type="image/svg+xml" href="./atlas-icon.svg?v=111">
   <title>ATLAS — Denizcilerin Sosyal Ağı</title>
   <style>
@@ -335,7 +335,7 @@
  }
  #posts .post-media-wrap>img,#posts .post-media-wrap>video,
  #posts .post>img,#posts .post>video{
-  width:104vw!important;max-width:104vw!important;height:auto!important;
+  width:108vw!important;max-width:108vw!important;height:auto!important;
   max-height:none!important;object-fit:contain!important;
  }
 }
@@ -364,8 +364,8 @@
 <style id="atlas-feed-media-140">
 /* ATLAS 137: feed fotoğrafları mobil ekranda tam ekran genişliğine yakın, kırpılmadan gösterilir. */
 #posts .post{overflow:visible!important;}
-#posts .post .post-media-wrap{display:block!important;position:relative!important;left:50%!important;transform:translateX(-50%)!important;width:104vw!important;max-width:104vw!important;margin:12px 0 0!important;padding:0!important;overflow:hidden!important;border-radius:0!important;}
-#posts .post .post-media-wrap>img,#posts .post .post-media-wrap>video,#posts .post>img,#posts .post>video{display:block!important;width:104vw!important;max-width:104vw!important;height:auto!important;min-width:0!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important;object-position:center!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:#071c2b!important;}
+#posts .post .post-media-wrap{display:block!important;position:relative!important;left:50%!important;transform:translateX(-50%)!important;width:108vw!important;max-width:108vw!important;margin:12px 0 0!important;padding:0!important;overflow:hidden!important;border-radius:0!important;}
+#posts .post .post-media-wrap>img,#posts .post .post-media-wrap>video,#posts .post>img,#posts .post>video{display:block!important;width:108vw!important;max-width:108vw!important;height:auto!important;min-width:0!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important;object-position:center!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:#071c2b!important;}
 @media(min-width:641px){#posts .post .post-media-wrap{width:min(100%,900px)!important;max-width:min(100%,900px)!important;left:auto!important;transform:none!important;margin:12px auto 0!important;border-radius:12px!important;}#posts .post .post-media-wrap>img,#posts .post .post-media-wrap>video,#posts .post>img,#posts .post>video{width:100%!important;max-width:100%!important;border-radius:12px!important;}}
 </style>
 
@@ -377,7 +377,7 @@
 .atlas-feed-comment-line span{min-width:0;}
 </style>
 </head>
-<body data-atlas-release="140">
+<body data-atlas-release="141">
 <section class="welcome-screen" id="welcome-screen" aria-label="ATLAS Denizcilerin Sosyal Ağı"><div class="welcome-inner"><img class="welcome-logo" src="./atlas-logo.svg?v=81" alt="ATLAS — Denizcilerin Sosyal Ağı"><div class="welcome-actions"><button class="welcome-signup" type="button" onclick="openAuth('signup')">Yeni Üye Ol</button><button class="welcome-login" type="button" onclick="openAuth('login')">Giriş Yap</button><button class="welcome-install" id="atlas-install-button" type="button" onclick="installAtlasApp()">Telefona Yükle</button></div></div></section>
 <header class="top"><div class="brand"><span class="brand-copy"><span class="atlas-wordmark">ATLAS</span><span class="brand-tagline">DENİZCİLERİN SOSYAL AĞI</span></span></div><div class="top-actions"><button class="btn" id="auth-open" style="padding:8px 13px" onclick="openAuth()">Giriş yap</button><button class="iconbtn" aria-label="Bildirimler" title="Bildirimler" onclick="showView('notifications')">♧<span class="notification-count" id="notification-count" aria-live="polite"></span></button><button class="iconbtn" aria-label="Profil" onclick="showView('profile')">☻</button></div></header>
 <div class="layout">
