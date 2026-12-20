@@ -64,9 +64,15 @@
     .post .seaimg{height:clamp(1500px,408vw,3120px);border-radius:10px}.post .post-media-wrap{width:calc(100% + 40px);margin-left:-20px!important;margin-right:-20px!important;margin-top:10px!important;overflow:hidden}.post .post-media-wrap img,.post .post-media-wrap video,.post>img,.post>video{display:block;width:200%!important;max-width:none!important;height:auto!important;max-height:min(752svh,11200px)!important;object-fit:contain!important;object-position:center;margin-left:-50%!important;border-radius:0!important;background:#071c2b;margin-top:10px}.post .post-media-wrap img,.post .post-media-wrap video{margin-top:0!important}
     @media(max-width:640px){.layout{max-width:680px;margin:8px auto;padding:0 10px}.stories{padding:8px 0 12px;margin-bottom:4px}.composer{margin-bottom:10px}.post{padding:12px;margin-bottom:10px}.post .post-media-wrap{width:calc(100% + 64px);margin-left:-32px!important;margin-right:-32px!important}.post .seaimg{height:clamp(1500px,468vw,2760px)}}
   .welcome-install{border:1px solid #f4ead9;background:#ffffff18;color:#fff;min-height:48px;border-radius:14px;font-size:14px;font-weight:750}
+
+    /* ATLAS 115: preserve full original feed media without cropping */
+    .post .post-media-wrap{overflow:visible!important}
+    .post .post-media-wrap img,.post .post-media-wrap video,.post>img,.post>video,.post .seaimg{display:block!important;width:100%!important;max-width:100%!important;height:auto!important;max-height:min(188svh,2800px)!important;object-fit:contain!important;object-position:center center!important;margin-left:0!important;margin-right:0!important;border-radius:0!important}
+    .post .seaimg{height:auto!important;min-height:0!important}
+    @media(max-width:640px){.post .post-media-wrap{width:calc(100% + 64px)!important;margin-left:-32px!important;margin-right:-32px!important}.post .post-media-wrap img,.post .post-media-wrap video,.post>img,.post>video,.post .seaimg{width:100%!important;max-width:100%!important;height:auto!important;max-height:min(188svh,2800px)!important;object-fit:contain!important;margin-left:0!important}}
 </style>
 </head>
-<body data-atlas-release="114">
+<body data-atlas-release="115">
 <section class="welcome-screen" id="welcome-screen" aria-label="ATLAS Denizcilerin Sosyal Ağı"><div class="welcome-inner"><img class="welcome-logo" src="./atlas-logo.svg?v=81" alt="ATLAS — Denizcilerin Sosyal Ağı"><div class="welcome-actions"><button class="welcome-signup" type="button" onclick="openAuth('signup')">Yeni Üye Ol</button><button class="welcome-login" type="button" onclick="openAuth('login')">Giriş Yap</button><button class="welcome-install" id="atlas-install-button" type="button" onclick="installAtlasApp()">Telefona Yükle</button></div></div></section>
 <header class="top"><div class="brand"><span class="brand-copy"><span>ATLAS</span><span class="brand-tagline">Denizcilerin Sosyal Ağı</span></span></div><div class="top-actions"><button class="btn" id="auth-open" style="padding:8px 13px" onclick="openAuth()">Giriş yap</button><button class="iconbtn" aria-label="Bildirimler" title="Bildirimler" onclick="showView('notifications')">♧<span class="notification-count" id="notification-count" aria-live="polite"></span></button><button class="iconbtn" aria-label="Profil" onclick="showView('profile')">☻</button></div></header>
 <div class="layout">
