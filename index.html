@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="ATLAS — Denizcilerin sosyal ağı. Denizden insanlarla tanış, keşfet ve paylaş.">
-  <link rel="manifest" href="./manifest.webmanifest?v=138">
+  <link rel="manifest" href="./manifest.webmanifest?v=139">
   <link rel="icon" type="image/svg+xml" href="./atlas-icon.svg?v=111">
   <title>ATLAS — Denizcilerin Sosyal Ağı</title>
   <style>
@@ -607,7 +607,7 @@ function installAtlasApp(){
 if("serviceWorker" in navigator){
   window.addEventListener("load",async()=>{
     try{
-      const registration=await navigator.serviceWorker.register("./sw.js?v=138",{updateViaCache:"none"});
+      const registration=await navigator.serviceWorker.register("./sw.js?v=139",{updateViaCache:"none"});
       await registration.update();
       let reloaded=false;
       navigator.serviceWorker.addEventListener("controllerchange",()=>{
@@ -843,7 +843,7 @@ function renderAtlasStory(){
  if(story.caption){const caption=document.createElement('p');caption.className='story-caption';caption.textContent=story.caption;stage.append(caption);}
  if(story.user_id!==atlasSession?.user?.id){
   const like=document.createElement('button');like.type='button';like.className='story-like-button'+(story.liked_by_me?' is-liked':'');like.setAttribute('aria-pressed',story.liked_by_me?'true':'false');like.setAttribute('aria-label',story.liked_by_me?'Hikâyeyi beğenmekten vazgeç':'Hikâyeyi beğen');
-  like.innerHTML='<span class="story-like-heart" aria-hidden="true">'+(story.liked_by_me?'♥':'♡')+'</span><span class="story-like-label">'+(story.liked_by_me?'Beğendin':'Beğen')+'</span><span class="story-like-count">'+(story.like_count||0)+'</span>';
+  like.innerHTML='<span class="story-like-heart" aria-hidden="true">'+'⚓'+'</span><span class="story-like-label">'+(story.liked_by_me?'Beğendin':'Beğen')+'</span><span class="story-like-count">'+(story.like_count||0)+'</span>';
   like.addEventListener('click',()=>toggleAtlasStoryLike(story.id,like));stage.append(like);
  }
  const deleteButton=document.getElementById('story-delete');if(deleteButton)deleteButton.style.display=story.user_id===atlasSession?.user?.id?'inline-flex':'none';document.getElementById('story-prev').disabled=atlasStoryIndex===0;document.getElementById('story-next').textContent=atlasStoryIndex===atlasStoryGroup.length-1?'Kapat':'Sonraki →';document.getElementById('story-view-modal').classList.add('open');
@@ -862,7 +862,7 @@ async function toggleAtlasStoryLike(storyId,button){
   button.classList.toggle('is-liked',story.liked_by_me);button.setAttribute('aria-pressed',story.liked_by_me?'true':'false');
   button.setAttribute('aria-label',story.liked_by_me?'Hikâyeyi beğenmekten vazgeç':'Hikâyeyi beğen');
   const heart=button.querySelector('.story-like-heart'),label=button.querySelector('.story-like-label'),count=button.querySelector('.story-like-count');
-  if(heart)heart.textContent=story.liked_by_me?'♥':'♡';if(label)label.textContent=story.liked_by_me?'Beğendin':'Beğen';if(count)count.textContent=String(story.like_count);
+  if(heart)heart.textContent='⚓';if(label)label.textContent=story.liked_by_me?'Beğendin':'Beğen';if(count)count.textContent=String(story.like_count);
   toast(story.liked_by_me?'Hikâyeyi beğendin':'Beğeni kaldırıldı');
  }catch(error){console.error('ATLAS story like failed:',error);toast('Beğeni kaydedilemedi: '+(error?.message||'Tekrar dene'));}
  finally{button.disabled=false;}
