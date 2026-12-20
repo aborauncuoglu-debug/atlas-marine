@@ -1,5 +1,5 @@
 name: Deploy ATLAS to GitHub Pages
-# Release 141: validate ATLAS brand, full-width feed media, and aligned cache versions
+# Release 142: validate ATLAS brand, full-width feed media, and aligned cache versions
 
 on:
   push:
@@ -34,11 +34,11 @@ jobs:
           if (missingFiles.length) throw new Error('Missing ATLAS files: ' + missingFiles.join(', '));
           JSON.parse(fs.readFileSync('manifest.webmanifest', 'utf8'));
           const manifest = JSON.parse(fs.readFileSync('manifest.webmanifest', 'utf8'));
-          if (manifest.icons.some(icon => !icon.src.includes('v=141'))) throw new Error('ATLAS manifest icon cache version mismatch');
+          if (manifest.icons.some(icon => !icon.src.includes('v=142'))) throw new Error('ATLAS manifest icon cache version mismatch');
           const sw = fs.readFileSync('sw.js', 'utf8');
-          if (!/data-atlas-release="141"/.test(html)) throw new Error('ATLAS release marker mismatch');
+          if (!/data-atlas-release="142"/.test(html)) throw new Error('ATLAS release marker mismatch');
           if (!html.includes('supabase-js@2.120.1')) throw new Error('Supabase JS version is not pinned to the approved release');
-          if (!html.includes('manifest.webmanifest?v=141') || !sw.includes('manifest.webmanifest?v=141')) throw new Error('ATLAS asset version mismatch');
+          if (!html.includes('manifest.webmanifest?v=142') || !sw.includes('manifest.webmanifest?v=142')) throw new Error('ATLAS asset version mismatch');
           const required = ['async function submitAtlasBusinessReview', 'business_reviews', 'async function loadAtlasMarineWeather', 'id="marine"', 'async function loadAtlasVoyages', 'async function saveAtlasVoyage', 'async function deleteAtlasVoyage', 'id="voyages"', 'profile-vessel-name', 'const ATLAS_AUTH_REDIRECT', 'async function resetAtlasPassword', 'async function saveAtlasNewPassword', 'function signupAtlas', 'async function resendAtlasConfirmation', 'async function deleteAtlasAccount', 'function saveAtlasProfile', 'async function loadAtlasPosts', 'async function searchPostTagUsers', 'async function loadPostTags', 'function renderPostTagPreview', 'async function loadAtlasStories', 'story-own-watch', 'story-tile.story-own', 'function openAtlasMyStory', 'atlasMyStories=[]', 'function openAtlasMemberProfile', 'async function loadMyProfilePosts', 'async function loadAtlasReels', 'async function renderAtlasGroupControls', 'async function loadAtlasConversations', 'async function publishAtlasStory', 'async function publishPost()', 'async function toggleAtlasStoryLike', 'story_like', 'finally{if(button){button.disabled=false;', 'async function checkAtlasAdmin', 'async function loadAtlasAdminPanel', 'async function loadAtlasPlaces', 'async function submitAtlasPlace', 'function atlasDistanceKm', 'async function geocodeAtlasPlace', 'async function createAtlasInvite', 'async function loadAtlasInvites', 'name="atlas-interest"', 'id="profile-private"', 'interests,is_private,location_latitude', 'data-place-category="entertainment"', 'id="atlas-feed-media-140"', 'async function loadAtlasFeedCommentPreviews', 'id="atlas-feed-comments-140"'];
           const criticalMobileStory = ['function openAtlasStoryCamera', 'capture="environment"', 'story-camera-photo', 'story-camera-video', "['story-media','story-camera-photo','story-camera-video']", 'async function publishAtlasStory', 'async function deleteAtlasStory', 'story.user_id!==atlasSession.user.id'];
           const missingStoryChecks = criticalMobileStory.filter(token => !html.includes(token));
