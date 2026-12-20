@@ -1,5 +1,5 @@
 name: Deploy ATLAS to GitHub Pages
-# Release 123: validate and publish restored ATLAS wordmark with refreshed assets
+# Release 125: validate the latest ATLAS brand and full-width feed media updates
 
 on:
   push:
