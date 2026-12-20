@@ -725,8 +725,10 @@ async function saveAtlasProfile(){
  closeProfileEditor();toast('Profilin kaydedildi');
 }
 
+function atlasLocalDateTimeValue(date=new Date()){const local=new Date(date.getTime()-date.getTimezoneOffset()*60000);return local.toISOString().slice(0,16);}
 async function loadAtlasVoyages(){
  const target=document.getElementById('atlas-voyage-list');if(!target)return;
+ const departedInput=document.getElementById('voyage-departed-at');if(departedInput&&!departedInput.value)departedInput.value=atlasLocalDateTimeValue();
  if(!atlasClient||!atlasSession){target.innerHTML='<div class="card empty">Seyir defterini kullanmak için giriş yapmalısın.</div>';return;}
  target.innerHTML='<div class="card empty">Seyir kayıtların yükleniyor…</div>';
  const {data,error}=await atlasClient.from('voyage_log').select('id,vessel_name,departure,destination,departed_at,arrived_at,distance_nm,notes').eq('user_id',atlasSession.user.id).order('departed_at',{ascending:false}).limit(100);
@@ -760,7 +762,7 @@ async function saveAtlasVoyage(){
   const {error}=await atlasClient.from('voyage_log').insert({user_id:atlasSession.user.id,vessel_name:profile?.vessel_name||null,departure,destination,departed_at:departed_at.toISOString(),arrived_at:arrived_at?.toISOString()||null,distance_nm,notes});
   if(error)throw error;
   ['voyage-departure','voyage-destination','voyage-arrived-at','voyage-distance','voyage-notes'].forEach(id=>document.getElementById(id).value='');
-  document.getElementById('voyage-departed-at').value=new Date().toISOString().slice(0,16);
+  document.getElementById('voyage-departed-at').value=atlasLocalDateTimeValue();
   toast('Seyir kaydın güvenli şekilde kaydedildi.');await loadAtlasVoyages();
  }catch(error){toast('Seyir kaydı oluşturulamadı: '+(error?.message||error));}
  finally{if(button)button.disabled=false;}
