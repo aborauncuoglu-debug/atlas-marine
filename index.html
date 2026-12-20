@@ -1,4 +1,4 @@
-<!-- ATLAS release 106: near full-width, larger feed media -->
+<!-- ATLAS release 107: Mediterranean sand account button -->
 <!-- ATLAS release 58: account recovery and secure account deletion -->
 <!doctype html>
 <html lang="tr">
@@ -7,10 +7,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="ATLAS — Denizcilerin sosyal ağı. Denizden insanlarla tanış, keşfet ve paylaş.">
-  <link rel="manifest" href="./manifest.webmanifest?v=106">
-  <link rel="icon" type="image/svg+xml" href="./atlas-icon.svg?v=102">
+  <link rel="manifest" href="./manifest.webmanifest?v=107">
+  <link rel="icon" type="image/svg+xml" href="./atlas-icon.svg?v=107">
   <title>ATLAS — Denizcilerin Sosyal Ağı</title>
   <style>
+    #auth-open{background:#D4B889!important;color:#164B70!important;border:1px solid #C3A777!important;box-shadow:0 2px 6px #164b7020}#auth-open:hover{background:#C8A875!important;color:#123B57!important}
+
     :root{--navy:#071c2b;--navy2:#0d2b3d;--blue:#087eaa;--cyan:#39c5d9;--ink:#102536;--muted:#6d8290;--paper:#f3f7f8;--line:#e1e9ed;--white:#fff;--gold:#f3b84b}
     *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
     button,input,textarea{font:inherit}button{cursor:pointer}
@@ -64,7 +66,7 @@
   .welcome-install{border:1px solid #f4ead9;background:#ffffff18;color:#fff;min-height:48px;border-radius:14px;font-size:14px;font-weight:750}
 </style>
 </head>
-<body data-atlas-release="106">
+<body data-atlas-release="107">
 <section class="welcome-screen" id="welcome-screen" aria-label="ATLAS Denizcilerin Sosyal Ağı"><div class="welcome-inner"><img class="welcome-logo" src="./atlas-logo.svg?v=81" alt="ATLAS — Denizcilerin Sosyal Ağı"><div class="welcome-actions"><button class="welcome-signup" type="button" onclick="openAuth('signup')">Yeni Üye Ol</button><button class="welcome-login" type="button" onclick="openAuth('login')">Giriş Yap</button><button class="welcome-install" id="atlas-install-button" type="button" onclick="installAtlasApp()">Telefona Yükle</button></div></div></section>
 <header class="top"><div class="brand"><img src="./atlas-icon.svg?v=81" alt="ATLAS" class="brand-logo"><span class="brand-copy"><span>ATLAS</span><span class="brand-tagline">DENİZCİLERİN SOSYAL AĞI</span></span></div><div class="top-actions"><button class="btn" id="auth-open" style="padding:8px 13px" onclick="openAuth()">Giriş yap</button><button class="iconbtn" aria-label="Bildirimler" title="Bildirimler" onclick="showView('notifications')">♧<span class="notification-count" id="notification-count" aria-live="polite"></span></button><button class="iconbtn" aria-label="Profil" onclick="showView('profile')">☻</button></div></header>
 <div class="layout">
