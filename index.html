@@ -1,4 +1,4 @@
-<!-- ATLAS release 73: authenticated media download fallback and cache refresh -->
+<!-- ATLAS release 74: authenticated media download fallback and cache refresh -->
 <!-- ATLAS release 58: account recovery and secure account deletion -->
 <!doctype html>
 <html lang="tr">
@@ -7,8 +7,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#164b70">
   <meta name="description" content="ATLAS — Denizcilerin sosyal ağı. Denizden insanlarla tanış, keşfet ve paylaş.">
-  <link rel="manifest" href="./manifest.webmanifest?v=73">
-  <link rel="icon" type="image/svg+xml" href="./atlas-icon.svg?v=73">
+  <link rel="manifest" href="./manifest.webmanifest?v=74">
+  <link rel="icon" type="image/svg+xml" href="./atlas-icon.svg?v=74">
   <title>ATLAS — Denizcilerin Sosyal Ağı</title>
   <style>
     :root{--navy:#071c2b;--navy2:#0d2b3d;--blue:#087eaa;--cyan:#39c5d9;--ink:#102536;--muted:#6d8290;--paper:#f3f7f8;--line:#e1e9ed;--white:#fff;--gold:#f3b84b}
@@ -42,7 +42,7 @@
     .welcome-tagline{display:none}
     .welcome-actions{width:min(100%,330px);display:grid;gap:13px}
     .welcome-actions button{width:100%;min-height:54px;border-radius:14px;font-size:16px;font-weight:800;letter-spacing:.2px}
-    .welcome-signup{border:0;background:#f2dfbd;color:#173f59;box-shadow:0 8px 24px #092b3d33}
+    .welcome-signup{border:0;background:#f2dfbd;color:#174f59;box-shadow:0 8px 24px #092b3d33}
     .welcome-login{border:1px solid #f4ead9;background:#ffffff18;color:#fff}
     body:not(.app-ready)>header,body:not(.app-ready)>.layout,body:not(.app-ready)>.mobile-nav{display:none!important}
     body.app-ready>.welcome-screen{display:none}
@@ -63,9 +63,9 @@
     @media(max-width:640px){.layout{max-width:680px;margin:8px auto;padding:0 10px}.stories{padding:8px 0 12px;margin-bottom:4px}.composer{margin-bottom:10px}.post{padding:12px;margin-bottom:10px}.post .seaimg{height:clamp(210px,68vw,360px)}}
 </style>
 </head>
-<body data-atlas-release="73">
-<section class="welcome-screen" id="welcome-screen" aria-label="ATLAS Denizcilerin Sosyal Ağı"><div class="welcome-inner"><img class="welcome-logo" src="./atlas-logo.svg?v=73" alt="ATLAS — Denizcilerin Sosyal Ağı"><div class="welcome-actions"><button class="welcome-signup" type="button" onclick="openAuth('signup')">Yeni Üye Ol</button><button class="welcome-login" type="button" onclick="openAuth('login')">Giriş Yap</button></div></div></section>
-<header class="top"><div class="brand"><img src="./atlas-icon.svg?v=73" alt="" class="brand-logo"> ATLAS</div><div class="top-actions"><button class="btn" id="auth-open" style="padding:8px 13px" onclick="openAuth()">Giriş yap</button><button class="iconbtn" aria-label="Bildirimler" title="Bildirimler" onclick="showView('notifications')">♧<span class="notification-count" id="notification-count" aria-live="polite"></span></button><button class="iconbtn" aria-label="Profil" onclick="showView('profile')">☻</button></div></header>
+<body data-atlas-release="74">
+<section class="welcome-screen" id="welcome-screen" aria-label="ATLAS Denizcilerin Sosyal Ağı"><div class="welcome-inner"><img class="welcome-logo" src="./atlas-logo.svg?v=74" alt="ATLAS — Denizcilerin Sosyal Ağı"><div class="welcome-actions"><button class="welcome-signup" type="button" onclick="openAuth('signup')">Yeni Üye Ol</button><button class="welcome-login" type="button" onclick="openAuth('login')">Giriş Yap</button></div></div></section>
+<header class="top"><div class="brand"><img src="./atlas-icon.svg?v=74" alt="" class="brand-logo"> ATLAS</div><div class="top-actions"><button class="btn" id="auth-open" style="padding:8px 13px" onclick="openAuth()">Giriş yap</button><button class="iconbtn" aria-label="Bildirimler" title="Bildirimler" onclick="showView('notifications')">♧<span class="notification-count" id="notification-count" aria-live="polite"></span></button><button class="iconbtn" aria-label="Profil" onclick="showView('profile')">☻</button></div></header>
 <div class="layout">
   <aside class="left"><div class="sidecard"><div class="nav" id="sidenav">
     <button class="active" data-view="feed"><span class="navico">⌂</span> Ana akış</button><button data-view="explore"><span class="navico">⌕</span> Keşfet</button><button data-view="saved"><span class="navico">▣</span> Kaydedilenler</button><button data-view="reels"><span class="navico">▶</span> Reels</button><button data-view="nearby"><span class="navico">◎</span> Yakınımda</button><button data-view="messages"><span class="navico">✉</span> Mesajlar</button><button data-view="profile"><span class="navico">☻</span> Profilim</button>
@@ -142,7 +142,40 @@
  const candidates=[];const addCandidate=value=>{if(!value)return;let url=typeof value==='string'?value:(value.url||value.publicUrl||value.public_url||value.signedUrl||value.signed_url||value.path||'');if(!url)return;if(!/^https?:\/\//i.test(url)){const clean=url.replace(/^\/+/,'').replace(/^post-media\//,'');url='https://jruhmmfssntpchtyzztx.supabase.co/storage/v1/object/public/post-media/'+clean;}if(!candidates.includes(url))candidates.push(url);};
  rawMedia.forEach(addCandidate);addCandidate(item.media_url);
  candidates.forEach((url,index)=>{const isVideo=(item.media_type||'').startsWith('video/')||(/\.(mp4|webm|mov)(?:[?#]|$)/i.test(url)&&index===0);const media=isVideo?document.createElement('video'):document.createElement('img');let attempt=0;const sources=[url,...candidates.filter(candidate=>candidate!==url)];media.src=sources[0];media.loading=index===0?'eager':'lazy';media.decoding='async';media.style.cssText='display:block;width:100%;height:auto;max-height:520px;object-fit:contain;background:#071c2b;border-radius:12px;margin-top:10px';if(isVideo){media.controls=true;media.playsInline=true;media.preload='metadata';media.setAttribute('controlslist','nodownload');}else{media.alt='ATLAS gönderi fotoğrafı';media.referrerPolicy='no-referrer';}
- media.onerror=async()=>{attempt++;if(attempt<sources.length){media.src=sources[attempt];return;}if(!media.dataset.storageRetry&&atlasClient){media.dataset.storageRetry='1';try{const paths=[...new Set(candidates.map(candidate=>{const match=candidate.match(/\/storage\/v1\/object\/(?:public|sign|authenticated)\/post-media\/(.+?)(?:\?|$)/);return match?decodeURIComponent(match[1]):null;}).filter(Boolean))];for(const path of paths){const downloaded=await atlasClient.storage.from('post-media').download(path);if(downloaded.error){console.warn('ATLAS medya indirme denemesi başarısız:',downloaded.error.message);continue;}const objectUrl=URL.createObjectURL(downloaded.data);media.src=objectUrl;media.dataset.objectUrl=objectUrl;return;}}catch(error){console.warn('ATLAS medya oturumlu indirme başarısız:',error);}}const fallback=document.createElement('div');fallback.className='empty';fallback.textContent='Fotoğraf yüklenemedi. Bağlantı yeniden denendi; kayıtların korunuyor.';media.replaceWith(fallback);};if(index===0){const mediaWrap=document.createElement('div');mediaWrap.className='post-media-wrap';mediaWrap.style.cssText='position:relative;margin-top:10px';media.style.marginTop='0';mediaWrap.append(media);p.append(mediaWrap);}else p.append(media);});
+ media.onerror=async()=>{
+  attempt++;
+  if(attempt<sources.length){media.src=sources[attempt];return;}
+  const paths=[...new Set(candidates.map(candidate=>{
+   const match=candidate.match(/\\/storage\\/v1\\/object\\/(?:public|sign|authenticated)\\/post-media\\/(.+?)(?:\\?|$)/);
+   return match?decodeURIComponent(match[1]):null;
+  }).filter(Boolean))];
+  if(!media.dataset.signedRetry&&atlasClient){
+   media.dataset.signedRetry='1';
+   for(const path of paths){
+    try{
+     const {data,error}=await atlasClient.storage.from('post-media').createSignedUrl(path,3600);
+     if(!error&&data?.signedUrl){media.src=data.signedUrl;return;}
+    }catch(error){console.warn('ATLAS imzalı medya bağlantısı alınamadı:',error);}
+   }
+  }
+  if(!media.dataset.blobRetry&&atlasClient){
+   media.dataset.blobRetry='1';
+   for(const path of paths){
+    try{
+     const {data,error}=await atlasClient.storage.from('post-media').download(path);
+     if(error||!data)continue;
+     const objectUrl=URL.createObjectURL(data);
+     media.dataset.objectUrl=objectUrl;
+     media.src=objectUrl;
+     return;
+    }catch(error){console.warn('ATLAS oturumlu medya indirme başarısız:',error);}
+   }
+  }
+  const fallback=document.createElement('div');
+  fallback.className='empty';
+  fallback.textContent='Fotoğraf yüklenemedi. Bağlantı yeniden denendi; gönderin ve dosyan korunuyor.';
+  media.replaceWith(fallback);
+};if(index===0){const mediaWrap=document.createElement('div');mediaWrap.className='post-media-wrap';mediaWrap.style.cssText='position:relative;margin-top:10px';media.style.marginTop='0';mediaWrap.append(media);p.append(mediaWrap);}else p.append(media);});
  const actions=document.createElement('div');actions.className='postactions';actions.innerHTML='<button class="like">♡ <b>0</b></button><button type="button" onclick="toggleComments(this)">♧ Yorum</button><button type="button" class="save-post" onclick="toggleSavePost(this)">▣ Kaydet</button><button type="button" onclick="sharePost(this)">↗ Paylaş</button><button type="button" onclick="reportAtlasPost(this)">⚑ Bildir</button>'+(item.author_id&&item.author_id!==atlasSession?.user?.id?'<button type="button" onclick="blockAtlasUser(this.closest(\'.post\').dataset.authorId)">Engelle</button>':'');
  if(isPostSaved(item.id))markPostSaved(p,true);p.append(actions);bindLike(p.querySelector('.like'));return p;
 }
@@ -229,7 +262,7 @@
 if("serviceWorker" in navigator){
   window.addEventListener("load",async()=>{
     try{
-      const registration=await navigator.serviceWorker.register("./sw.js?v=73",{updateViaCache:"none"});
+      const registration=await navigator.serviceWorker.register("./sw.js?v=74",{updateViaCache:"none"});
       await registration.update();
       let reloaded=false;
       navigator.serviceWorker.addEventListener("controllerchange",()=>{
@@ -364,7 +397,7 @@ async function loadAtlasStories(){
  const addOwnStoryTile=(profile={})=>{
   const tile=document.createElement('button');tile.type='button';tile.className='story-tile';tile.onclick=()=>atlasMyStories?.length?openAtlasStoryGroup(atlasSession?.user?.id):openStoryComposer();tile.setAttribute('aria-label','Hikâyen: hikâyeni görüntüle veya yeni hikâye ekle');
   const ring=document.createElement('span');ring.className='story-ring';const avatar=document.createElement('span');avatar.className='story-avatar';avatar.style.position='relative';
-  const img=document.createElement('img');img.src=profile.avatar_url||'./atlas-icon.svg?v=73';img.alt='';img.onerror=()=>{img.remove();avatar.textContent='A';};avatar.append(img);
+  const img=document.createElement('img');img.src=profile.avatar_url||'./atlas-icon.svg?v=74';img.alt='';img.onerror=()=>{img.remove();avatar.textContent='A';};avatar.append(img);
   const plus=document.createElement('span');plus.textContent='+';plus.setAttribute('role','button');plus.setAttribute('aria-label','Yeni hikâye ekle');plus.style.cssText='position:absolute;right:-1px;bottom:-1px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#12a6b9;color:white;border:2px solid white;font-size:17px;font-weight:700;line-height:1;cursor:pointer';plus.addEventListener('click',e=>{e.stopPropagation();openStoryComposer();});avatar.append(plus);
   ring.append(avatar);const name=document.createElement('span');name.className='story-name';name.textContent='Hikâyen';tile.append(ring,name);target.append(tile);
  };
