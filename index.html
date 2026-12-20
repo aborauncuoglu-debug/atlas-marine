@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="ATLAS — Denizcilerin sosyal ağı. Denizden insanlarla tanış, keşfet ve paylaş.">
-  <link rel="manifest" href="./manifest.webmanifest?v=117">
+  <link rel="manifest" href="./manifest.webmanifest?v=118">
   <link rel="icon" type="image/svg+xml" href="./atlas-icon.svg?v=111">
   <title>ATLAS — Denizcilerin Sosyal Ağı</title>
   <style>
@@ -93,9 +93,19 @@
       .post .post-media-wrap{width:calc(100% + 64px)!important;margin-left:-32px!important;margin-right:-32px!important}
       .post .post-media-wrap img,.post .post-media-wrap video,.post>img,.post>video{width:100%!important;max-width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important}
     }
-</style>
+
+    /* ATLAS 118: larger, legible sea-blue tagline spanning toward account actions */
+    .brand-copy{width:clamp(175px,calc(100vw - 190px),360px)!important;max-width:100%;align-items:stretch!important;gap:4px!important}
+    .brand-copy>span:first-child{font-size:43px!important}
+    .brand-tagline{display:block!important;width:100%!important;box-sizing:border-box!important;text-align:center!important;white-space:nowrap!important;font-size:15px!important;line-height:1.2!important;font-weight:700!important;color:#fff!important;background:#087eaa!important;padding:5px 9px!important;border-radius:6px!important;box-shadow:0 2px 6px #087eaa30!important}
+    @media(max-width:640px){
+      .brand-copy{width:clamp(175px,calc(100vw - 190px),300px)!important}
+      .brand-copy>span:first-child{font-size:38px!important}
+      .brand-tagline{font-size:13px!important;padding:5px 6px!important;letter-spacing:0!important}
+    }
+  </style>
 </head>
-<body data-atlas-release="117">
+<body data-atlas-release="118">
 <section class="welcome-screen" id="welcome-screen" aria-label="ATLAS Denizcilerin Sosyal Ağı"><div class="welcome-inner"><img class="welcome-logo" src="./atlas-logo.svg?v=81" alt="ATLAS — Denizcilerin Sosyal Ağı"><div class="welcome-actions"><button class="welcome-signup" type="button" onclick="openAuth('signup')">Yeni Üye Ol</button><button class="welcome-login" type="button" onclick="openAuth('login')">Giriş Yap</button><button class="welcome-install" id="atlas-install-button" type="button" onclick="installAtlasApp()">Telefona Yükle</button></div></div></section>
 <header class="top"><div class="brand"><span class="brand-copy"><span>ATLAS</span><span class="brand-tagline">Denizcilerin Sosyal Ağı</span></span></div><div class="top-actions"><button class="btn" id="auth-open" style="padding:8px 13px" onclick="openAuth()">Giriş yap</button><button class="iconbtn" aria-label="Bildirimler" title="Bildirimler" onclick="showView('notifications')">♧<span class="notification-count" id="notification-count" aria-live="polite"></span></button><button class="iconbtn" aria-label="Profil" onclick="showView('profile')">☻</button></div></header>
 <div class="layout">
