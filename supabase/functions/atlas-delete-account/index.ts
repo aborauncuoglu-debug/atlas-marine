@@ -1,6 +1,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const allowedOrigins = new Set([
+  "https://atlasmarine.com.co",
   "https://aborauncuoglu-debug.github.io",
   "http://localhost:3000",
 ]);
