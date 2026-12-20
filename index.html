@@ -1,4 +1,4 @@
-<!-- ATLAS release 67: resilient legacy post-media recovery and fallback -->
+<!-- ATLAS release 68: resilient legacy post-media recovery and fallback -->
 <!-- ATLAS release 58: account recovery and secure account deletion -->
 <!doctype html>
 <html lang="tr">
@@ -7,8 +7,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#164b70">
   <meta name="description" content="ATLAS — Denizcilerin sosyal ağı. Denizden insanlarla tanış, keşfet ve paylaş.">
-  <link rel="manifest" href="./manifest.webmanifest?v=67">
-  <link rel="icon" type="image/svg+xml" href="./atlas-icon.svg?v=67">
+  <link rel="manifest" href="./manifest.webmanifest?v=68">
+  <link rel="icon" type="image/svg+xml" href="./atlas-icon.svg?v=68">
   <title>ATLAS — Denizcilerin Sosyal Ağı</title>
   <style>
     :root{--navy:#071c2b;--navy2:#0d2b3d;--blue:#087eaa;--cyan:#39c5d9;--ink:#102536;--muted:#6d8290;--paper:#f3f7f8;--line:#e1e9ed;--white:#fff;--gold:#f3b84b}
@@ -63,9 +63,9 @@
     @media(max-width:640px){.layout{max-width:680px;margin:8px auto;padding:0 10px}.stories{padding:8px 0 12px;margin-bottom:4px}.composer{margin-bottom:10px}.post{padding:12px;margin-bottom:10px}.post .seaimg{height:clamp(210px,68vw,360px)}}
 </style>
 </head>
-<body data-atlas-release="67">
-<section class="welcome-screen" id="welcome-screen" aria-label="ATLAS Denizcilerin Sosyal Ağı"><div class="welcome-inner"><img class="welcome-logo" src="./atlas-logo.svg?v=67" alt="ATLAS — Denizcilerin Sosyal Ağı"><div class="welcome-actions"><button class="welcome-signup" type="button" onclick="openAuth('signup')">Yeni Üye Ol</button><button class="welcome-login" type="button" onclick="openAuth('login')">Giriş Yap</button></div></div></section>
-<header class="top"><div class="brand"><img src="./atlas-icon.svg?v=67" alt="" class="brand-logo"> ATLAS</div><div class="top-actions"><button class="btn" id="auth-open" style="padding:8px 13px" onclick="openAuth()">Giriş yap</button><button class="iconbtn" aria-label="Bildirimler" title="Bildirimler" onclick="showView('notifications')">♧<span class="notification-count" id="notification-count" aria-live="polite"></span></button><button class="iconbtn" aria-label="Profil" onclick="showView('profile')">☻</button></div></header>
+<body data-atlas-release="68">
+<section class="welcome-screen" id="welcome-screen" aria-label="ATLAS Denizcilerin Sosyal Ağı"><div class="welcome-inner"><img class="welcome-logo" src="./atlas-logo.svg?v=68" alt="ATLAS — Denizcilerin Sosyal Ağı"><div class="welcome-actions"><button class="welcome-signup" type="button" onclick="openAuth('signup')">Yeni Üye Ol</button><button class="welcome-login" type="button" onclick="openAuth('login')">Giriş Yap</button></div></div></section>
+<header class="top"><div class="brand"><img src="./atlas-icon.svg?v=68" alt="" class="brand-logo"> ATLAS</div><div class="top-actions"><button class="btn" id="auth-open" style="padding:8px 13px" onclick="openAuth()">Giriş yap</button><button class="iconbtn" aria-label="Bildirimler" title="Bildirimler" onclick="showView('notifications')">♧<span class="notification-count" id="notification-count" aria-live="polite"></span></button><button class="iconbtn" aria-label="Profil" onclick="showView('profile')">☻</button></div></header>
 <div class="layout">
   <aside class="left"><div class="sidecard"><div class="nav" id="sidenav">
     <button class="active" data-view="feed"><span class="navico">⌂</span> Ana akış</button><button data-view="explore"><span class="navico">⌕</span> Keşfet</button><button data-view="saved"><span class="navico">▣</span> Kaydedilenler</button><button data-view="reels"><span class="navico">▶</span> Reels</button><button data-view="nearby"><span class="navico">◎</span> Yakınımda</button><button data-view="messages"><span class="navico">✉</span> Mesajlar</button><button data-view="profile"><span class="navico">☻</span> Profilim</button>
@@ -142,7 +142,7 @@
  const candidates=[];const addCandidate=value=>{if(!value)return;let url=typeof value==='string'?value:(value.url||value.publicUrl||value.public_url||value.signedUrl||value.signed_url||value.path||'');if(!url)return;if(!/^https?:\/\//i.test(url)){const clean=url.replace(/^\/+/,'').replace(/^post-media\//,'');url='https://jruhmmfssntpchtyzztx.supabase.co/storage/v1/object/public/post-media/'+clean;}if(!candidates.includes(url))candidates.push(url);};
  rawMedia.forEach(addCandidate);addCandidate(item.media_url);
  candidates.forEach((url,index)=>{const isVideo=(item.media_type||'').startsWith('video/')||(/\.(mp4|webm|mov)(?:[?#]|$)/i.test(url)&&index===0);const media=isVideo?document.createElement('video'):document.createElement('img');let attempt=0;const sources=[url,...candidates.filter(candidate=>candidate!==url)];media.src=sources[0];media.loading=index===0?'eager':'lazy';media.decoding='async';media.style.cssText='display:block;width:100%;height:auto;max-height:520px;object-fit:contain;background:#071c2b;border-radius:12px;margin-top:10px';if(isVideo){media.controls=true;media.playsInline=true;media.preload='metadata';media.setAttribute('controlslist','nodownload');}else{media.alt='ATLAS gönderi fotoğrafı';media.referrerPolicy='no-referrer';}
- media.onerror=()=>{attempt++;if(attempt<sources.length){media.src=sources[attempt];return;}const fallback=document.createElement('div');fallback.className='empty';fallback.textContent='Fotoğraf şu anda yüklenemedi. Gönderi ve fotoğraf kaydı korunuyor.';media.replaceWith(fallback);};p.append(media);});
+ media.onerror=async()=>{attempt++;if(attempt<sources.length){media.src=sources[attempt];return;}if(!media.dataset.signedRetry&&atlasClient){media.dataset.signedRetry='1';try{const match=url.match(/\/storage\/v1\/object\/(?:public|sign)\/post-media\/(.+?)(?:\?|$)/);if(match){const path=decodeURIComponent(match[1]);const signed=await atlasClient.storage.from('post-media').createSignedUrl(path,3600);if(!signed.error&&signed.data?.signedUrl){media.src=signed.data.signedUrl;return;}}}catch(error){console.warn('ATLAS medya imzalı bağlantı yenilenemedi:',error);}}const fallback=document.createElement('div');fallback.className='empty';fallback.textContent='Fotoğraf şu anda yüklenemedi. Gönderi ve fotoğraf kaydı korunuyor.';media.replaceWith(fallback);};p.append(media);});
  const actions=document.createElement('div');actions.className='postactions';actions.innerHTML='<button class="like">♡ <b>0</b></button><button type="button" onclick="toggleComments(this)">♧ Yorum</button><button type="button" class="save-post" onclick="toggleSavePost(this)">▣ Kaydet</button><button type="button" onclick="sharePost(this)">↗ Paylaş</button><button type="button" onclick="reportAtlasPost(this)">⚑ Bildir</button>'+(item.author_id&&item.author_id!==atlasSession?.user?.id?'<button type="button" onclick="blockAtlasUser(this.closest(\'.post\').dataset.authorId)">Engelle</button>':'');
  if(isPostSaved(item.id))markPostSaved(p,true);p.append(actions);bindLike(p.querySelector('.like'));return p;
 }
@@ -206,7 +206,7 @@
 if("serviceWorker" in navigator){
   window.addEventListener("load",async()=>{
     try{
-      const registration=await navigator.serviceWorker.register("./sw.js?v=67",{updateViaCache:"none"});
+      const registration=await navigator.serviceWorker.register("./sw.js?v=68",{updateViaCache:"none"});
       await registration.update();
       let reloaded=false;
       navigator.serviceWorker.addEventListener("controllerchange",()=>{
@@ -341,7 +341,7 @@ async function loadAtlasStories(){
  const addOwnStoryTile=(profile={})=>{
   const tile=document.createElement('button');tile.type='button';tile.className='story-tile';tile.onclick=()=>openStoryComposer();tile.setAttribute('aria-label','Hikâyen: yeni hikâye ekle');
   const ring=document.createElement('span');ring.className='story-ring';const avatar=document.createElement('span');avatar.className='story-avatar';avatar.style.position='relative';
-  const img=document.createElement('img');img.src=profile.avatar_url||'./atlas-icon.svg?v=67';img.alt='';img.onerror=()=>{img.remove();avatar.textContent='A';};avatar.append(img);
+  const img=document.createElement('img');img.src=profile.avatar_url||'./atlas-icon.svg?v=68';img.alt='';img.onerror=()=>{img.remove();avatar.textContent='A';};avatar.append(img);
   const plus=document.createElement('span');plus.textContent='+';plus.setAttribute('aria-hidden','true');plus.style.cssText='position:absolute;right:-1px;bottom:-1px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#12a6b9;color:white;border:2px solid white;font-size:17px;font-weight:700;line-height:1';avatar.append(plus);
   ring.append(avatar);const name=document.createElement('span');name.className='story-name';name.textContent='Hikâyen';tile.append(ring,name);target.append(tile);
  };
