@@ -84,6 +84,15 @@
       .post .post-media-wrap{width:calc(100% + 64px)!important;margin-left:-32px!important;margin-right:-32px!important}
       .post .post-media-wrap img,.post .post-media-wrap video,.post>img,.post>video{width:100%!important;max-width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important}
     }
+
+    /* ATLAS 117: wider feed media, full original frame, proportional height */
+    .post .post-media-wrap{width:calc(100% + 80px)!important;margin-left:-40px!important;margin-right:-40px!important;overflow:visible!important}
+    .post .post-media-wrap img,.post .post-media-wrap video,.post>img,.post>video{display:block!important;width:100%!important;max-width:100%!important;height:auto!important;max-height:none!important;min-height:0!important;object-fit:contain!important;object-position:center center!important;margin:0!important;border-radius:0!important;background:#071c2b}
+    .post .seaimg{width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:16/9!important;max-height:none!important}
+    @media(max-width:640px){
+      .post .post-media-wrap{width:calc(100% + 64px)!important;margin-left:-32px!important;margin-right:-32px!important}
+      .post .post-media-wrap img,.post .post-media-wrap video,.post>img,.post>video{width:100%!important;max-width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important}
+    }
 </style>
 </head>
 <body data-atlas-release="116">
