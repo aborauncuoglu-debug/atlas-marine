@@ -7,8 +7,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#164b70">
   <meta name="description" content="ATLAS — Denizcilerin sosyal ağı. Denizden insanlarla tanış, keşfet ve paylaş.">
-  <link rel="manifest" href="./manifest.webmanifest?v=77">
-  <link rel="icon" type="image/svg+xml" href="./atlas-icon.svg?v=77">
+  <link rel="manifest" href="./manifest.webmanifest?v=78">
+  <link rel="icon" type="image/svg+xml" href="./atlas-icon.svg?v=78">
   <title>ATLAS — Denizcilerin Sosyal Ağı</title>
   <style>
     :root{--navy:#071c2b;--navy2:#0d2b3d;--blue:#087eaa;--cyan:#39c5d9;--ink:#102536;--muted:#6d8290;--paper:#f3f7f8;--line:#e1e9ed;--white:#fff;--gold:#f3b84b}
@@ -63,9 +63,9 @@
     @media(max-width:640px){.layout{max-width:680px;margin:8px auto;padding:0 10px}.stories{padding:8px 0 12px;margin-bottom:4px}.composer{margin-bottom:10px}.post{padding:12px;margin-bottom:10px}.post .seaimg{height:clamp(210px,68vw,360px)}}
 </style>
 </head>
-<body data-atlas-release="77">
-<section class="welcome-screen" id="welcome-screen" aria-label="ATLAS Denizcilerin Sosyal Ağı"><div class="welcome-inner"><img class="welcome-logo" src="./atlas-logo.svg?v=77" alt="ATLAS — Denizcilerin Sosyal Ağı"><div class="welcome-actions"><button class="welcome-signup" type="button" onclick="openAuth('signup')">Yeni Üye Ol</button><button class="welcome-login" type="button" onclick="openAuth('login')">Giriş Yap</button></div></div></section>
-<header class="top"><div class="brand"><img src="./atlas-icon.svg?v=77" alt="" class="brand-logo"> ATLAS</div><div class="top-actions"><button class="btn" id="auth-open" style="padding:8px 13px" onclick="openAuth()">Giriş yap</button><button class="iconbtn" aria-label="Bildirimler" title="Bildirimler" onclick="showView('notifications')">♧<span class="notification-count" id="notification-count" aria-live="polite"></span></button><button class="iconbtn" aria-label="Profil" onclick="showView('profile')">☻</button></div></header>
+<body data-atlas-release="78">
+<section class="welcome-screen" id="welcome-screen" aria-label="ATLAS Denizcilerin Sosyal Ağı"><div class="welcome-inner"><img class="welcome-logo" src="./atlas-logo.svg?v=78" alt="ATLAS — Denizcilerin Sosyal Ağı"><div class="welcome-actions"><button class="welcome-signup" type="button" onclick="openAuth('signup')">Yeni Üye Ol</button><button class="welcome-login" type="button" onclick="openAuth('login')">Giriş Yap</button></div></div></section>
+<header class="top"><div class="brand"><img src="./atlas-icon.svg?v=78" alt="" class="brand-logo"> ATLAS</div><div class="top-actions"><button class="btn" id="auth-open" style="padding:8px 13px" onclick="openAuth()">Giriş yap</button><button class="iconbtn" aria-label="Bildirimler" title="Bildirimler" onclick="showView('notifications')">♧<span class="notification-count" id="notification-count" aria-live="polite"></span></button><button class="iconbtn" aria-label="Profil" onclick="showView('profile')">☻</button></div></header>
 <div class="layout">
   <aside class="left"><div class="sidecard"><div class="nav" id="sidenav">
     <button class="active" data-view="feed"><span class="navico">⌂</span> Ana akış</button><button data-view="explore"><span class="navico">⌕</span> Keşfet</button><button data-view="saved"><span class="navico">▣</span> Kaydedilenler</button><button data-view="reels"><span class="navico">▶</span> Reels</button><button data-view="nearby"><span class="navico">◎</span> Yakınımda</button><button data-view="messages"><span class="navico">✉</span> Mesajlar</button><button data-view="profile"><span class="navico">☻</span> Profilim</button>
@@ -177,7 +177,7 @@
   fallback.textContent='Fotoğraf yüklenemedi. Bağlantı yeniden denendi; gönderin ve dosyan korunuyor.';
   media.replaceWith(fallback);
 };if(index===0){const mediaWrap=document.createElement('div');mediaWrap.className='post-media-wrap';mediaWrap.style.cssText='position:relative;margin-top:10px';media.style.marginTop='0';mediaWrap.append(media);p.append(mediaWrap);}else p.append(media);});
- const actions=document.createElement('div');actions.className='postactions';actions.innerHTML='<button class="like">♡ <b>0</b></button><button type="button" onclick="toggleComments(this)">♧ Yorum</button><button type="button" class="save-post" onclick="toggleSavePost(this)">▣ Kaydet</button><button type="button" onclick="sharePost(this)">↗ Paylaş</button><button type="button" onclick="reportAtlasPost(this)">⚑ Bildir</button>'+(item.author_id&&item.author_id!==atlasSession?.user?.id?'<button type="button" onclick="blockAtlasUser(this.closest(\'.post\').dataset.authorId)">Engelle</button>':'');
+ const actions=document.createElement('div');actions.className='postactions';actions.innerHTML='<button class="like">♡ <b>0</b></button><button type="button" onclick="toggleComments(this)">♧ Yorum</button><button type="button" class="save-post" onclick="toggleSavePost(this)">▣ Kaydet</button><button type="button" onclick="sharePost(this)">↗ Paylaş</button><button type="button" onclick="reportAtlasPost(this)">⚑ Bildir</button>'+(item.author_id&&item.author_id===atlasSession?.user?.id?'<button type="button" class="delete-post" onclick="deleteAtlasPost(this)">🗑 Gönderiyi sil</button>':(item.author_id?'<button type="button" onclick="blockAtlasUser(this.closest(\\'.post\\').dataset.authorId)">Engelle</button>':''));
  if(isPostSaved(item.id))markPostSaved(p,true);p.append(actions);bindLike(p.querySelector('.like'));return p;
 }
   function loadLocalPosts(){try{const saved=JSON.parse(localStorage.getItem(POSTS_KEY)||'[]');saved.reverse().forEach(item=>document.getElementById('posts').prepend(renderLocalPost(item)));}catch(error){console.warn('ATLAS yerel gönderileri okunamadı',error);}}
@@ -407,7 +407,7 @@ async function loadAtlasStories(){
  const addOwnStoryTile=(profile={})=>{
   const tile=document.createElement('button');tile.type='button';tile.className='story-tile';tile.onclick=()=>atlasMyStories?.length?openAtlasStoryGroup(atlasSession?.user?.id):openStoryComposer();tile.setAttribute('aria-label','Hikâyen: hikâyeni görüntüle veya yeni hikâye ekle');
   const ring=document.createElement('span');ring.className='story-ring';const avatar=document.createElement('span');avatar.className='story-avatar';avatar.style.position='relative';
-  const img=document.createElement('img');img.src=profile.avatar_url||'./atlas-icon.svg?v=77';img.alt='';img.onerror=()=>{img.remove();avatar.textContent='A';};avatar.append(img);
+  const img=document.createElement('img');img.src=profile.avatar_url||'./atlas-icon.svg?v=78';img.alt='';img.onerror=()=>{img.remove();avatar.textContent='A';};avatar.append(img);
   const plus=document.createElement('span');plus.textContent='+';plus.setAttribute('role','button');plus.setAttribute('aria-label','Yeni hikâye ekle');plus.style.cssText='position:absolute;right:-1px;bottom:-1px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#12a6b9;color:white;border:2px solid white;font-size:17px;font-weight:700;line-height:1;cursor:pointer';plus.addEventListener('click',e=>{e.stopPropagation();openStoryComposer();});avatar.append(plus);
   ring.append(avatar);const name=document.createElement('span');name.className='story-name';name.textContent='Hikâyen';tile.append(ring,name);target.append(tile);
  };
@@ -829,6 +829,27 @@ async function loadAtlasMessages(){
 function closeAtlasChat(){atlasActiveConversationId=null;document.getElementById('active-chat').style.display='none';if(atlasMessageChannel){atlasClient.removeChannel(atlasMessageChannel);atlasMessageChannel=null;}}
 document.getElementById('chat-compose').addEventListener('submit',async event=>{event.preventDefault();const input=document.getElementById('chat-message-input'),body=input.value.trim();if(!body||!atlasActiveConversationId||!atlasSession)return;const button=event.submitter;button.disabled=true;const {error}=await atlasClient.from('messages').insert({conversation_id:atlasActiveConversationId,sender_id:atlasSession.user.id,body});button.disabled=false;if(error){toast('Mesaj gönderilemedi: '+error.message);return;}input.value='';await loadAtlasMessages();});
 let atlasReportPostId=null;
+async function deleteAtlasPost(button){
+ const post=button.closest('.post'),id=post?.dataset.postId;
+ if(!post||!id||!atlasClient||!atlasSession){toast('Gönderiyi silmek için giriş yapmalısın.');return;}
+ if(post.dataset.authorId!==atlasSession.user.id){toast('Yalnızca kendi gönderini silebilirsin.');return;}
+ if(!/^[0-9a-f-]{36}$/i.test(id)){toast('Bu yerel gönderi artık desteklenmiyor.');return;}
+ if(!confirm('Bu gönderiyi kalıcı olarak silmek istiyor musun? Fotoğraf/video ve etiketleri de kaldırılacak.'))return;
+ button.disabled=true;button.textContent='Siliniyor…';
+ try{
+  const {data:item,error:readError}=await atlasClient.from('posts').select('id,media_url,media_urls').eq('id',id).eq('author_id',atlasSession.user.id).maybeSingle();
+  if(readError)throw readError;if(!item)throw new Error('Gönderi bulunamadı veya silme yetkin yok.');
+  const values=[];if(item.media_url)values.push(item.media_url);let list=item.media_urls;
+  if(typeof list==='string'){try{list=JSON.parse(list);}catch{list=[list];}}if(Array.isArray(list))values.push(...list);
+  const paths=[...new Set(values.map(value=>{const raw=typeof value==='string'?value:(value?.path||value?.url||'');if(!raw)return null;const match=raw.match(/\\/storage\\/v1\\/object\\/(?:public|sign|authenticated)\\/post-media\\/(.+?)(?:\\?.*)?$/);if(match)return decodeURIComponent(match[1]);return !/^https?:\\/\\//i.test(raw)?raw.replace(/^\\/+/, '').replace(/^post-media\\//,''):null;}).filter(Boolean))];
+  const {error:deleteError}=await atlasClient.from('posts').delete().eq('id',id).eq('author_id',atlasSession.user.id);if(deleteError)throw deleteError;
+  if(paths.length){const {error:storageError}=await atlasClient.storage.from('post-media').remove(paths);if(storageError)console.warn('ATLAS media cleanup:',storageError.message);}
+  document.querySelectorAll('.post[data-post-id="'+id+'"]').forEach(node=>node.remove());
+  if(document.getElementById('saved').classList.contains('active'))await loadSavedPosts();
+  if(document.getElementById('my-profile-posts'))await loadMyProfilePosts();
+  toast('Gönderi silindi.');
+ }catch(error){console.error('ATLAS post delete failed:',error);toast('Gönderi silinemedi: '+(error?.message||'Tekrar dene'));button.disabled=false;button.textContent='🗑 Gönderiyi sil';}
+}
 function reportAtlasPost(button){const post=button.closest('.post');if(!atlasClient||!atlasSession){toast('Bildirim göndermek için giriş yapmalısın');openAuth();return;}if(!post?.dataset.postId||! /^[0-9a-f-]{36}$/i.test(post.dataset.postId)){toast('Örnek gönderiler bildirilemez.');return;}atlasReportPostId=post.dataset.postId;document.getElementById('report-details').value='';document.getElementById('report-modal').classList.add('open');}
 function closeAtlasReport(){document.getElementById('report-modal').classList.remove('open');atlasReportPostId=null;}
 async function submitAtlasReport(){if(!atlasClient||!atlasSession||!atlasReportPostId)return;const reason=document.getElementById('report-reason').value,details=document.getElementById('report-details').value.trim(),button=document.querySelector('#report-modal .modalrow .btn:last-child');button.disabled=true;const {error}=await atlasClient.from('reports').insert({reporter_id:atlasSession.user.id,reported_post_id:atlasReportPostId,reason,details});button.disabled=false;if(error){toast(error.code==='23505'?'Bu gönderiyi daha önce bildirdin.':'Bildirim gönderilemedi: '+error.message);return;}closeAtlasReport();toast('Bildirimin kaydedildi.');}
