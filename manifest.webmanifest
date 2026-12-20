@@ -11,7 +11,7 @@
   "theme_color": "#164b70",
   "icons": [
     {
-      "src": "./atlas-icon.svg?v=78",
+      "src": "./atlas-icon.svg?v=79",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
