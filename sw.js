@@ -1,5 +1,5 @@
-const CACHE_NAME = "atlas-shell-v55";
-const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest?v=55", "./atlas-icon.svg?v=55", "./atlas-logo.svg?v=55", "./supabase-config.js"];
+const CACHE_NAME = "atlas-shell-v56";
+const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest?v=56", "./atlas-icon.svg?v=56", "./atlas-logo.svg?v=56", "./supabase-config.js"];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)));
