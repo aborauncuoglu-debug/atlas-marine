@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="ATLAS — Denizcilerin sosyal ağı. Denizden insanlarla tanış, keşfet ve paylaş.">
-  <link rel="manifest" href="./manifest.webmanifest?v=133">
+  <link rel="manifest" href="./manifest.webmanifest?v=134">
   <link rel="icon" type="image/svg+xml" href="./atlas-icon.svg?v=111">
   <title>ATLAS — Denizcilerin Sosyal Ağı</title>
   <style>
@@ -139,13 +139,14 @@
     .top .brand-copy .brand-tagline{display:block!important;visibility:visible!important;opacity:1!important;font-family:'Manrope','Avenir Next','Segoe UI',Arial,sans-serif!important;font-size:10px!important;line-height:1.2!important;font-weight:700!important;letter-spacing:.2px!important;color:#0789b5!important;white-space:nowrap!important}
     @media(max-width:640px){.top .brand-copy{min-width:0!important}.top .brand-copy .atlas-wordmark{font-size:36px!important;letter-spacing:1.1px!important}.top .brand-copy .brand-tagline{font-size:9px!important}}
   
-/* Mobile publishing modal: keep the Share action reachable on short screens */
-#composer{align-items:flex-start;justify-content:center;overflow-y:auto;overscroll-behavior:contain;padding:max(8px,env(safe-area-inset-top)) 10px max(12px,env(safe-area-inset-bottom));}
-#composer .modal{box-sizing:border-box;width:min(100%,480px);max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);overflow-y:auto;overscroll-behavior:contain;margin:auto;padding:16px;}
-#composer .modalrow{position:sticky;bottom:0;z-index:4;background:#fff;padding:10px 0 max(10px,env(safe-area-inset-bottom));margin-top:12px;box-shadow:0 -8px 14px #ffffff;}
-#composer .modalrow button{min-height:46px;}
-#composer .modalrow .btn:not(.secondary){min-width:120px;font-size:15px;font-weight:800;}
-@media(max-width:480px){#composer{padding:6px 8px max(8px,env(safe-area-inset-bottom));}#composer .modal{max-height:calc(100vh - 14px);max-height:calc(100dvh - 14px);padding:13px 12px;border-radius:14px;}#composer .modalrow{display:grid;grid-template-columns:1fr 1.25fr;gap:8px;}#composer .modalrow button{width:100%;min-height:48px;font-size:14px;}#composer .modalrow .btn:not(.secondary){position:sticky;bottom:0;}}
+/* Release 134: make the entire composer overlay the scroll container on mobile */
+#composer.open{display:flex!important;position:fixed!important;inset:0!important;width:100%!important;height:100vh!important;height:100dvh!important;min-height:0!important;align-items:flex-start!important;justify-content:center!important;overflow-x:hidden!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior-y:contain!important;touch-action:pan-y!important;padding: max(12px,env(safe-area-inset-top)) 10px max(20px,env(safe-area-inset-bottom))!important;}
+#composer .modal{display:block!important;flex:0 0 auto!important;box-sizing:border-box!important;width:min(100%,480px)!important;max-height:none!important;height:auto!important;min-height:0!important;overflow:visible!important;margin:0 auto 12px!important;padding:16px!important;transform:none!important;}
+#composer .modalrow{position:static!important;display:grid!important;grid-template-columns:1fr 1.25fr!important;gap:9px!important;width:100%!important;margin:16px 0 0!important;padding:12px 0 max(12px,env(safe-area-inset-bottom))!important;background:#fff!important;box-shadow:0 -5px 12px #ffffff!important;}
+#composer .modalrow button{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;min-width:0!important;min-height:50px!important;font-size:15px!important;position:static!important;}
+#composer .modalrow button:last-child{font-weight:900!important;background:#087eaa!important;color:#fff!important;}
+@media(max-width:480px){#composer.open{padding: max(8px,env(safe-area-inset-top)) 8px max(18px,env(safe-area-inset-bottom))!important;}#composer .modal{padding:14px 12px!important;border-radius:14px!important;}#composer .modal h2{margin-top:4px!important;font-size:20px!important;}#composer .modalrow{grid-template-columns:1fr 1.2fr!important;gap:8px!important;}#composer .modalrow button{min-height:52px!important;font-size:14px!important;}}
+
 
 </style>
 
@@ -352,7 +353,7 @@
 @media(max-width:600px){#posts article.post .post-media-wrap{width:calc(100% + 32px)!important;margin-left:-16px!important;margin-right:-16px!important;}}
 </style>
 </head>
-<body data-atlas-release="133">
+<body data-atlas-release="134">
 <section class="welcome-screen" id="welcome-screen" aria-label="ATLAS Denizcilerin Sosyal Ağı"><div class="welcome-inner"><img class="welcome-logo" src="./atlas-logo.svg?v=81" alt="ATLAS — Denizcilerin Sosyal Ağı"><div class="welcome-actions"><button class="welcome-signup" type="button" onclick="openAuth('signup')">Yeni Üye Ol</button><button class="welcome-login" type="button" onclick="openAuth('login')">Giriş Yap</button><button class="welcome-install" id="atlas-install-button" type="button" onclick="installAtlasApp()">Telefona Yükle</button></div></div></section>
 <header class="top"><div class="brand"><span class="brand-copy"><span class="atlas-wordmark">ATLAS</span><span class="brand-tagline">DENİZCİLERİN SOSYAL AĞI</span></span></div><div class="top-actions"><button class="btn" id="auth-open" style="padding:8px 13px" onclick="openAuth()">Giriş yap</button><button class="iconbtn" aria-label="Bildirimler" title="Bildirimler" onclick="showView('notifications')">♧<span class="notification-count" id="notification-count" aria-live="polite"></span></button><button class="iconbtn" aria-label="Profil" onclick="showView('profile')">☻</button></div></header>
 <div class="layout">
@@ -390,8 +391,8 @@
   document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
   document.querySelectorAll('.like').forEach(b=>b.addEventListener('click',()=>{b.classList.toggle('liked');const n=b.querySelector('b');n.textContent=Number(n.textContent)+(b.classList.contains('liked')?1:-1);b.firstChild.textContent=b.classList.contains('liked')?'♥ ':'♡ ';}));
   document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('#posts .post').forEach(p=>p.style.display=(b.dataset.filter==='Tümü'||p.dataset.category===b.dataset.filter)?'block':'none');}));
-  function openComposer(mode){const mediaInput=document.getElementById('postmedia');mediaInput.accept=mode==='video'?'video/mp4,video/webm,video/quicktime':'image/*,video/mp4,video/webm,video/quicktime';document.getElementById('composer').classList.add('open');document.getElementById('posttext').focus();if(mode==='video')document.getElementById('postmedia-preview').textContent='Video seç: MP4, WebM veya MOV · en fazla 20 MB'}
-  function closeComposer(){document.getElementById('composer').classList.remove('open')}
+  function openComposer(mode){const mediaInput=document.getElementById('postmedia');mediaInput.accept=mode==='video'?'video/mp4,video/webm,video/quicktime':'image/*,video/mp4,video/webm,video/quicktime';const overlay=document.getElementById('composer');overlay.classList.add('open');overlay.scrollTop=0;document.body.classList.add('composer-open');if(mode==='video')document.getElementById('postmedia-preview').textContent='Video seç: MP4, WebM veya MOV · en fazla 20 MB'}
+  function closeComposer(){document.getElementById('composer').classList.remove('open');document.body.classList.remove('composer-open')}
   document.addEventListener('change',e=>{if(e.target.id==='profile-avatar-file'){const f=e.target.files[0];document.getElementById('profile-avatar-preview').textContent=f?f.name+' · '+(f.size/1024/1024).toFixed(1)+' MB':'';}if(e.target.id==='postmedia'){const f=e.target.files[0];document.getElementById('postmedia-preview').textContent=f?f.name+' · '+(f.size/1024/1024).toFixed(1)+' MB':'';renderPostTagPreview(f);}if(['story-media','story-camera-photo','story-camera-video'].includes(e.target.id)){const f=e.target.files?.[0]||null,preview=document.getElementById('story-preview');if(f&&f.size>20*1024*1024){e.target.value='';atlasStorySelectedFile=null;preview.textContent='Dosya 20 MB sınırını aşıyor. Daha küçük bir fotoğraf veya video seç.';toast('Hikâye medyası en fazla 20 MB olabilir');return;}if(f){atlasStorySelectedFile=f;['story-media','story-camera-photo','story-camera-video'].filter(id=>id!==e.target.id).forEach(id=>{const other=document.getElementById(id);if(other)other.value='';});}else{atlasStorySelectedFile=null;}preview.textContent=f?(f.type.startsWith('image/')?'Fotoğraf hazır: ':'Video hazır: ')+f.name+' · '+(f.size/1024/1024).toFixed(1)+' MB':'';}});
   const POSTS_KEY='atlas-local-posts-v1';
   function bindLike(button){button.addEventListener('click',async()=>{const post=button.closest('.post'),id=post?.dataset.postId;const serverPost=!!(atlasClient&&atlasSession&&id&&/^[0-9a-f-]{36}$/i.test(id));if(serverPost){button.disabled=true;const liked=button.classList.contains('liked');const result=liked?await atlasClient.from('post_likes').delete().eq('post_id',id).eq('user_id',atlasSession.user.id):await atlasClient.from('post_likes').insert({post_id:id,user_id:atlasSession.user.id});button.disabled=false;if(result.error){toast('Beğeni kaydedilemedi: '+result.error.message);return;}button.classList.toggle('liked',!liked);button.firstChild.textContent=!liked?'♥ ':'♡ ';const {count}=await atlasClient.from('post_likes').select('*',{count:'exact',head:true}).eq('post_id',id);button.querySelector('b').textContent=count??0;return;}button.classList.toggle('liked');const n=button.querySelector('b');n.textContent=Number(n.textContent)+(button.classList.contains('liked')?1:-1);button.firstChild.textContent=button.classList.contains('liked')?'♥ ':'♡ ';});}
@@ -582,7 +583,7 @@ function installAtlasApp(){
 if("serviceWorker" in navigator){
   window.addEventListener("load",async()=>{
     try{
-      const registration=await navigator.serviceWorker.register("./sw.js?v=133",{updateViaCache:"none"});
+      const registration=await navigator.serviceWorker.register("./sw.js?v=134",{updateViaCache:"none"});
       await registration.update();
       let reloaded=false;
       navigator.serviceWorker.addEventListener("controllerchange",()=>{
