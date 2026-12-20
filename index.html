@@ -727,8 +727,10 @@ async function signupAtlas(){
     const {data,error}=await atlasClient.auth.signUp({email,password,options:{data:userMetadata,emailRedirectTo:location.origin+location.pathname}});
     if(error){
       const code=error.code||error.name||'',message=(error.message||'').toLowerCase();
-      if(code==='over_email_send_rate_limit'||message.includes('email rate limit')){
-        authMessage('Kayıt e-postası gönderilemedi: Supabase e-posta gönderim sınırına ulaşıldı. Doğrulama e-postası için özel SMTP yapılandırması gerekiyor. Bir süre sonra tekrar deneyebilir veya aşağıdaki düğmeyi kullanabilirsin.');showAtlasResend(true);
+      if(message.includes('535')||message.includes('authentication credentials invalid')||message.includes('smtp authentication')){
+        authMessage('ATLAS üyelik sistemi e-posta sunucusuna bağlanamıyor: SMTP kullanıcı adı veya parolası hatalı. Hesabın güvenli şekilde oluşturulabilmesi için e-posta sunucusu ayarlarının düzeltilmesi gerekiyor. Lütfen biraz sonra tekrar dene.');showAtlasResend(false);
+      }else if(code==='over_email_send_rate_limit'||message.includes('email rate limit')){
+        authMessage('Kayıt e-postası gönderilemedi: e-posta gönderim sınırına ulaşıldı. ATLAS e-posta sunucusu yapılandırılmalı.');showAtlasResend(true);
       }else if(message.includes('already registered')||message.includes('already been registered')||message.includes('user already')){
         authMessage('Bu e-posta ile bir hesap zaten oluşturulmuş olabilir. Henüz doğrulanmadıysa doğrulama bağlantısını yeniden isteyebilirsin.');showAtlasResend(true);
       }else{
