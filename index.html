@@ -146,8 +146,9 @@
   attempt++;
   if(attempt<sources.length){media.src=sources[attempt];return;}
   const paths=[...new Set(candidates.map(candidate=>{
-   const match=candidate.match(/\\/storage\\/v1\\/object\\/(?:public|sign|authenticated)\\/post-media\\/(.+?)(?:\\?|$)/);
-   return match?decodeURIComponent(match[1]):null;
+   const tail=candidate.split('/storage/v1/object/')[1]?.split('?')[0];
+   const parts=tail?.split('/');
+   return parts&&['public','sign','authenticated'].includes(parts[0])&&parts[1]==='post-media'?decodeURIComponent(parts.slice(2).join('/')):null;
   }).filter(Boolean))];
   if(!media.dataset.signedRetry&&atlasClient){
    media.dataset.signedRetry='1';
