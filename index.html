@@ -64,8 +64,8 @@
 </style>
 </head>
 <body data-atlas-release="59">
-<section class="welcome-screen" id="welcome-screen" aria-label="ATLAS Denizcilerin Sosyal Ağı"><div class="welcome-inner"><img class="welcome-logo" src="./atlas-logo.svg?v=55" alt="ATLAS — Denizcilerin Sosyal Ağı"><div class="welcome-actions"><button class="welcome-signup" type="button" onclick="openAuth('signup')">Yeni Üye Ol</button><button class="welcome-login" type="button" onclick="openAuth('login')">Giriş Yap</button></div></div></section>
-<header class="top"><div class="brand"><img src="./atlas-icon.svg?v=55" alt="" class="brand-logo"> ATLAS</div><div class="top-actions"><button class="btn" id="auth-open" style="padding:8px 13px" onclick="openAuth()">Giriş yap</button><button class="iconbtn" aria-label="Bildirimler" title="Bildirimler" onclick="showView('notifications')">♧<span class="notification-count" id="notification-count" aria-live="polite"></span></button><button class="iconbtn" aria-label="Profil" onclick="showView('profile')">☻</button></div></header>
+<section class="welcome-screen" id="welcome-screen" aria-label="ATLAS Denizcilerin Sosyal Ağı"><div class="welcome-inner"><img class="welcome-logo" src="./atlas-logo.svg?v=59" alt="ATLAS — Denizcilerin Sosyal Ağı"><div class="welcome-actions"><button class="welcome-signup" type="button" onclick="openAuth('signup')">Yeni Üye Ol</button><button class="welcome-login" type="button" onclick="openAuth('login')">Giriş Yap</button></div></div></section>
+<header class="top"><div class="brand"><img src="./atlas-icon.svg?v=59" alt="" class="brand-logo"> ATLAS</div><div class="top-actions"><button class="btn" id="auth-open" style="padding:8px 13px" onclick="openAuth()">Giriş yap</button><button class="iconbtn" aria-label="Bildirimler" title="Bildirimler" onclick="showView('notifications')">♧<span class="notification-count" id="notification-count" aria-live="polite"></span></button><button class="iconbtn" aria-label="Profil" onclick="showView('profile')">☻</button></div></header>
 <div class="layout">
   <aside class="left"><div class="sidecard"><div class="nav" id="sidenav">
     <button class="active" data-view="feed"><span class="navico">⌂</span> Ana akış</button><button data-view="explore"><span class="navico">⌕</span> Keşfet</button><button data-view="saved"><span class="navico">▣</span> Kaydedilenler</button><button data-view="reels"><span class="navico">▶</span> Reels</button><button data-view="nearby"><span class="navico">◎</span> Yakınımda</button><button data-view="messages"><span class="navico">✉</span> Mesajlar</button><button data-view="profile"><span class="navico">☻</span> Profilim</button>
@@ -172,7 +172,7 @@
 if("serviceWorker" in navigator){
   window.addEventListener("load",async()=>{
     try{
-      const registration=await navigator.serviceWorker.register("./sw.js?v=55",{updateViaCache:"none"});
+      const registration=await navigator.serviceWorker.register("./sw.js?v=59",{updateViaCache:"none"});
       await registration.update();
       let reloaded=false;
       navigator.serviceWorker.addEventListener("controllerchange",()=>{
