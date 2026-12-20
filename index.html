@@ -685,7 +685,7 @@ async function resendAtlasConfirmation(){
  if(!email){authMessage('Doğrulama bağlantısı için kayıt sırasında kullandığın e-posta adresini yaz.');return;}
  const button=document.getElementById('auth-resend-confirmation');if(button)button.disabled=true;
  try{
-  const {error}=await atlasClient.auth.resend({type:'signup',email,options:{emailRedirectTo:location.origin+location.pathname}});
+  const {error}=await atlasClient.auth.resend({type:'signup',email,options:{emailRedirectTo:'https://atlasmarine.com.co/'}});
   if(error){
    const code=error.code||'',msg=(error.message||'').toLowerCase();
    if(code==='over_email_send_rate_limit'||msg.includes('rate limit')||msg.includes('after 45 seconds')){
@@ -724,7 +724,7 @@ async function signupAtlas(){
   const inviteCode=new URLSearchParams(location.search).get('invite')?.trim().toUpperCase();const userMetadata={display_name:name};if(inviteCode&&/^[A-Z0-9]{8,16}$/.test(inviteCode))userMetadata.atlas_invite_code=inviteCode;
   const button=document.getElementById('auth-signup-button');if(button)button.disabled=true;
   try{
-    const {data,error}=await atlasClient.auth.signUp({email,password,options:{data:userMetadata,emailRedirectTo:location.origin+location.pathname}});
+    const {data,error}=await atlasClient.auth.signUp({email,password,options:{data:userMetadata,emailRedirectTo:'https://atlasmarine.com.co/'}});
     if(error){
       const code=error.code||error.name||'',message=(error.message||'').toLowerCase();
       if(message.includes('535')||message.includes('authentication credentials invalid')||message.includes('smtp authentication')){
