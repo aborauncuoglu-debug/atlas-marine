@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#164b70">
   <meta name="description" content="ATLAS — Denizcilerin sosyal ağı. Denizden insanlarla tanış, keşfet ve paylaş.">
-  <link rel="manifest" href="./manifest.webmanifest?v=84">
+  <link rel="manifest" href="./manifest.webmanifest?v=85">
   <link rel="icon" type="image/svg+xml" href="./atlas-icon.svg?v=81">
   <title>ATLAS — Denizcilerin Sosyal Ağı</title>
   <style>
@@ -63,7 +63,7 @@
     @media(max-width:640px){.layout{max-width:680px;margin:8px auto;padding:0 10px}.stories{padding:8px 0 12px;margin-bottom:4px}.composer{margin-bottom:10px}.post{padding:12px;margin-bottom:10px}.post .seaimg{height:clamp(210px,68vw,360px)}}
 </style>
 </head>
-<body data-atlas-release="84">
+<body data-atlas-release="85">
 <section class="welcome-screen" id="welcome-screen" aria-label="ATLAS Denizcilerin Sosyal Ağı"><div class="welcome-inner"><img class="welcome-logo" src="./atlas-logo.svg?v=81" alt="ATLAS — Denizcilerin Sosyal Ağı"><div class="welcome-actions"><button class="welcome-signup" type="button" onclick="openAuth('signup')">Yeni Üye Ol</button><button class="welcome-login" type="button" onclick="openAuth('login')">Giriş Yap</button></div></div></section>
 <header class="top"><div class="brand"><img src="./atlas-icon.svg?v=81" alt="" class="brand-logo"> ATLAS</div><div class="top-actions"><button class="btn" id="auth-open" style="padding:8px 13px" onclick="openAuth()">Giriş yap</button><button class="iconbtn" aria-label="Bildirimler" title="Bildirimler" onclick="showView('notifications')">♧<span class="notification-count" id="notification-count" aria-live="polite"></span></button><button class="iconbtn" aria-label="Profil" onclick="showView('profile')">☻</button></div></header>
 <div class="layout">
@@ -408,9 +408,9 @@ async function loadAtlasStories(){
  const target=document.getElementById('atlas-stories');if(!target)return;target.replaceChildren();
  const addOwnStoryTile=(profile={})=>{
   const tile=document.createElement('button');tile.type='button';tile.className='story-tile story-own';tile.onclick=()=>openStoryComposer();tile.setAttribute('aria-label','Hikâyen: hikâyeni görüntüle veya yeni hikâye ekle');
-  const ring=document.createElement('span');ring.className='story-ring';const avatar=document.createElement('span');avatar.className='story-avatar';avatar.style.position='relative';
-  const img=document.createElement('img');img.src='./atlas-icon.svg?v=83';img.alt='ATLAS';img.onerror=()=>{img.remove();avatar.textContent='A';};avatar.append(img);
-  const plus=document.createElement('span');plus.textContent='+';plus.setAttribute('role','button');plus.setAttribute('aria-label','Yeni hikâye ekle');plus.style.cssText='position:absolute;right:-1px;bottom:-1px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#12a6b9;color:white;border:2px solid white;font-size:17px;font-weight:700;line-height:1;cursor:pointer';plus.addEventListener('click',e=>{e.stopPropagation();openStoryComposer();});avatar.append(plus);
+  const ring=document.createElement('span');ring.className='story-ring';ring.style.position='relative';const avatar=document.createElement('span');avatar.className='story-avatar';
+  const img=document.createElement('img');img.src='./atlas-icon.svg?v=85';img.alt='ATLAS';img.onerror=()=>{img.remove();avatar.textContent='A';};avatar.append(img);
+  const plus=document.createElement('span');plus.textContent='+';plus.setAttribute('role','button');plus.setAttribute('aria-label','Yeni hikâye ekle');plus.style.cssText='position:absolute;z-index:5;right:-3px;bottom:-3px;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:#08a6bd;color:white;border:3px solid white;box-shadow:0 2px 7px #001b2a55;font-size:19px;font-weight:800;line-height:1;cursor:pointer';plus.addEventListener('click',e=>{e.stopPropagation();openStoryComposer();});ring.append(plus);
   ring.append(avatar);const name=document.createElement('span');name.className='story-name';name.textContent='Hikâyen';const hint=document.createElement('span');hint.className='story-own-hint';hint.textContent='+ Fotoğraf veya video ekle';tile.append(ring,name,hint);target.append(tile);
  };
  let ownProfile={};
