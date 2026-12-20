@@ -154,6 +154,34 @@
  .top .brand-copy .brand-tagline{font-size:clamp(8px,2.35vw,10px)!important;letter-spacing:0!important;padding:6px 4px!important}
  .top .top-actions{gap:5px!important}
 }
+
+/* ATLAS 128: deterministic edge-to-edge feed media sizing */
+#posts{width:100%;min-width:0;overflow:visible!important}
+#posts>.post{overflow:visible!important;min-width:0}
+#posts .post-media-wrap{display:block!important;position:relative!important;width:100%!important;max-width:100%!important;margin:12px 0 0!important;padding:0!important;overflow:visible!important}
+#posts .post-media-wrap img,
+#posts .post-media-wrap video,
+#posts .post>img,
+#posts .post>video,
+#posts .post .seaimg{
+ display:block!important;width:100%!important;max-width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important;object-position:center!important;margin:0!important;border-radius:0!important
+}
+#posts .post .seaimg{height:auto!important;min-height:0!important;aspect-ratio:16/9!important}
+@media(max-width:640px){
+ #posts .post-media-wrap{
+  width:100vw!important;max-width:100vw!important;
+  margin-left:calc(50% - 50vw)!important;
+  margin-right:0!important;
+ }
+ #posts .post-media-wrap img,
+ #posts .post-media-wrap video,
+ #posts .post>img,
+ #posts .post>video{
+  width:100%!important;max-width:100%!important;height:auto!important;
+  max-height:none!important;object-fit:contain!important;
+ }
+ #posts .post{overflow:visible!important}
+}
 </style>
 </head>
 <body data-atlas-release="127">
