@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#164b70">
   <meta name="description" content="ATLAS — Denizcilerin sosyal ağı. Denizden insanlarla tanış, keşfet ve paylaş.">
-  <link rel="manifest" href="./manifest.webmanifest?v=92">
+  <link rel="manifest" href="./manifest.webmanifest?v=93">
   <link rel="icon" type="image/svg+xml" href="./atlas-icon.svg?v=81">
   <title>ATLAS — Denizcilerin Sosyal Ağı</title>
   <style>
@@ -64,7 +64,7 @@
   .welcome-install{border:1px solid #f4ead9;background:#ffffff18;color:#fff;min-height:48px;border-radius:14px;font-size:14px;font-weight:750}
 </style>
 </head>
-<body data-atlas-release="92">
+<body data-atlas-release="93">
 <section class="welcome-screen" id="welcome-screen" aria-label="ATLAS Denizcilerin Sosyal Ağı"><div class="welcome-inner"><img class="welcome-logo" src="./atlas-logo.svg?v=81" alt="ATLAS — Denizcilerin Sosyal Ağı"><div class="welcome-actions"><button class="welcome-signup" type="button" onclick="openAuth('signup')">Yeni Üye Ol</button><button class="welcome-login" type="button" onclick="openAuth('login')">Giriş Yap</button><button class="welcome-install" id="atlas-install-button" type="button" onclick="installAtlasApp()">Telefona Yükle</button></div></div></section>
 <header class="top"><div class="brand"><img src="./atlas-icon.svg?v=81" alt="" class="brand-logo"> ATLAS</div><div class="top-actions"><button class="btn" id="auth-open" style="padding:8px 13px" onclick="openAuth()">Giriş yap</button><button class="iconbtn" aria-label="Bildirimler" title="Bildirimler" onclick="showView('notifications')">♧<span class="notification-count" id="notification-count" aria-live="polite"></span></button><button class="iconbtn" aria-label="Profil" onclick="showView('profile')">☻</button></div></header>
 <div class="layout">
@@ -363,17 +363,53 @@ async function loadAtlasNearbyPeople(){
 }
 async function loadAtlasPlaces(){
  const target=document.getElementById('atlas-place-list');if(!target)return;
- if(!atlasClient){target.innerHTML='<div class="empty">İşletme rehberi için Supabase bağlantısı henüz yapılandırılmadı.</div>';return;}
- target.innerHTML='<div class="empty">Rehber yükleniyor…</div>';
+ if(!atlasClient){target.innerHTML='<div class="empty">İşletme rehberi için Supabase bağlantısı yapılandırılmadı.</div>';return;}
+ if(!atlasSession){target.innerHTML='<div class="empty">Marina ve hizmet rehberini ve üye değerlendirmelerini görmek için giriş yapmalısın.</div>';return;}
+ target.innerHTML='<div class="empty">Rehber ve değerlendirmeler yükleniyor…</div>';
  let q=atlasClient.from('business_listings').select('id,name,category,area,address,description').eq('status','approved').order('name').limit(100);
  if(atlasPlaceCategory!=='all')q=q.eq('category',atlasPlaceCategory);
  const term=document.getElementById('atlas-place-query')?.value.trim();
  if(term)q=q.or('name.ilike.%'+term+'%,area.ilike.%'+term+'%,description.ilike.%'+term+'%');
  const {data,error}=await q;
- if(error){target.innerHTML='<div class="empty">Rehber henüz etkin değil. Veritabanı migration kurulumu gerekiyor.</div>';console.warn('ATLAS places:',error.message);return;}
+ if(error){target.innerHTML='<div class="empty">Rehber yüklenemedi. Lütfen tekrar dene.</div>';console.warn('ATLAS places:',error.message);return;}
  if(!data?.length){target.innerHTML='<div class="empty">Bu ölçütlerde henüz onaylanmış kayıt yok. İlk öneriyi sen gönderebilirsin.</div>';return;}
+ const ids=data.map(p=>p.id);
+ const {data:reviews,error:reviewError}=await atlasClient.from('business_reviews').select('id,listing_id,author_id,rating,comment,created_at').in('listing_id',ids).order('created_at',{ascending:false}).limit(500);
+ if(reviewError)console.warn('ATLAS business reviews:',reviewError.message);
+ const reviewRows=reviews||[],authorIds=[...new Set(reviewRows.map(r=>r.author_id))];
+ let profileMap=new Map();
+ if(authorIds.length){const {data:profiles}=await atlasClient.from('profiles').select('id,display_name,username').in('id',authorIds);profileMap=new Map((profiles||[]).map(p=>[p.id,p]));}
+ const byListing=new Map();
+ reviewRows.forEach(r=>{if(!byListing.has(r.listing_id))byListing.set(r.listing_id,[]);byListing.get(r.listing_id).push(r);});
  target.replaceChildren();
- data.forEach(p=>{const card=document.createElement('div');card.className='notice-row';const title=document.createElement('strong');title.textContent=p.name;const meta=document.createElement('small');meta.textContent=({marina:'Marina',service:'Tekne servisi',fuel:'Yakıt',chandlery:'Tekne ekipmanı',food:'Restoran / kafe',tourism:'Deniz turizmi',entertainment:'Eğlence / etkinlik'}[p.category]||'Denizcilik noktası')+' · '+(p.area||'Bölge belirtilmemiş');const desc=document.createElement('p');desc.style.margin='7px 0 0';desc.textContent=[p.address,p.description].filter(Boolean).join(' — ');card.append(title,meta,desc);target.append(card);});
+ data.forEach(p=>{
+  const card=document.createElement('article');card.className='notice-row';card.style.display='block';
+  const title=document.createElement('strong');title.textContent=p.name;
+  const meta=document.createElement('small');meta.style.display='block';meta.textContent=({marina:'Marina',service:'Tekne servisi',fuel:'Yakıt',chandlery:'Tekne ekipmanı',food:'Restoran / kafe',tourism:'Deniz turizmi',entertainment:'Eğlence / etkinlik'}[p.category]||'Denizcilik noktası')+' · '+(p.area||'Bölge belirtilmemiş');
+  const desc=document.createElement('p');desc.style.margin='7px 0';desc.textContent=[p.address,p.description].filter(Boolean).join(' — ');
+  const rows=byListing.get(p.id)||[],avg=rows.length?rows.reduce((sum,r)=>sum+Number(r.rating),0)/rows.length:0;
+  const rating=document.createElement('strong');rating.style.cssText='display:block;margin:7px 0;color:#a47726';rating.textContent=rows.length?'★ '+avg.toFixed(1)+' / 5 · '+rows.length+' değerlendirme':'Henüz değerlendirme yok';
+  card.append(title,meta,desc,rating);
+  rows.slice(0,3).forEach(r=>{const review=document.createElement('p');review.style.cssText='font-size:12px;margin:5px 0;padding:7px 0;border-top:1px solid var(--line)';const profile=profileMap.get(r.author_id);review.textContent='★'.repeat(Number(r.rating))+' · '+(profile?.display_name||profile?.username||'ATLAS üyesi')+(r.comment?' — '+r.comment:'');card.append(review);});
+  const form=document.createElement('div');form.style.cssText='display:grid;grid-template-columns:110px 1fr auto;gap:7px;margin-top:10px;align-items:center';
+  const select=document.createElement('select');select.setAttribute('aria-label','Puan');select.style.cssText='border:1px solid var(--line);border-radius:9px;padding:9px;background:var(--surface)';
+  for(let n=5;n>=1;n--){const option=document.createElement('option');option.value=String(n);option.textContent='★'.repeat(n)+' '+n+'/5';select.append(option);}
+  const input=document.createElement('input');input.maxLength=1000;input.placeholder='Deneyimini paylaş (isteğe bağlı)';input.setAttribute('aria-label','Değerlendirme');input.style.cssText='min-width:0;border:1px solid var(--line);border-radius:9px;padding:9px;background:var(--surface)';
+  const button=document.createElement('button');button.className='btn';button.type='button';button.textContent='Değerlendir';button.addEventListener('click',()=>submitAtlasBusinessReview(p.id,Number(select.value),input.value,button));
+  form.append(select,input,button);card.append(form);target.append(card);
+ });
+ if(reviewError){const note=document.createElement('small');note.style.cssText='display:block;color:#8b6a37;margin-top:8px';note.textContent='İşletmeler gösteriliyor; değerlendirmeler şu anda yüklenemedi.';target.append(note);}
+}
+async function submitAtlasBusinessReview(listingId,rating,comment,button){
+ if(!atlasClient||!atlasSession){toast('Değerlendirme için giriş yapmalısın');openAuth();return;}
+ if(!listingId||!Number.isInteger(rating)||rating<1||rating>5||comment.length>1000){toast('Puan veya yorum geçersiz');return;}
+ if(button)button.disabled=true;
+ try{
+  const {error}=await atlasClient.from('business_reviews').upsert({listing_id:listingId,author_id:atlasSession.user.id,rating,comment:comment.trim()},{onConflict:'listing_id,author_id'});
+  if(error)throw error;
+  toast('Değerlendirmen kaydedildi.');await loadAtlasPlaces();
+ }catch(error){toast('Değerlendirme kaydedilemedi: '+(error?.message||error));}
+ finally{if(button)button.disabled=false;}
 }
 function filterAtlasPlaces(category,button){atlasPlaceCategory=category;document.querySelectorAll('#atlas-place-filters .chip').forEach(x=>x.classList.toggle('active',x===button));loadAtlasPlaces();}
 async function submitAtlasPlace(){
