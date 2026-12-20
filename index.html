@@ -7,8 +7,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#164b70">
   <meta name="description" content="ATLAS — Denizcilerin sosyal ağı. Denizden insanlarla tanış, keşfet ve paylaş.">
-  <link rel="manifest" href="./manifest.webmanifest?v=58">
-  <link rel="icon" type="image/svg+xml" href="./atlas-icon.svg?v=58">
+  <link rel="manifest" href="./manifest.webmanifest?v=59">
+  <link rel="icon" type="image/svg+xml" href="./atlas-icon.svg?v=59">
   <title>ATLAS — Denizcilerin Sosyal Ağı</title>
   <style>
     :root{--navy:#071c2b;--navy2:#0d2b3d;--blue:#087eaa;--cyan:#39c5d9;--ink:#102536;--muted:#6d8290;--paper:#f3f7f8;--line:#e1e9ed;--white:#fff;--gold:#f3b84b}
@@ -63,7 +63,7 @@
     @media(max-width:640px){.layout{max-width:680px;margin:8px auto;padding:0 10px}.stories{padding:8px 0 12px;margin-bottom:4px}.composer{margin-bottom:10px}.post{padding:12px;margin-bottom:10px}.post .seaimg{height:clamp(210px,68vw,360px)}}
 </style>
 </head>
-<body data-atlas-release="58">
+<body data-atlas-release="59">
 <section class="welcome-screen" id="welcome-screen" aria-label="ATLAS Denizcilerin Sosyal Ağı"><div class="welcome-inner"><img class="welcome-logo" src="./atlas-logo.svg?v=55" alt="ATLAS — Denizcilerin Sosyal Ağı"><div class="welcome-actions"><button class="welcome-signup" type="button" onclick="openAuth('signup')">Yeni Üye Ol</button><button class="welcome-login" type="button" onclick="openAuth('login')">Giriş Yap</button></div></div></section>
 <header class="top"><div class="brand"><img src="./atlas-icon.svg?v=55" alt="" class="brand-logo"> ATLAS</div><div class="top-actions"><button class="btn" id="auth-open" style="padding:8px 13px" onclick="openAuth()">Giriş yap</button><button class="iconbtn" aria-label="Bildirimler" title="Bildirimler" onclick="showView('notifications')">♧<span class="notification-count" id="notification-count" aria-live="polite"></span></button><button class="iconbtn" aria-label="Profil" onclick="showView('profile')">☻</button></div></header>
 <div class="layout">
@@ -190,29 +190,47 @@ if("serviceWorker" in navigator){
 <script>
 let atlasPlaceCategory='all';
 function formatAtlasDistance(km){return `${Number(km).toLocaleString('tr-TR',{maximumFractionDigits:1})} km (${(Number(km)*0.621371).toLocaleString('tr-TR',{maximumFractionDigits:1})} mil)`;}
+function atlasDistanceKm(lat1,lon1,lat2,lon2){
+ const rad=value=>value*Math.PI/180, dLat=rad(lat2-lat1), dLon=rad(lon2-lon1);
+ const a=Math.sin(dLat/2)**2+Math.cos(rad(lat1))*Math.cos(rad(lat2))*Math.sin(dLon/2)**2;
+ return 6371*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+}
+async function geocodeAtlasPlace(place){
+ if(!place)return null;
+ try{
+  const url='https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q='+encodeURIComponent(place);
+  const response=await fetch(url,{headers:{'Accept':'application/json','Accept-Language':'tr,en'}});
+  if(!response.ok)return null;
+  const results=await response.json();
+  if(!Array.isArray(results)||!results.length)return null;
+  const latitude=Number(results[0].lat),longitude=Number(results[0].lon);
+  return Number.isFinite(latitude)&&Number.isFinite(longitude)?{latitude,longitude}:null;
+ }catch(error){console.warn('ATLAS location lookup:',error);return null;}
+}
 async function loadAtlasNearbyPeople(){
  const target=document.getElementById('atlas-nearby-people');if(!target)return;
  if(!atlasClient||!atlasSession){target.textContent='Yakın çevrendeki denizcileri görmek için giriş yapmalısın.';return;}
- target.textContent='Seçtiğin marina veya bölgedeki denizciler aranıyor…';
- const {data:mine,error:mineError}=await atlasClient.from('profiles').select('home_area,selected_marina').eq('id',atlasSession.user.id).maybeSingle();
+ target.textContent='25 km çevrendeki denizciler aranıyor…';
+ const {data:mine,error:mineError}=await atlasClient.from('profiles').select('home_area,selected_marina,location_latitude,location_longitude').eq('id',atlasSession.user.id).maybeSingle();
  if(mineError){target.textContent='Profil konumun okunamadı: '+mineError.message;return;}
- const field=mine?.selected_marina?'selected_marina':'home_area';
  const place=(mine?.selected_marina||mine?.home_area||'').trim();
  if(!place){target.textContent='Önce Profilim → Profili düzenle bölümünden yaşadığın bölgeyi veya bulunduğun marinayı seç. Tam konumun paylaşılmaz.';return;}
- const {data:people,error}=await atlasClient.from('profiles').select('id,username,display_name,home_area,selected_marina,is_private').eq(field,place).eq('is_private',false).neq('id',atlasSession.user.id).order('display_name').limit(30);
+ if(!Number.isFinite(Number(mine.location_latitude))||!Number.isFinite(Number(mine.location_longitude))){target.textContent='Mesafeleri hesaplamak için Profilim → Profili düzenle → Kaydet adımını bir kez yap. ATLAS yalnızca seçtiğin marina veya bölgenin yaklaşık merkezini kullanır; canlı konumun alınmaz.';return;}
+ const {data:people,error}=await atlasClient.from('profiles').select('id,username,display_name,home_area,selected_marina,is_private,location_latitude,location_longitude').eq('is_private',false).neq('id',atlasSession.user.id).not('location_latitude','is',null).not('location_longitude','is',null).order('display_name').limit(200);
  if(error){target.textContent='Yakın çevre listesi yüklenemedi: '+error.message;return;}
- if(!people?.length){target.textContent=place+' için henüz keşfe açık başka denizci bulunmuyor.';return;}
- const ids=people.map(person=>person.id);
+ const nearby=(people||[]).map(person=>({...person,distanceKm:atlasDistanceKm(Number(mine.location_latitude),Number(mine.location_longitude),Number(person.location_latitude),Number(person.location_longitude))})).filter(person=>Number.isFinite(person.distanceKm)&&person.distanceKm<=25).sort((a,b)=>a.distanceKm-b.distanceKm);
+ if(!nearby.length){target.textContent='25 km çevrende henüz konumu doğrulanmış başka denizci yok. Diğer üyeler de profil konumlarını kaydettikçe burada görünür.';return;}
+ const ids=nearby.map(person=>person.id);
  const {data:relations,error:relationError}=await atlasClient.from('follows').select('following_id,status').eq('follower_id',atlasSession.user.id).in('following_id',ids);
  if(relationError)console.warn('ATLAS nearby follow states:',relationError.message);
  const relationMap=new Map((relations||[]).map(item=>[item.following_id,item.status]));
  target.replaceChildren();
- people.forEach(person=>{
+ nearby.forEach(person=>{
   const row=document.createElement('div');row.className='person-row';
   const avatar=document.createElement('div');avatar.className='avatar';avatar.textContent=(person.display_name||person.username||'A').trim().slice(0,2).toUpperCase();
   const meta=document.createElement('div');meta.className='postmeta';
   const name=document.createElement('strong');name.textContent=person.display_name||'ATLAS Denizcisi';
-  const detail=document.createElement('small');detail.textContent=(person.username?'@'+person.username+' · ':'')+[person.selected_marina,person.home_area].filter(Boolean).join(' · ');
+  const detail=document.createElement('small');detail.textContent=(person.username?'@'+person.username+' · ':'')+[person.selected_marina,person.home_area].filter(Boolean).join(' · ')+' · '+formatAtlasDistance(person.distanceKm);
   meta.append(name,detail);
   const button=document.createElement('button');button.className='follow';
   const status=relationMap.get(person.id);button.textContent=status==='accepted'?'Takibi bırak':status==='pending'?'İsteği iptal et':'Takip et';
@@ -450,7 +468,7 @@ async function createAtlasInvite(){
 }
 async function loadAtlasProfile(){
  if(!atlasClient||!atlasSession)return;
- const {data,error}=await atlasClient.from('profiles').select('display_name,username,bio,home_area,selected_marina,avatar_url,interests,is_private').eq('id',atlasSession.user.id).maybeSingle();
+ const {data,error}=await atlasClient.from('profiles').select('display_name,username,bio,home_area,selected_marina,avatar_url,interests,is_private,location_latitude,location_longitude').eq('id',atlasSession.user.id).maybeSingle();
  if(error){document.getElementById('profile-save-status').textContent='Profil okunamadı: '+error.message;return;}
  const p=data||{};refreshAtlasFollowCounts();loadAtlasInvites();
  document.getElementById('profile-display-name').value=p.display_name||atlasSession.user.user_metadata?.display_name||'ATLAS Denizcisi';
@@ -478,7 +496,9 @@ async function saveAtlasProfile(){
  if(username&&!/^[a-zA-Z0-9_.]{3,24}$/.test(username)){toast('Kullanıcı adı 3-24 karakter olmalı; harf, rakam, nokta ve alt çizgi kullan');return;}
  let avatar_url=undefined;const avatarFile=document.getElementById('profile-avatar-file').files[0];
  if(avatarFile){if(!['image/jpeg','image/png','image/webp'].includes(avatarFile.type)||avatarFile.size>5*1024*1024){toast('Profil fotoğrafı JPG, PNG veya WebP ve en fazla 5 MB olmalı');return;}const ext=avatarFile.type==='image/png'?'png':avatarFile.type==='image/webp'?'webp':'jpg';const path=atlasSession.user.id+'/avatar-'+Date.now()+'.'+ext;const upload=await atlasClient.storage.from('avatars').upload(path,avatarFile,{cacheControl:'3600',upsert:true,contentType:avatarFile.type});if(upload.error){toast('Profil fotoğrafı yüklenemedi: '+upload.error.message);return;}avatar_url=atlasClient.storage.from('avatars').getPublicUrl(path).data.publicUrl;}
- const profileUpdate={display_name,username:username||null,bio,home_area:home_area||null,selected_marina:selected_marina||null,interests,is_private,updated_at:new Date().toISOString()};if(avatar_url)profileUpdate.avatar_url=avatar_url;
+ const locationLabel=selected_marina||home_area;
+ const coords=await geocodeAtlasPlace(locationLabel);
+ const profileUpdate={display_name,username:username||null,bio,home_area:home_area||null,selected_marina:selected_marina||null,interests,is_private,location_latitude:coords?.latitude??null,location_longitude:coords?.longitude??null,updated_at:new Date().toISOString()};if(avatar_url)profileUpdate.avatar_url=avatar_url;
  const {data,error}=await atlasClient.from('profiles').update(profileUpdate).eq('id',atlasSession.user.id).select().maybeSingle();
  if(error){toast(error.code==='23505'?'Bu kullanıcı adı kullanımda.':'Profil kaydedilemedi: '+error.message);return;}
  if(!data){toast('Profil kaydedilemedi. Veritabanı şemasının uygulandığını kontrol et.');return;}
