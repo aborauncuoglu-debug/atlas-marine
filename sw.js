@@ -1,4 +1,4 @@
-const CACHE_NAME = "atlas-shell-v120";
+const CACHE_NAME = "atlas-shell-v121";
 const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest?v=120", "./atlas-icon-192.svg?v=120", "./atlas-icon-512.svg?v=120", "./atlas-logo.svg?v=120", "./supabase-config.js"];
 
 self.addEventListener("install", event => {
