@@ -160,7 +160,7 @@
   async function loadPostTags(post,postId){
    if(!atlasClient||!atlasSession||!postId||!/^[0-9a-f-]{36}$/i.test(postId))return;
    const {data,error}=await atlasClient.from('post_tags').select('tagged_user_id,x,y,profiles!post_tags_tagged_user_id_fkey(display_name,username)').eq('post_id',postId);if(error||!data?.length)return;
-   const mediaWrap=post.querySelector('.post-media-wrap');if(mediaWrap)data.forEach(tag=>{const b=document.createElement('button');b.type='button';b.textContent='@'+(tag.profiles?.username||tag.profiles?.display_name||'üye');b.style.cssText='position:absolute;left:'+((Number(tag.x)||.5)*100)+'%;top:'+((Number(tag.y)||.5)*100)+'%;transform:translate(-50%,-50%);z-index:2;background:rgba(7,28,43,.88);color:#fff;border:1px solid #fff;border-radius:16px;padding:5px 9px;font-size:11px;white-space:nowrap';b.onclick=()=>openAtlasMemberProfile(tag.tagged_user_id);mediaWrap.append(b);});
+   const mediaWrap=post.querySelector('.post-media-wrap');if(mediaWrap)data.forEach(tag=>{const b=document.createElement('button');b.type='button';b.textContent='@'+(tag.profiles?.username||tag.profiles?.display_name||'üye');const tagX=Number.isFinite(Number(tag.x))?Number(tag.x):.5,tagY=Number.isFinite(Number(tag.y))?Number(tag.y):.5;b.style.cssText='position:absolute;left:'+(tagX*100)+'%;top:'+(tagY*100)+'%;transform:translate(-50%,-50%);z-index:2;background:rgba(7,28,43,.88);color:#fff;border:1px solid #fff;border-radius:16px;padding:5px 9px;font-size:11px;white-space:nowrap';b.onclick=()=>openAtlasMemberProfile(tag.tagged_user_id);mediaWrap.append(b);});
    let wrap=post.querySelector('.post-people-tags');if(!wrap){wrap=document.createElement('div');wrap.className='post-people-tags';wrap.style.cssText='display:flex;gap:6px;flex-wrap:wrap;margin:8px 0';const actions=post.querySelector('.postactions');post.insertBefore(wrap,actions||null);}
    const label=document.createElement('small');label.textContent='Fotoğrafta: ';wrap.append(label);data.forEach(tag=>{const b=document.createElement('button');b.type='button';b.className='btn secondary';b.style.cssText='padding:5px 8px;font-size:11px';b.textContent='@'+(tag.profiles?.username||tag.profiles?.display_name||'üye');b.onclick=()=>openAtlasMemberProfile(tag.tagged_user_id);wrap.append(b);});
   }
@@ -362,10 +362,10 @@ async function publishAtlasStory(){
 async function loadAtlasStories(){
  const target=document.getElementById('atlas-stories');if(!target)return;target.replaceChildren();
  const addOwnStoryTile=(profile={})=>{
-  const tile=document.createElement('button');tile.type='button';tile.className='story-tile';tile.onclick=()=>openStoryComposer();tile.setAttribute('aria-label','Hikâyen: yeni hikâye ekle');
+  const tile=document.createElement('button');tile.type='button';tile.className='story-tile';tile.onclick=()=>atlasMyStories?.length?openAtlasStoryGroup(atlasSession?.user?.id):openStoryComposer();tile.setAttribute('aria-label','Hikâyen: hikâyeni görüntüle veya yeni hikâye ekle');
   const ring=document.createElement('span');ring.className='story-ring';const avatar=document.createElement('span');avatar.className='story-avatar';avatar.style.position='relative';
-  const img=document.createElement('img');img.src=profile.avatar_url||'./atlas-icon.svg?v=70';img.alt='';img.onerror=()=>{img.remove();avatar.textContent='A';};avatar.append(img);
-  const plus=document.createElement('span');plus.textContent='+';plus.setAttribute('aria-hidden','true');plus.style.cssText='position:absolute;right:-1px;bottom:-1px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#12a6b9;color:white;border:2px solid white;font-size:17px;font-weight:700;line-height:1';avatar.append(plus);
+  const img=document.createElement('img');img.src=profile.avatar_url||'./atlas-icon.svg?v=71';img.alt='';img.onerror=()=>{img.remove();avatar.textContent='A';};avatar.append(img);
+  const plus=document.createElement('span');plus.textContent='+';plus.setAttribute('role','button');plus.setAttribute('aria-label','Yeni hikâye ekle');plus.style.cssText='position:absolute;right:-1px;bottom:-1px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#12a6b9;color:white;border:2px solid white;font-size:17px;font-weight:700;line-height:1;cursor:pointer';plus.addEventListener('click',e=>{e.stopPropagation();openStoryComposer();});avatar.append(plus);
   ring.append(avatar);const name=document.createElement('span');name.className='story-name';name.textContent='Hikâyen';tile.append(ring,name);target.append(tile);
  };
  let ownProfile={};
@@ -375,14 +375,15 @@ async function loadAtlasStories(){
  const now=new Date().toISOString();
  const {data:activeData,error}=await atlasClient.from('stories').select('id,user_id,media_path,media_type,caption,created_at,expires_at,profiles(display_name,username,avatar_url)').gt('expires_at',now).order('created_at',{ascending:true}).limit(100);
  if(error){console.warn('ATLAS active stories unavailable:',error.message);return;}
- const active=await Promise.all((activeData||[]).filter(story=>story.user_id!==atlasSession.user.id).map(async story=>{
+ const signedStories=await Promise.all((activeData||[]).map(async story=>{
   const remaining=Math.floor((new Date(story.expires_at).getTime()-Date.now())/1000),lifetime=Math.max(1,Math.min(86400,remaining));
   const {data:asset,error:signError}=await atlasClient.storage.from('story-media').createSignedUrl(story.media_path,lifetime);
   if(signError)console.warn('ATLAS story media URL unavailable:',signError.message);
   return {...story,media_url:asset?.signedUrl||''};
  }));
- atlasStories=active;atlasMyStories=[];
- const groups=new Map();active.forEach(story=>{if(!groups.has(story.user_id))groups.set(story.user_id,[]);groups.get(story.user_id).push(story);});
+ atlasStories=signedStories.filter(story=>story.user_id!==atlasSession.user.id);
+ atlasMyStories=signedStories.filter(story=>story.user_id===atlasSession.user.id);
+ const groups=new Map();atlasStories.forEach(story=>{if(!groups.has(story.user_id))groups.set(story.user_id,[]);groups.get(story.user_id).push(story);});
  groups.forEach((items,userId)=>{
   const latest=items[items.length-1],profile=latest.profiles||{},tile=document.createElement('button');tile.type='button';tile.className='story-tile';tile.onclick=()=>openAtlasStoryGroup(userId);
   const ring=document.createElement('span');ring.className='story-ring';const avatar=document.createElement('span');avatar.className='story-avatar';
@@ -408,7 +409,7 @@ async function loadAtlasPosts(){
  if(!atlasClient||!atlasSession)return;
  const {data,error}=await atlasClient.from('posts').select('id,author_id,body,category,media_url,media_urls,media_type,created_at,profiles(display_name,username,avatar_url)').order('created_at',{ascending:false}).limit(30);
  if(error){console.warn('ATLAS server feed not ready:',error.message);return;}
- const {data:blocks, error:blockError}=await atlasClient.from('user_blocks').select('blocked_id').eq('blocker_id',atlasSession.user.id);
+ const {data:blocks,error:blockError}=await atlasClient.from('user_blocks').select('blocked_id').eq('blocker_id',atlasSession.user.id);
  if(blockError)console.warn('ATLAS block list unavailable:',blockError.message);
  const blockedIds=new Set((blocks||[]).map(row=>row.blocked_id));
  const postsRoot=document.getElementById('posts');
@@ -416,22 +417,23 @@ async function loadAtlasPosts(){
  postsRoot.querySelector('#feed-empty')?.remove();
  const visiblePosts=(data||[]).filter(post=>!blockedIds.has(post.author_id));
  if(!visiblePosts.length&&!postsRoot.querySelector('.post')){postsRoot.innerHTML='<div class="card empty" id="feed-empty">Henüz paylaşım yok. İlk deniz anını sen paylaş! ⛵</div>';return;}
- for(const item of visiblePosts.reverse()){
+ const ids=visiblePosts.map(item=>item.id);
+ const [savedResult,likesResult]=ids.length?await Promise.all([
+  atlasClient.from('saved_posts').select('post_id').eq('user_id',atlasSession.user.id).in('post_id',ids),
+  atlasClient.from('post_likes').select('post_id,user_id').in('post_id',ids)
+ ]):[{data:[],error:null},{data:[],error:null}];
+ if(savedResult.error)console.warn('ATLAS saved posts could not be loaded:',savedResult.error.message);
+ if(likesResult.error)console.warn('ATLAS likes could not be loaded:',likesResult.error.message);
+ const savedIds=new Set((savedResult.data||[]).map(row=>row.post_id)),likeCounts=new Map(),likedIds=new Set();
+ (likesResult.data||[]).forEach(row=>{likeCounts.set(row.post_id,(likeCounts.get(row.post_id)||0)+1);if(row.user_id===atlasSession.user.id)likedIds.add(row.post_id);});
+ visiblePosts.forEach(item=>{
   const p=renderLocalPost({id:item.id,author_id:item.author_id,text:item.body,category:item.category,media_url:item.media_url,media_urls:item.media_urls,media_type:item.media_type,date:new Date(item.created_at).toLocaleString('tr-TR'),author_name:item.profiles?.display_name||item.profiles?.username||'ATLAS Denizcisi',author_avatar_url:item.profiles?.avatar_url||null});
-  loadPostTags(p,item.id);
-  p.dataset.serverPost='true';
-  markPostSaved(p,!!(await atlasClient.from('saved_posts').select('post_id').eq('post_id',item.id).eq('user_id',atlasSession.user.id).maybeSingle()).data);
-    const like=p.querySelector('.like');
-  const [{count},{data:mine}]=await Promise.all([
-   atlasClient.from('post_likes').select('*',{count:'exact',head:true}).eq('post_id',item.id),
-   atlasClient.from('post_likes').select('post_id').eq('post_id',item.id).eq('user_id',atlasSession.user.id).maybeSingle()
-  ]);
-  like.querySelector('b').textContent=count??0;
-  if(mine){like.classList.add('liked');like.firstChild.textContent='♥ ';}
-  document.getElementById('posts').prepend(p);
- }
+  p.dataset.serverPost='true';loadPostTags(p,item.id);markPostSaved(p,savedIds.has(item.id));
+  const like=p.querySelector('.like');like.querySelector('b').textContent=likeCounts.get(item.id)||0;
+  if(likedIds.has(item.id)){like.classList.add('liked');like.firstChild.textContent='♥ ';}
+  postsRoot.append(p);
+ });
 }
-
 
 async function loadMyProfilePosts(){
  const target=document.getElementById('my-profile-posts');if(!target)return;
@@ -823,7 +825,7 @@ function initAtlasAuth(){
  try{
   atlasClient=window.supabase.createClient(cfg.url,cfg.anonKey);
   atlasClient.auth.getSession().then(({data,error})=>{if(error)throw error;atlasSession=data.session;if(atlasSession?.user)window.atlasEnteredApp=true;renderAtlasAuth();if(atlasSession){loadAtlasProfile();loadAtlasPosts();loadAtlasStories();loadAtlasConversations();loadAtlasNotifications();checkAtlasAdmin();}}).catch(error=>{console.warn('ATLAS oturumu geri yüklenemedi:',error);authMessage('Oturum kontrol edilemedi. İnternet bağlantını kontrol et.');});
-  atlasClient.auth.onAuthStateChange((_event,session)=>{atlasSession=session;if(_event==='SIGNED_IN')window.atlasEnteredApp=true;if(_event==='PASSWORD_RECOVERY'){document.getElementById('password-recovery-panel').style.display='block';document.getElementById('auth-modal').classList.add('open');authMessage('Yeni şifreni belirleyebilirsin.');}renderAtlasAuth();if(atlasSession){loadAtlasProfile();loadAtlasPosts();loadAtlasConversations();loadAtlasNotifications();checkAtlasAdmin();}else{atlasIsAdmin=false;const adminButton=document.getElementById('admin-open');if(adminButton)adminButton.style.display='none';closeAtlasChat();document.getElementById('conversation-list').textContent='Sohbetleri görmek için giriş yap.';const badge=document.getElementById('notification-count');if(badge)badge.textContent='';}});
+  atlasClient.auth.onAuthStateChange((_event,session)=>{atlasSession=session;if(_event==='SIGNED_IN')window.atlasEnteredApp=true;if(_event==='PASSWORD_RECOVERY'){document.getElementById('password-recovery-panel').style.display='block';document.getElementById('auth-modal').classList.add('open');authMessage('Yeni şifreni belirleyebilirsin.');}renderAtlasAuth();if(atlasSession){loadAtlasProfile();loadAtlasPosts();loadAtlasStories();loadAtlasConversations();loadAtlasNotifications();checkAtlasAdmin();}else{atlasIsAdmin=false;const adminButton=document.getElementById('admin-open');if(adminButton)adminButton.style.display='none';closeAtlasChat();document.getElementById('conversation-list').textContent='Sohbetleri görmek için giriş yap.';const badge=document.getElementById('notification-count');if(badge)badge.textContent='';}});
  }catch(error){authMessage('Supabase bağlantısı başlatılamadı: '+error.message);}
 }
 function renderAtlasAuth(){
