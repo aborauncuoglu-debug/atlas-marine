@@ -342,6 +342,14 @@
 }
 </style>
 
+
+<style id="atlas-feed-media-133">
+/* Feed photos: make the media area span the full post card, not a small inline image. */
+#posts article.post{overflow:visible!important;}
+#posts article.post .post-media-wrap{display:block!important;position:relative!important;width:calc(100% + 40px)!important;max-width:none!important;left:auto!important;transform:none!important;margin:12px -20px 0!important;padding:0!important;overflow:hidden!important;}
+#posts article.post .post-media-wrap>img,#posts article.post .post-media-wrap>video,#posts article.post>img,#posts article.post>video{display:block!important;width:100%!important;max-width:100%!important;height:auto!important;min-width:0!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important;object-position:center!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;}
+@media(max-width:600px){#posts article.post .post-media-wrap{width:calc(100% + 32px)!important;margin-left:-16px!important;margin-right:-16px!important;}}
+</style>
 </head>
 <body data-atlas-release="132">
 <section class="welcome-screen" id="welcome-screen" aria-label="ATLAS Denizcilerin Sosyal Ağı"><div class="welcome-inner"><img class="welcome-logo" src="./atlas-logo.svg?v=81" alt="ATLAS — Denizcilerin Sosyal Ağı"><div class="welcome-actions"><button class="welcome-signup" type="button" onclick="openAuth('signup')">Yeni Üye Ol</button><button class="welcome-login" type="button" onclick="openAuth('login')">Giriş Yap</button><button class="welcome-install" id="atlas-install-button" type="button" onclick="installAtlasApp()">Telefona Yükle</button></div></div></section>
@@ -528,8 +536,8 @@
     const send=document.createElement('button');send.type='submit';send.textContent='Gönder';form.append(input,send);
     const addComment=(name,text)=>{const item=document.createElement('div');item.className='comment-item';const strong=document.createElement('strong');strong.textContent=name||'ATLAS Denizcisi';const body=document.createElement('span');body.textContent=text;item.append(strong,body);list.append(item);};
     if(serverPost){
-      const {data,error}=await atlasClient.from('comments').select('body,created_at,profiles(display_name,username)').eq('post_id',key).order('created_at',{ascending:true}).limit(100);
-      if(error){toast('Yorumlar yüklenemedi: '+error.message);}else (data||[]).forEach(c=>addComment(c.profiles?.display_name||c.profiles?.username||'ATLAS Denizcisi',c.body));
+      const {data,error}=await atlasClient.from('comments').select('body,author_id,created_at').eq('post_id',key).order('created_at',{ascending:true}).limit(100);
+      if(error){console.error('ATLAS comments load failed:',error);toast('Yorumlar yüklenemedi: '+error.message);}else{const ids=[...new Set((data||[]).map(c=>c.author_id).filter(Boolean))];let names=new Map();if(ids.length){const profiles=await atlasClient.from('profiles').select('id,display_name,username').in('id',ids);if(!profiles.error)(profiles.data||[]).forEach(p=>names.set(p.id,p.display_name||p.username||'ATLAS Denizcisi'));} (data||[]).forEach(c=>addComment(names.get(c.author_id)||'ATLAS Denizcisi',c.body));}
     }else (readComments()[key]||[]).forEach(c=>addComment(c.name,c.text));
     form.addEventListener('submit',async e=>{
       e.preventDefault();const text=input.value.trim();if(!text)return;
