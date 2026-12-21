@@ -850,7 +850,9 @@ async function publishAtlasStory(){
  }catch(error){console.error('ATLAS story publish failed:',error);toast('Hikâye paylaşılamadı: '+(error?.message||'Bağlantını kontrol edip tekrar dene'));}
  finally{button.disabled=false;button.textContent='Paylaş';}
 }
+let atlasStoriesLoadToken=0;
 async function loadAtlasStories(){
+ const loadToken=++atlasStoriesLoadToken;
  const target=document.getElementById('atlas-stories');if(!target)return;target.replaceChildren();
  let ownStoryTile=null;
  const addOwnStoryTile=(profile={})=>{
@@ -862,14 +864,17 @@ async function loadAtlasStories(){
  };
  let ownProfile={};
  if(atlasClient&&atlasSession){const {data}=await atlasClient.from('profiles').select('avatar_url').eq('id',atlasSession.user.id).maybeSingle();ownProfile=data||{};}
+ if(loadToken!==atlasStoriesLoadToken)return;
  addOwnStoryTile(ownProfile);
  if(!atlasClient||!atlasSession)return;
  const now=new Date().toISOString();
  const {data:activeData,error}=await atlasClient.from('stories').select('id,user_id,media_path,media_type,caption,created_at,expires_at').gt('expires_at',now).order('created_at',{ascending:true}).limit(100);
  if(error){console.warn('ATLAS active stories unavailable:',error.message);return;}
+ if(loadToken!==atlasStoriesLoadToken)return;
  const storyUserIds=[...new Set((activeData||[]).map(story=>story.user_id).filter(Boolean))];
  const {data:storyProfiles,error:storyProfilesError}=storyUserIds.length?await atlasClient.from('profiles').select('id,display_name,username,avatar_url').in('id',storyUserIds):{data:[],error:null};
  if(storyProfilesError)console.warn('ATLAS story profiles unavailable:',storyProfilesError.message);
+ if(loadToken!==atlasStoriesLoadToken)return;
  const storyProfileMap=new Map((storyProfiles||[]).map(profile=>[profile.id,profile]));
  const signedStories=await Promise.all((activeData||[]).map(async story=>{
   const remaining=Math.floor((new Date(story.expires_at).getTime()-Date.now())/1000),lifetime=Math.max(1,Math.min(86400,remaining));
@@ -877,9 +882,11 @@ async function loadAtlasStories(){
   if(signError)console.warn('ATLAS story media URL unavailable:',signError.message);
   return {...story,profiles:storyProfileMap.get(story.user_id)||null,media_url:asset?.signedUrl||''};
  }));
+ if(loadToken!==atlasStoriesLoadToken)return;
  const storyIds=signedStories.map(story=>story.id);
  const {data:storyLikeRows,error:storyLikeError}=storyIds.length?await atlasClient.from('story_likes').select('story_id,user_id').in('story_id',storyIds):{data:[],error:null};
  if(storyLikeError)console.warn('ATLAS story likes unavailable:',storyLikeError.message);
+ if(loadToken!==atlasStoriesLoadToken)return;
  const storyLikeCounts=new Map(),myStoryLikes=new Set();
  (storyLikeRows||[]).forEach(row=>{storyLikeCounts.set(row.story_id,(storyLikeCounts.get(row.story_id)||0)+1);if(row.user_id===atlasSession.user.id)myStoryLikes.add(row.story_id);});
  signedStories.forEach(story=>{story.like_count=storyLikeCounts.get(story.id)||0;story.liked_by_me=myStoryLikes.has(story.id);});
