@@ -1,4 +1,4 @@
-name: Deploy ATLAS to GitHub Pages
+name: Deploy ATLAS to GitHub Pages # v150 story viewer
 # Release 149: validate ATLAS brand, full-width feed media, and aligned cache versions
 
 on:
