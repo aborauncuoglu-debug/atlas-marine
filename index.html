@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="ATLAS — Denizcilerin sosyal ağı. Denizden insanlarla tanış, keşfet ve paylaş.">
-  <link rel="manifest" href="./manifest.webmanifest?v=149">
+  <link rel="manifest" href="./manifest.webmanifest?v=150">
   <link rel="icon" type="image/svg+xml" href="./atlas-icon.svg?v=111">
   <title>ATLAS — Denizcilerin Sosyal Ağı</title>
   <style>
@@ -422,7 +422,7 @@
  margin-right:0!important;
 }
 </style>
-<style id="atlas-feed-media-149">
+<style id="atlas-feed-media-150">
 /* ATLAS 146: akıştaki tüm eski/yeni gönderi fotoğraf ve videolarını tek ölçüde göster. */
 #posts article.post{overflow:visible!important;}
 #posts article.post .post-media-wrap{
@@ -470,7 +470,7 @@
 </style>
 <style id="atlas-story-progress-animation-148">@keyframes atlasStoryFill{from{width:0}to{width:100%}}</style>
 </head>
-<body data-atlas-release="149">
+<body data-atlas-release="150">
 <section class="welcome-screen" id="welcome-screen" aria-label="ATLAS Denizcilerin Sosyal Ağı"><div class="welcome-inner"><img class="welcome-logo" src="./atlas-logo.svg?v=81" alt="ATLAS — Denizcilerin Sosyal Ağı"><div class="welcome-actions"><button class="welcome-signup" type="button" onclick="openAuth('signup')">Yeni Üye Ol</button><button class="welcome-login" type="button" onclick="openAuth('login')">Giriş Yap</button><button class="welcome-install" id="atlas-install-button" type="button" onclick="installAtlasApp()">Telefona Yükle</button></div></div></section>
 <header class="top"><div class="brand"><span class="brand-copy"><span class="atlas-wordmark">ATLAS</span><span class="brand-tagline">DENİZCİLERİN SOSYAL AĞI</span></span></div><div class="top-actions"><button class="btn" id="auth-open" style="padding:8px 13px" onclick="openAuth()">Giriş yap</button><button class="iconbtn" aria-label="Bildirimler" title="Bildirimler" onclick="showView('notifications')">♧<span class="notification-count" id="notification-count" aria-live="polite"></span></button><button class="iconbtn" aria-label="Profil" onclick="showView('profile')">☻</button></div></header>
 <div class="layout">
@@ -503,7 +503,7 @@
 <div class="modalback atlas-story-fullscreen" id="story-view-modal" role="dialog" aria-modal="true" aria-label="ATLAS hikâyesi"><div class="atlas-story-screen">
  <div class="atlas-story-progress" id="story-progress"></div>
  <header class="atlas-story-header"><div class="avatar" id="story-view-avatar">A</div><div class="atlas-story-author"><strong id="story-view-author">ATLAS Denizcisi</strong><small id="story-view-time"></small></div><button type="button" class="atlas-story-menu" aria-label="Hikâye seçenekleri" onclick="toggleAtlasStoryMenu()">⋮</button><div id="atlas-story-menu" class="atlas-story-menu-pop" hidden><button type="button" id="story-delete" style="display:none" onclick="deleteAtlasStory()">Hikâyeyi sil</button><button type="button" onclick="closeStoryViewer()">Kapat</button></div></header>
- <div class="atlas-story-tapzone" id="story-stage"><button type="button" class="atlas-story-prev-hit" aria-label="Önceki hikâye" onclick="stepAtlasStory(-1)"></button><button type="button" class="atlas-story-next-hit" aria-label="Sonraki hikâye" onclick="stepAtlasStory(1)"></button></div>
+ <div class="atlas-story-tapzone" id="story-stage" aria-label="Hikâye. Sol tarafa dokunarak önceki, sağ tarafa dokunarak sonraki hikâyeye geç"></div>
  <footer class="atlas-story-footer"><input id="atlas-story-reply" type="text" maxlength="500" placeholder="Mesaj gönder" aria-label="Hikâyeye mesaj gönder" readonly onclick="atlasStoryReply()"><button type="button" class="atlas-story-icon" aria-label="Hikâyeyi beğen" id="atlas-story-heart" onclick="likeCurrentAtlasStory()">♡</button><button type="button" class="atlas-story-icon" aria-label="Hikâyeyi paylaş" onclick="shareCurrentAtlasStory()">➤</button></footer>
  </div></div>
 <div class="toast" id="toast"></div>
