@@ -539,7 +539,7 @@ body{width:100%;max-width:100%;overflow-x:clip!important;position:relative}
  <div class="atlas-story-progress" id="story-progress"></div>
  <header class="atlas-story-header"><div class="avatar" id="story-view-avatar">A</div><div class="atlas-story-author"><strong id="story-view-author">ATLAS Denizcisi</strong><small id="story-view-time"></small></div><button type="button" class="atlas-story-menu" aria-label="Hikâye seçenekleri" onclick="toggleAtlasStoryMenu()">⋮</button><div id="atlas-story-menu" class="atlas-story-menu-pop" hidden><button type="button" id="story-delete" style="display:none" onclick="deleteAtlasStory()">Hikâyeyi sil</button><button type="button" onclick="closeStoryViewer()">Kapat</button></div></header>
  <div class="atlas-story-tapzone" id="story-stage" aria-label="Hikâye. Sol tarafa dokunarak önceki, sağ tarafa dokunarak sonraki hikâyeye geç"></div>
- <footer class="atlas-story-footer"><input id="atlas-story-reply" type="text" maxlength="500" placeholder="Mesaj gönder" aria-label="Hikâyeye mesaj yaz" onkeydown="if(event.key==='Enter'){event.preventDefault();sendAtlasStoryReply()}"><button type="button" class="atlas-story-icon atlas-story-send" aria-label="Mesajı gönder" title="Mesajı gönder" onclick="sendAtlasStoryReply()">↑</button><button type="button" class="atlas-story-icon atlas-story-heart-footer" aria-label="Hikâyeyi beğen" aria-pressed="false" id="atlas-story-heart" onclick="likeCurrentAtlasStory()">♡</button><button type="button" class="atlas-story-icon" aria-label="Hikâyeyi paylaş" onclick="shareCurrentAtlasStory()">➤</button></footer>
+ <footer class="atlas-story-footer"><input id="atlas-story-reply" type="text" maxlength="500" placeholder="Mesaj gönder" aria-label="Hikâyeye mesaj yaz" onkeydown="if(event.key==='Enter'){event.preventDefault();sendAtlasStoryReply()}"><button type="button" class="atlas-story-icon atlas-story-send" aria-label="Mesajı gönder" title="Mesajı gönder" onclick="sendAtlasStoryReply()">↑</button><button type="button" class="atlas-story-icon atlas-story-heart-footer" aria-label="Hikâyeyi beğen" aria-pressed="false" id="atlas-story-heart" onclick="toggleCurrentAtlasStoryLike(this)">♡</button><button type="button" class="atlas-story-icon" aria-label="Hikâyeyi paylaş" onclick="shareCurrentAtlasStory()">➤</button></footer>
  </div></div>
 <div class="toast" id="toast"></div>
 <script>
@@ -994,12 +994,26 @@ function renderAtlasStory(){
   like.innerHTML='<span class="story-like-heart" aria-hidden="true">'+'♥'+'</span><span class="story-like-label">'+(story.liked_by_me?'Beğendin':'Beğen')+'</span><span class="story-like-count">'+(story.like_count||0)+'</span>';
   like.addEventListener('click',()=>toggleAtlasStoryLike(story.id,like));stage.append(like);
  }
- const deleteButton=document.getElementById('story-delete');if(deleteButton)deleteButton.style.display=story.user_id===atlasSession?.user?.id?'inline-flex':'none';const prevButton=document.getElementById('story-prev'),nextButton=document.getElementById('story-next');if(prevButton)prevButton.disabled=atlasStoryIndex===0;if(nextButton)nextButton.textContent=atlasStoryIndex===atlasStoryGroup.length-1?'Bitti':'Sonraki →';const progress=document.getElementById('story-progress');progress.replaceChildren();atlasStoryGroup.forEach((item,index)=>{const bar=document.createElement('span'),fill=document.createElement('i');if(index<atlasStoryIndex)fill.style.width='100%';if(index===atlasStoryIndex){fill.style.animation='atlasStoryFill 10s linear forwards';}bar.append(fill);progress.append(bar);});document.getElementById('atlas-story-heart').textContent=story.liked_by_me?'♥':'♡';const storyModal=document.getElementById('story-view-modal');storyModal.classList.add('open');storyModal.style.display='flex';storyModal.setAttribute('aria-hidden','false');atlasStoryRemaining=10000;startAtlasStoryTimer();
+ const deleteButton=document.getElementById('story-delete');if(deleteButton)deleteButton.style.display=story.user_id===atlasSession?.user?.id?'inline-flex':'none';const prevButton=document.getElementById('story-prev'),nextButton=document.getElementById('story-next');if(prevButton)prevButton.disabled=atlasStoryIndex===0;if(nextButton)nextButton.textContent=atlasStoryIndex===atlasStoryGroup.length-1?'Bitti':'Sonraki →';const progress=document.getElementById('story-progress');progress.replaceChildren();atlasStoryGroup.forEach((item,index)=>{const bar=document.createElement('span'),fill=document.createElement('i');if(index<atlasStoryIndex)fill.style.width='100%';if(index===atlasStoryIndex){fill.style.animation='atlasStoryFill 10s linear forwards';}bar.append(fill);progress.append(bar);});syncAtlasStoryLikeControls(story);const storyModal=document.getElementById('story-view-modal');storyModal.classList.add('open');storyModal.style.display='flex';storyModal.setAttribute('aria-hidden','false');atlasStoryRemaining=10000;startAtlasStoryTimer();
+}
+function syncAtlasStoryLikeControls(story){
+ const liked=!!story?.liked_by_me,stage=document.getElementById('story-stage'),footer=document.getElementById('atlas-story-heart');
+ const controls=[...(stage?.querySelectorAll('.story-like-button')||[]),...(footer?[footer]:[])];
+ controls.forEach(control=>{
+  control.classList.toggle('is-liked',liked);control.setAttribute('aria-pressed',liked?'true':'false');
+  control.setAttribute('aria-label',liked?'Hikâyeyi beğenmekten vazgeç':'Hikâyeyi beğen');
+  const heart=control.querySelector('.story-like-heart');if(heart)heart.textContent='♥';
+  const label=control.querySelector('.story-like-label');if(label)label.textContent=liked?'Beğendin':'Beğen';
+  const count=control.querySelector('.story-like-count');if(count)count.textContent=String(story?.like_count||0);
+  if(control===footer)control.textContent=liked?'♥':'♡';
+ });
 }
 async function toggleAtlasStoryLike(storyId,button){
  if(!atlasClient||!atlasSession)return;
- const story=atlasStoryGroup[atlasStoryIndex];if(!story||story.id!==storyId||story.user_id===atlasSession.user.id)return;
- if(button.disabled)return;button.disabled=true;
+ const story=atlasStoryGroup.find(item=>item.id===storyId);
+ if(!story||story.user_id===atlasSession.user.id||button?.disabled)return;
+ const controls=[document.getElementById('atlas-story-heart'),document.querySelector('#story-stage .story-like-button')].filter(Boolean);
+ controls.forEach(control=>control.disabled=true);
  const wasLiked=!!story.liked_by_me;
  try{
   const result=wasLiked
@@ -1007,13 +1021,10 @@ async function toggleAtlasStoryLike(storyId,button){
    :await atlasClient.from('story_likes').insert({story_id:storyId,user_id:atlasSession.user.id});
   if(result.error)throw result.error;
   story.liked_by_me=!wasLiked;story.like_count=Math.max(0,(story.like_count||0)+(wasLiked?-1:1));
-  button.classList.toggle('is-liked',story.liked_by_me);button.setAttribute('aria-pressed',story.liked_by_me?'true':'false');
-  button.setAttribute('aria-label',story.liked_by_me?'Hikâyeyi beğenmekten vazgeç':'Hikâyeyi beğen');
-  const heart=button.querySelector('.story-like-heart'),label=button.querySelector('.story-like-label'),count=button.querySelector('.story-like-count');
-  if(heart)heart.textContent='♥';if(label)label.textContent=story.liked_by_me?'Beğendin':'Beğen';if(count)count.textContent=String(story.like_count);const footerHeart=document.getElementById('atlas-story-heart');if(footerHeart){footerHeart.textContent=story.liked_by_me?'♥':'♡';footerHeart.setAttribute('aria-pressed',story.liked_by_me?'true':'false');}
+  syncAtlasStoryLikeControls(story);
   toast(story.liked_by_me?'Hikâyeyi beğendin':'Beğeni kaldırıldı');
  }catch(error){console.error('ATLAS story like failed:',error);toast('Beğeni kaydedilemedi: '+(error?.message||'Tekrar dene'));}
- finally{button.disabled=false;}
+ finally{controls.forEach(control=>control.disabled=false);}
 }
 async function deleteAtlasStory(){
  const story=atlasStoryGroup[atlasStoryIndex];
@@ -1035,17 +1046,12 @@ async function deleteAtlasStory(){
 }
 function stepAtlasStory(direction){stopAtlasStoryTimer();const next=atlasStoryIndex+direction;if(next<0){atlasStoryIndex=0;renderAtlasStory();return;}if(next<atlasStoryGroup.length){atlasStoryIndex=next;renderAtlasStory();return;}const current=atlasStoryGroup[0],currentKey=String(current?.user_id||'').toLowerCase();const users=[...new Set(atlasStories.map(x=>String(x.user_id).toLowerCase()))];const at=users.indexOf(currentKey),nextUser=users[at+1];if(nextUser){openAtlasStoryGroup(nextUser);return;}closeStoryViewer();}
 function toggleAtlasStoryMenu(){const menu=document.getElementById('atlas-story-menu');menu.hidden=!menu.hidden;}
-function likeCurrentAtlasStory(){
+function toggleCurrentAtlasStoryLike(button){
  const story=atlasStoryGroup[atlasStoryIndex];
  if(!story)return;
  if(!atlasSession||!atlasClient){toast('Hikâyeyi beğenmek için giriş yapmalısın.');openAuth();return;}
  if(story.user_id===atlasSession.user.id){toast('Kendi hikâyeni beğenemezsin');return;}
- const stage=document.getElementById('story-stage'),stageLike=stage?.querySelector('.story-like-button'),footerHeart=document.getElementById('atlas-story-heart');
- if(!stageLike){toast('Beğeni şu anda kullanılamıyor.');return;}
- if(stageLike.disabled)return;
- toggleAtlasStoryLike(story.id,stageLike);
- if(footerHeart)footerHeart.disabled=true;
- setTimeout(()=>{if(footerHeart)footerHeart.disabled=false;},650);
+ toggleAtlasStoryLike(story.id,button);
 }
 async function shareCurrentAtlasStory(){const story=atlasStoryGroup[atlasStoryIndex];const url=location.href;try{if(navigator.share)await navigator.share({title:'ATLAS hikâyesi',text:'ATLAS’ta bir hikâye',url});else if(navigator.clipboard){await navigator.clipboard.writeText(url);toast('Hikâye bağlantısı kopyalandı');}else toast('Paylaşım bu tarayıcıda desteklenmiyor');}catch(error){if(error.name!=='AbortError')toast('Paylaşım başlatılamadı');}}
 async function sendAtlasStoryReply(){
@@ -1902,4 +1908,11 @@ setupAtlasProfilePickers();addAtlasMarinaDirectory();
 #story-view-modal .atlas-story-heart-footer{width:48px;min-width:48px;height:48px;font-size:38px;line-height:1;color:#fff;font-weight:800;padding:0}
 #story-view-modal .atlas-story-heart-footer.is-liked{color:#ff5b78}
 #story-view-modal .story-like-button .story-like-heart{color:#ff5b78;font-size:29px}
+</style>
+
+<style id="atlas-story-like-all-items-v2">
+#story-view-modal .atlas-story-heart-footer{display:grid;place-items:center;flex:0 0 48px;width:48px;min-width:48px;height:48px;padding:0;border-radius:50%;font-size:38px;line-height:1;color:#fff;touch-action:manipulation;pointer-events:auto}
+#story-view-modal .atlas-story-heart-footer.is-liked{color:#ff5b78}
+#story-view-modal .story-like-button.is-liked .story-like-heart{color:#ff5b78}
+#story-view-modal .atlas-story-footer button:disabled{opacity:.65}
 </style>
