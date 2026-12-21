@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="ATLAS — Denizcilerin sosyal ağı. Denizden insanlarla tanış, keşfet ve paylaş.">
-  <link rel="manifest" href="./manifest.webmanifest?v=146">
+  <link rel="manifest" href="./manifest.webmanifest?v=147">
   <link rel="icon" type="image/svg+xml" href="./atlas-icon.svg?v=111">
   <title>ATLAS — Denizcilerin Sosyal Ağı</title>
   <style>
@@ -443,7 +443,7 @@
 #posts article.post>p{overflow:visible!important;}
 </style>
 </head>
-<body data-atlas-release="146">
+<body data-atlas-release="147">
 <section class="welcome-screen" id="welcome-screen" aria-label="ATLAS Denizcilerin Sosyal Ağı"><div class="welcome-inner"><img class="welcome-logo" src="./atlas-logo.svg?v=81" alt="ATLAS — Denizcilerin Sosyal Ağı"><div class="welcome-actions"><button class="welcome-signup" type="button" onclick="openAuth('signup')">Yeni Üye Ol</button><button class="welcome-login" type="button" onclick="openAuth('login')">Giriş Yap</button><button class="welcome-install" id="atlas-install-button" type="button" onclick="installAtlasApp()">Telefona Yükle</button></div></div></section>
 <header class="top"><div class="brand"><span class="brand-copy"><span class="atlas-wordmark">ATLAS</span><span class="brand-tagline">DENİZCİLERİN SOSYAL AĞI</span></span></div><div class="top-actions"><button class="btn" id="auth-open" style="padding:8px 13px" onclick="openAuth()">Giriş yap</button><button class="iconbtn" aria-label="Bildirimler" title="Bildirimler" onclick="showView('notifications')">♧<span class="notification-count" id="notification-count" aria-live="polite"></span></button><button class="iconbtn" aria-label="Profil" onclick="showView('profile')">☻</button></div></header>
 <div class="layout">
@@ -890,16 +890,19 @@ async function loadAtlasStories(){
  const storyLikeCounts=new Map(),myStoryLikes=new Set();
  (storyLikeRows||[]).forEach(row=>{storyLikeCounts.set(row.story_id,(storyLikeCounts.get(row.story_id)||0)+1);if(row.user_id===atlasSession.user.id)myStoryLikes.add(row.story_id);});
  signedStories.forEach(story=>{story.like_count=storyLikeCounts.get(story.id)||0;story.liked_by_me=myStoryLikes.has(story.id);});
- atlasStories=signedStories.filter(story=>story.user_id!==atlasSession.user.id);
- atlasMyStories=signedStories.filter(story=>story.user_id===atlasSession.user.id);
+ const uniqueStories=[...new Map(signedStories.filter(story=>story?.id&&story?.user_id).map(story=>[String(story.id),story])).values()];
+ const ownUserKey=String(atlasSession.user.id).trim().toLowerCase();
+ atlasStories=uniqueStories.filter(story=>String(story.user_id).trim().toLowerCase()!==ownUserKey);
+ atlasMyStories=uniqueStories.filter(story=>String(story.user_id).trim().toLowerCase()===ownUserKey);
  if(atlasMyStories.length&&ownStoryTile){
   ownStoryTile.setAttribute('aria-label',`Tek hikâye alanında biriken ${atlasMyStories.length} hikâyeni görüntüle veya yenisini ekle`);
   const hint=ownStoryTile.querySelector('.story-own-hint');if(hint)hint.textContent=`${atlasMyStories.length} hikâye · + Ekle`;
   const count=document.createElement('span');count.className='story-own-count';count.textContent=String(atlasMyStories.length);count.setAttribute('aria-label',`${atlasMyStories.length} aktif hikâye`);ownStoryTile.querySelector('.story-ring')?.append(count);
  }
- const groups=new Map();atlasStories.forEach(story=>{if(!groups.has(story.user_id))groups.set(story.user_id,[]);groups.get(story.user_id).push(story);});
- groups.forEach((items,userId)=>{
-  const latest=items[items.length-1],profile=latest.profiles||{},tile=document.createElement('button');tile.type='button';tile.className='story-tile';tile.onclick=()=>openAtlasStoryGroup(userId);
+ const groups=new Map();atlasStories.forEach(story=>{const userKey=String(story.user_id).trim().toLowerCase();if(!userKey)return;if(!groups.has(userKey))groups.set(userKey,{userId:story.user_id,items:[]});groups.get(userKey).items.push(story);});
+ groups.forEach(({userId,items},userKey)=>{
+  if(target.querySelector(`[data-story-user-key="${userKey}"]`))return;
+  const latest=items[items.length-1],profile=latest.profiles||{},tile=document.createElement('button');tile.type='button';tile.className='story-tile';tile.dataset.storyUserKey=userKey;tile.onclick=()=>openAtlasStoryGroup(userId);
   const ring=document.createElement('span');ring.className='story-ring';const avatar=document.createElement('span');avatar.className='story-avatar';
   if(profile.avatar_url){const img=document.createElement('img');img.src=profile.avatar_url;img.alt='';avatar.append(img);}else avatar.textContent=(profile.display_name||profile.username||'A').slice(0,2).toUpperCase();
   ring.append(avatar);const name=document.createElement('span');name.className='story-name';name.textContent=profile.display_name||profile.username||'ATLAS Denizcisi';tile.append(ring,name);target.append(tile);
@@ -907,7 +910,7 @@ async function loadAtlasStories(){
 }
 function openAtlasMyStory(storyId){atlasStoryGroup=atlasMyStories;atlasStoryIndex=atlasStoryGroup.findIndex(story=>story.id===storyId);if(atlasStoryIndex<0)atlasStoryIndex=0;renderAtlasStory();}
 
-function openAtlasStoryGroup(userId){atlasStoryGroup=userId===atlasSession?.user?.id?atlasMyStories:atlasStories.filter(story=>story.user_id===userId);atlasStoryIndex=0;renderAtlasStory();}
+function openAtlasStoryGroup(userId){const key=String(userId).trim().toLowerCase();atlasStoryGroup=key===String(atlasSession?.user?.id||'').trim().toLowerCase()?atlasMyStories:atlasStories.filter(story=>String(story.user_id).trim().toLowerCase()===key);atlasStoryIndex=0;renderAtlasStory();}
 function renderAtlasStory(){
  const story=atlasStoryGroup[atlasStoryIndex];if(!story)return closeStoryViewer();
  const profile=story.profiles||{};document.getElementById('story-view-author').textContent=profile.display_name||profile.username||'ATLAS Denizcisi';document.getElementById('story-view-time').textContent=new Date(story.created_at).toLocaleString('tr-TR');
