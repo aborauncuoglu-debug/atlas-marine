@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="ATLAS — Denizcilerin sosyal ağı. Denizden insanlarla tanış, keşfet ve paylaş.">
-  <link rel="manifest" href="./manifest.webmanifest?v=147">
+  <link rel="manifest" href="./manifest.webmanifest?v=149">
   <link rel="icon" type="image/svg+xml" href="./atlas-icon.svg?v=111">
   <title>ATLAS — Denizcilerin Sosyal Ağı</title>
   <style>
@@ -422,7 +422,7 @@
  margin-right:0!important;
 }
 </style>
-<style id="atlas-feed-media-147">
+<style id="atlas-feed-media-149">
 /* ATLAS 146: akıştaki tüm eski/yeni gönderi fotoğraf ve videolarını tek ölçüde göster. */
 #posts article.post{overflow:visible!important;}
 #posts article.post .post-media-wrap{
@@ -470,7 +470,7 @@
 </style>
 <style id="atlas-story-progress-animation-148">@keyframes atlasStoryFill{from{width:0}to{width:100%}}</style>
 </head>
-<body data-atlas-release="147">
+<body data-atlas-release="149">
 <section class="welcome-screen" id="welcome-screen" aria-label="ATLAS Denizcilerin Sosyal Ağı"><div class="welcome-inner"><img class="welcome-logo" src="./atlas-logo.svg?v=81" alt="ATLAS — Denizcilerin Sosyal Ağı"><div class="welcome-actions"><button class="welcome-signup" type="button" onclick="openAuth('signup')">Yeni Üye Ol</button><button class="welcome-login" type="button" onclick="openAuth('login')">Giriş Yap</button><button class="welcome-install" id="atlas-install-button" type="button" onclick="installAtlasApp()">Telefona Yükle</button></div></div></section>
 <header class="top"><div class="brand"><span class="brand-copy"><span class="atlas-wordmark">ATLAS</span><span class="brand-tagline">DENİZCİLERİN SOSYAL AĞI</span></span></div><div class="top-actions"><button class="btn" id="auth-open" style="padding:8px 13px" onclick="openAuth()">Giriş yap</button><button class="iconbtn" aria-label="Bildirimler" title="Bildirimler" onclick="showView('notifications')">♧<span class="notification-count" id="notification-count" aria-live="polite"></span></button><button class="iconbtn" aria-label="Profil" onclick="showView('profile')">☻</button></div></header>
 <div class="layout">
@@ -952,7 +952,7 @@ function renderAtlasStory(){
  const story=atlasStoryGroup[atlasStoryIndex];if(!story)return closeStoryViewer();
  const profile=story.profiles||{};document.getElementById('story-view-author').textContent=profile.display_name||profile.username||'ATLAS Denizcisi';document.getElementById('story-view-time').textContent=new Date(story.created_at).toLocaleString('tr-TR');
  const avatar=document.getElementById('story-view-avatar');avatar.textContent=(profile.display_name||'A').slice(0,2).toUpperCase();if(profile.avatar_url){avatar.style.backgroundImage='url("'+profile.avatar_url.replace(/"/g,'')+'")';avatar.style.backgroundSize='cover';}
- const stage=document.getElementById('story-stage');stage.replaceChildren();const media=story.media_type?.startsWith('video/')?document.createElement('video'):document.createElement('img');media.src=story.media_url;media.className='story-view-media';if(media.tagName==='VIDEO'){media.controls=true;media.autoplay=true;media.playsInline=true;}else media.alt='ATLAS hikâyesi';stage.append(media);
+ const stage=document.getElementById('story-stage');stage.replaceChildren();stage.onclick=e=>{if(e.target.closest('.story-like-button'))return;const rect=stage.getBoundingClientRect();stepAtlasStory(e.clientX<rect.left+rect.width/2?-1:1);};const media=story.media_type?.startsWith('video/')?document.createElement('video'):document.createElement('img');media.src=story.media_url;media.className='story-view-media';if(media.tagName==='VIDEO'){media.controls=true;media.autoplay=true;media.playsInline=true;}else media.alt='ATLAS hikâyesi';stage.append(media);
  if(story.caption){const caption=document.createElement('p');caption.className='story-caption';caption.textContent=story.caption;stage.append(caption);}
  if(story.user_id!==atlasSession?.user?.id){
   const like=document.createElement('button');like.type='button';like.className='story-like-button'+(story.liked_by_me?' is-liked':'');like.setAttribute('aria-pressed',story.liked_by_me?'true':'false');like.setAttribute('aria-label',story.liked_by_me?'Hikâyeyi beğenmekten vazgeç':'Hikâyeyi beğen');
