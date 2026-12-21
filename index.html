@@ -881,7 +881,7 @@ async function attachAtlasPostProfiles(posts){
  if(error){console.warn('ATLAS post profiles unavailable:',error.message);return new Map();}
  return new Map((data||[]).map(profile=>[profile.id,profile]));
 }
-let atlasStories=[],atlasMyStories=[],atlasStoryIndex=0,atlasStoryGroup=[];
+let atlasStories=[],atlasMyStories=[],atlasMyStoryArchive=[],atlasStoryIndex=0,atlasStoryGroup=[];
 async function loadAtlasReels(){
  const target=document.getElementById('atlas-reels-list');if(!target)return;target.replaceChildren();
  const items=[];
@@ -945,9 +945,23 @@ async function loadAtlasStories(){
  if(loadToken!==atlasStoriesLoadToken)return;
  const storyUserIds=[...new Set((activeData||[]).map(story=>story.user_id).filter(Boolean))];
  const {data:storyProfiles,error:storyProfilesError}=storyUserIds.length?await atlasClient.from('profiles').select('id,display_name,username,avatar_url').in('id',storyUserIds):{data:[],error:null};
+ const {data:archivedOwnData,error:archiveError}=await atlasClient.from('stories').select('id,user_id,media_path,media_type,caption,created_at,expires_at').eq('user_id',atlasSession.user.id).lte('expires_at',now).order('created_at',{ascending:false}).limit(100);
+ if(archiveError)console.warn('ATLAS own story archive unavailable:',archiveError.message);
  if(storyProfilesError)console.warn('ATLAS story profiles unavailable:',storyProfilesError.message);
  if(loadToken!==atlasStoriesLoadToken)return;
  const storyProfileMap=new Map((storyProfiles||[]).map(profile=>[profile.id,profile]));
+ const ownArchiveProfile=storyProfileMap.get(atlasSession.user.id)||ownProfile;
+ atlasMyStoryArchive=await Promise.all((archivedOwnData||[]).map(async story=>{
+  const {data:asset,error:signError}=await atlasClient.storage.from('story-media').createSignedUrl(story.media_path,3600);
+  if(signError)console.warn('ATLAS archived story media unavailable:',signError.message);
+  return {...story,profiles:ownArchiveProfile,media_url:asset?.signedUrl||'',is_archived:true,like_count:0,liked_by_me:false};
+ }));
+ if(loadToken!==atlasStoriesLoadToken)return;
+ if(atlasMyStoryArchive.length){
+  const archiveTile=document.createElement('button');archiveTile.type='button';archiveTile.className='story-tile story-archive-tile';archiveTile.onclick=openAtlasMyStoryArchive;archiveTile.setAttribute('aria-label',`Hikâye arşivindeki ${atlasMyStoryArchive.length} hikâyeyi görüntüle`);
+  const ring=document.createElement('span');ring.className='story-ring';const avatar=document.createElement('span');avatar.className='story-avatar';avatar.textContent='↻';avatar.style.cssText='display:grid;place-items:center;font-size:30px;background:#e9f1f5;color:#164b70';ring.append(avatar);
+  const name=document.createElement('span');name.className='story-name';name.textContent='Arşiv';const hint=document.createElement('span');hint.className='story-own-hint';hint.textContent=`${atlasMyStoryArchive.length} eski hikâye`;archiveTile.append(ring,name,hint);target.append(archiveTile);
+ }
  const signedStories=await Promise.all((activeData||[]).map(async story=>{
   const remaining=Math.floor((new Date(story.expires_at).getTime()-Date.now())/1000),lifetime=Math.max(1,Math.min(86400,remaining));
   const {data:asset,error:signError}=await atlasClient.storage.from('story-media').createSignedUrl(story.media_path,lifetime);
@@ -981,6 +995,12 @@ async function loadAtlasStories(){
  });
 }
 function openAtlasMyStory(storyId){atlasStoryGroup=atlasMyStories;atlasStoryIndex=atlasStoryGroup.findIndex(story=>story.id===storyId);if(atlasStoryIndex<0)atlasStoryIndex=0;renderAtlasStory();}
+function openAtlasMyStoryArchive(){
+ if(!atlasMyStoryArchive.length){toast('Hikâye arşivin boş.');return;}
+ atlasStoryGroup=[...atlasMyStoryArchive];atlasStoryIndex=0;
+ const modal=document.getElementById('story-view-modal');if(modal){modal.classList.add('open');modal.style.display='flex';modal.setAttribute('aria-hidden','false');}
+ renderAtlasStory();
+}
 
 function openAtlasStoryGroup(userId){const key=String(userId||'').trim().toLowerCase();atlasStoryGroup=key===String(atlasSession?.user?.id||'').trim().toLowerCase()?atlasMyStories:atlasStories.filter(story=>String(story.user_id).trim().toLowerCase()===key);atlasStoryIndex=0;if(!atlasStoryGroup.length){toast('Görüntülenecek aktif hikâye bulunamadı. Yenileyip tekrar dene.');return;}const modal=document.getElementById('story-view-modal');if(modal){modal.classList.add('open');modal.style.display='flex';}try{renderAtlasStory();}catch(error){console.error('ATLAS story open failed:',error);closeStoryViewer();toast('Hikâye açılırken hata oluştu. Tekrar dene.');}}
 function renderAtlasStory(){
@@ -989,7 +1009,7 @@ function renderAtlasStory(){
  const avatar=document.getElementById('story-view-avatar');avatar.textContent=(profile.display_name||'A').slice(0,2).toUpperCase();if(profile.avatar_url){avatar.style.backgroundImage='url("'+profile.avatar_url.replace(/"/g,'')+'")';avatar.style.backgroundSize='cover';}
  const stage=document.getElementById('story-stage');stage.replaceChildren();stage.onclick=e=>{if(e.target.closest('.story-like-button'))return;const rect=stage.getBoundingClientRect();stepAtlasStory(e.clientX<rect.left+rect.width/2?-1:1);};const media=story.media_type?.startsWith('video/')?document.createElement('video'):document.createElement('img');media.className='story-view-media';if(media.tagName==='VIDEO'){media.controls=true;media.autoplay=true;media.playsInline=true;}else media.alt='ATLAS hikâyesi';if(story.media_url){media.src=story.media_url;media.addEventListener('error',()=>{if(!stage.contains(media))return;const failed=document.createElement('p');failed.className='story-caption';failed.textContent='Bu hikâyenin medyası yüklenemedi. Sonraki hikâyeye geçebilirsin.';if(!stage.querySelector('.story-media-error')){failed.classList.add('story-media-error');stage.append(failed);}} ,{once:true});}else{const failed=document.createElement('p');failed.className='story-caption story-media-error';failed.textContent='Hikâye medyasına erişilemiyor. Sonraki hikâyeye geçebilirsin.';stage.append(failed);}stage.append(media);
  if(story.caption){const caption=document.createElement('p');caption.className='story-caption';caption.textContent=story.caption;stage.append(caption);}
- if(story.user_id!==atlasSession?.user?.id){
+ if(story.user_id!==atlasSession?.user?.id&&!story.is_archived){
   const like=document.createElement('button');like.type='button';like.className='story-like-button'+(story.liked_by_me?' is-liked':'');like.setAttribute('aria-pressed',story.liked_by_me?'true':'false');like.setAttribute('aria-label',story.liked_by_me?'Hikâyeyi beğenmekten vazgeç':'Hikâyeyi beğen');
   like.innerHTML='<span class="story-like-heart" aria-hidden="true">'+'♥'+'</span><span class="story-like-label">'+(story.liked_by_me?'Beğendin':'Beğen')+'</span><span class="story-like-count">'+(story.like_count||0)+'</span>';
   like.addEventListener('click',()=>toggleAtlasStoryLike(story.id,like));stage.append(like);
@@ -1915,4 +1935,9 @@ setupAtlasProfilePickers();addAtlasMarinaDirectory();
 #story-view-modal .atlas-story-heart-footer.is-liked{color:#ff5b78}
 #story-view-modal .story-like-button.is-liked .story-like-heart{color:#ff5b78}
 #story-view-modal .atlas-story-footer button:disabled{opacity:.65}
+</style>
+
+<style id="atlas-story-archive-tile">
+#atlas-stories .story-archive-tile .story-ring{border-color:#9fb8c7}
+#atlas-stories .story-archive-tile .story-avatar{overflow:hidden}
 </style>
