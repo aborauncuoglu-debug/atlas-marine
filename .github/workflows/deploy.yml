@@ -1,4 +1,4 @@
-name: Deploy ATLAS to GitHub Pages # v151 story strip
+name: Deploy ATLAS to GitHub Pages # v154 story open fix # v151 story strip
 # Release 149: validate ATLAS brand, full-width feed media, and aligned cache versions
 
 on:
