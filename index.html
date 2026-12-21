@@ -422,8 +422,22 @@
  margin-right:0!important;
 }
 </style>
+<style id="atlas-feed-media-145">
+/* ATLAS 145: Akış medyasını %50 büyüt; dinamik yüklenen fotoğraflara da uygula. */
+#posts article.post{overflow:visible!important;}
+#posts article.post .post-media-wrap{width:100%!important;max-width:none!important;overflow:visible!important;position:relative!important;left:auto!important;transform:none!important;}
+#posts article.post .post-media-wrap>img,
+#posts article.post .post-media-wrap>video,
+#posts article.post>img,
+#posts article.post>video{
+ display:block!important;width:150%!important;max-width:none!important;height:auto!important;
+ min-width:0!important;min-height:0!important;max-height:none!important;
+ object-fit:contain!important;object-position:center!important;
+ margin-left:-25%!important;margin-right:0!important;
+}
+</style>
 </head>
-<body data-atlas-release="144">
+<body data-atlas-release="145">
 <section class="welcome-screen" id="welcome-screen" aria-label="ATLAS Denizcilerin Sosyal Ağı"><div class="welcome-inner"><img class="welcome-logo" src="./atlas-logo.svg?v=81" alt="ATLAS — Denizcilerin Sosyal Ağı"><div class="welcome-actions"><button class="welcome-signup" type="button" onclick="openAuth('signup')">Yeni Üye Ol</button><button class="welcome-login" type="button" onclick="openAuth('login')">Giriş Yap</button><button class="welcome-install" id="atlas-install-button" type="button" onclick="installAtlasApp()">Telefona Yükle</button></div></div></section>
 <header class="top"><div class="brand"><span class="brand-copy"><span class="atlas-wordmark">ATLAS</span><span class="brand-tagline">DENİZCİLERİN SOSYAL AĞI</span></span></div><div class="top-actions"><button class="btn" id="auth-open" style="padding:8px 13px" onclick="openAuth()">Giriş yap</button><button class="iconbtn" aria-label="Bildirimler" title="Bildirimler" onclick="showView('notifications')">♧<span class="notification-count" id="notification-count" aria-live="polite"></span></button><button class="iconbtn" aria-label="Profil" onclick="showView('profile')">☻</button></div></header>
 <div class="layout">
@@ -1686,6 +1700,24 @@ async function deleteAtlasAccount(){
   else toast('Hesap silinemedi: '+message);
  }finally{if(button)button.disabled=false;}
 }
+
+// ATLAS 145: feed medyasına dinamik render sonrasında da kesin %150 genişlik uygula.
+function applyAtlasFeedMediaSize(){
+ const root=document.getElementById('posts');if(!root)return;
+ root.querySelectorAll('article.post .post-media-wrap>img,article.post .post-media-wrap>video,article.post>img,article.post>video').forEach(media=>{
+  media.style.setProperty('display','block','important');
+  media.style.setProperty('width','150%','important');
+  media.style.setProperty('max-width','none','important');
+  media.style.setProperty('height','auto','important');
+  media.style.setProperty('margin-left','-25%','important');
+  media.style.setProperty('margin-right','0','important');
+  media.style.setProperty('object-fit','contain','important');
+ });
+}
+const atlasFeedMediaObserver=new MutationObserver(()=>applyAtlasFeedMediaSize());
+const atlasFeedRoot=document.getElementById('posts');
+if(atlasFeedRoot){atlasFeedMediaObserver.observe(atlasFeedRoot,{childList:true,subtree:true});applyAtlasFeedMediaSize();}
+
 initAtlasAuth();
 
 function setupAtlasProfilePickers(){
