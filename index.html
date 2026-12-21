@@ -539,7 +539,7 @@ body{width:100%;max-width:100%;overflow-x:clip!important;position:relative}
  <div class="atlas-story-progress" id="story-progress"></div>
  <header class="atlas-story-header"><div class="avatar" id="story-view-avatar">A</div><div class="atlas-story-author"><strong id="story-view-author">ATLAS Denizcisi</strong><small id="story-view-time"></small></div><button type="button" class="atlas-story-menu" aria-label="Hikâye seçenekleri" onclick="toggleAtlasStoryMenu()">⋮</button><div id="atlas-story-menu" class="atlas-story-menu-pop" hidden><button type="button" id="story-delete" style="display:none" onclick="deleteAtlasStory()">Hikâyeyi sil</button><button type="button" onclick="closeStoryViewer()">Kapat</button></div></header>
  <div class="atlas-story-tapzone" id="story-stage" aria-label="Hikâye. Sol tarafa dokunarak önceki, sağ tarafa dokunarak sonraki hikâyeye geç"></div>
- <footer class="atlas-story-footer"><input id="atlas-story-reply" type="text" maxlength="500" placeholder="Mesaj gönder" aria-label="Hikâyeye mesaj gönder" readonly onclick="atlasStoryReply()"><button type="button" class="atlas-story-icon" aria-label="Hikâyeyi beğen" id="atlas-story-heart" onclick="likeCurrentAtlasStory()">♡</button><button type="button" class="atlas-story-icon" aria-label="Hikâyeyi paylaş" onclick="shareCurrentAtlasStory()">➤</button></footer>
+ <footer class="atlas-story-footer"><input id="atlas-story-reply" type="text" maxlength="500" placeholder="Mesaj gönder" aria-label="Hikâyeye mesaj yaz" onkeydown="if(event.key==='Enter'){event.preventDefault();sendAtlasStoryReply()}"><button type="button" class="atlas-story-icon" aria-label="Hikâyeyi gönder" onclick="sendAtlasStoryReply()">Gönder</button><button type="button" class="atlas-story-icon" aria-label="Hikâyeyi beğen" id="atlas-story-heart" onclick="likeCurrentAtlasStory()">♡</button><button type="button" class="atlas-story-icon" aria-label="Hikâyeyi paylaş" onclick="shareCurrentAtlasStory()">➤</button></footer>
  </div></div>
 <div class="toast" id="toast"></div>
 <script>
@@ -1010,7 +1010,7 @@ async function toggleAtlasStoryLike(storyId,button){
   button.classList.toggle('is-liked',story.liked_by_me);button.setAttribute('aria-pressed',story.liked_by_me?'true':'false');
   button.setAttribute('aria-label',story.liked_by_me?'Hikâyeyi beğenmekten vazgeç':'Hikâyeyi beğen');
   const heart=button.querySelector('.story-like-heart'),label=button.querySelector('.story-like-label'),count=button.querySelector('.story-like-count');
-  if(heart)heart.textContent='⚓';if(label)label.textContent=story.liked_by_me?'Beğendin':'Beğen';if(count)count.textContent=String(story.like_count);
+  if(heart)heart.textContent='⚓';if(label)label.textContent=story.liked_by_me?'Beğendin':'Beğen';if(count)count.textContent=String(story.like_count);const footerHeart=document.getElementById('atlas-story-heart');if(footerHeart){footerHeart.textContent=story.liked_by_me?'♥':'♡';footerHeart.setAttribute('aria-pressed',story.liked_by_me?'true':'false');}
   toast(story.liked_by_me?'Hikâyeyi beğendin':'Beğeni kaldırıldı');
  }catch(error){console.error('ATLAS story like failed:',error);toast('Beğeni kaydedilemedi: '+(error?.message||'Tekrar dene'));}
  finally{button.disabled=false;}
@@ -1037,7 +1037,22 @@ function stepAtlasStory(direction){stopAtlasStoryTimer();const next=atlasStoryIn
 function toggleAtlasStoryMenu(){const menu=document.getElementById('atlas-story-menu');menu.hidden=!menu.hidden;}
 function likeCurrentAtlasStory(){const story=atlasStoryGroup[atlasStoryIndex];if(!story||story.user_id===atlasSession?.user?.id){toast('Kendi hikâyeni beğenemezsin');return;}const existing=document.getElementById('story-stage').querySelector('.story-like-button');if(existing){existing.click();}else toast('Beğeni kullanılamıyor');}
 async function shareCurrentAtlasStory(){const story=atlasStoryGroup[atlasStoryIndex];const url=location.href;try{if(navigator.share)await navigator.share({title:'ATLAS hikâyesi',text:'ATLAS’ta bir hikâye',url});else if(navigator.clipboard){await navigator.clipboard.writeText(url);toast('Hikâye bağlantısı kopyalandı');}else toast('Paylaşım bu tarayıcıda desteklenmiyor');}catch(error){if(error.name!=='AbortError')toast('Paylaşım başlatılamadı');}}
-function atlasStoryReply(){const story=atlasStoryGroup[atlasStoryIndex];if(!story)return;showView('messages');toast('Mesajlar açıldı. Hikâye sahibine mesaj gönderebilirsin.');}
+async function sendAtlasStoryReply(){
+ const story=atlasStoryGroup[atlasStoryIndex],input=document.getElementById('atlas-story-reply'),body=input?.value.trim();
+ if(!story||!body)return;
+ if(!atlasClient||!atlasSession){toast('Hikâyeye mesaj göndermek için giriş yapmalısın.');openAuth();return;}
+ if(story.user_id===atlasSession.user.id){toast('Kendi hikâyene mesaj gönderemezsin.');return;}
+ const sendButton=input.parentElement?.querySelector('button[aria-label="Hikâyeyi gönder"]');if(sendButton)sendButton.disabled=true;
+ try{
+  closeStoryViewer();showView('messages');
+  const conversationId=await startAtlasConversation({id:story.user_id,display_name:story.profiles?.display_name,username:story.profiles?.username});
+  if(!conversationId)throw new Error('Hikâye sahibiyle sohbet açılamadı.');
+  const {error}=await atlasClient.from('messages').insert({conversation_id:conversationId,sender_id:atlasSession.user.id,body});
+  if(error)throw error;
+  input.value='';await loadAtlasMessages();toast('Hikâyeye yanıtın gönderildi.');
+ }catch(error){console.error('ATLAS story reply failed:',error);toast('Hikâyeye mesaj gönderilemedi: '+(error?.message||'Tekrar dene'));}
+ finally{if(sendButton)sendButton.disabled=false;}
+}
 document.addEventListener('pointerdown',e=>{if(e.target.closest('#story-view-modal')&&!e.target.closest('.atlas-story-footer,.atlas-story-menu,.atlas-story-menu-pop,.story-like-button'))pauseAtlasStory();});
 document.addEventListener('pointerup',()=>{if(document.getElementById('story-view-modal')?.classList.contains('open'))resumeAtlasStory();});
 document.addEventListener('keydown',e=>{if(!document.getElementById('story-view-modal')?.classList.contains('open'))return;if(e.key==='ArrowRight')stepAtlasStory(1);if(e.key==='ArrowLeft')stepAtlasStory(-1);if(e.key==='Escape')closeStoryViewer();});
@@ -1424,24 +1439,24 @@ async function searchMessagePeople(){
  data.forEach(person=>{const row=document.createElement('div');row.className='person-row';const meta=document.createElement('div');meta.className='postmeta';const name=document.createElement('strong');name.textContent=person.display_name||'ATLAS Denizcisi';const detail=document.createElement('small');detail.textContent=person.username?'@'+person.username:'';meta.append(name,detail);const button=document.createElement('button');button.className='btn';button.textContent='Mesaj gönder';button.onclick=()=>startAtlasConversation(person);row.append(meta,button);target.append(row);});
 }
 async function startAtlasConversation(person){
- if(!atlasClient||!atlasSession)return;
+ if(!atlasClient||!atlasSession||!person?.id)return null;
+ if(person.id===atlasSession.user.id){toast('Kendine mesaj gönderemezsin.');return null;}
  const {data:mine,error:mineError}=await atlasClient.from('conversation_members').select('conversation_id').eq('user_id',atlasSession.user.id).limit(100);
- if(mineError){toast('Sohbet kontrol edilemedi: '+mineError.message);return;}
- const ids=(mine||[]).map(row=>row.conversation_id);
- let conversationId=null;
+ if(mineError){toast('Sohbet kontrol edilemedi: '+mineError.message);return null;}
+ const ids=(mine||[]).map(row=>row.conversation_id);let conversationId=null;
  if(ids.length){
   const {data:shared,error:sharedError}=await atlasClient.from('conversation_members').select('conversation_id,conversations!inner(is_group)').eq('user_id',person.id).in('conversation_id',ids).eq('conversations.is_group',false).limit(1);
-  if(sharedError){toast('Sohbet kontrol edilemedi: '+sharedError.message);return;}
+  if(sharedError){toast('Sohbet kontrol edilemedi: '+sharedError.message);return null;}
   conversationId=shared?.[0]?.conversation_id||null;
  }
  if(!conversationId){
   const {data,error}=await atlasClient.from('conversations').insert({created_by:atlasSession.user.id,is_group:false}).select('id').single();
-  if(error){toast('Sohbet başlatılamadı: '+error.message);return;}
+  if(error){toast('Sohbet başlatılamadı: '+error.message);return null;}
   conversationId=data.id;
-  const {error:memberError}=await atlasClient.from('conversation_members').insert({conversation_id:conversationId,user_id:person.id});
-  if(memberError){toast('Sohbet üyesi eklenemedi: '+memberError.message);return;}
+  const {error:memberError}=await atlasClient.from('conversation_members').insert([{conversation_id:conversationId,user_id:atlasSession.user.id},{conversation_id:conversationId,user_id:person.id}]);
+  if(memberError){toast('Sohbet üyeleri eklenemedi: '+memberError.message);return null;}
  }
- await loadAtlasConversations();openAtlasChat(conversationId,person.display_name||person.username||'ATLAS Denizcisi');
+ await loadAtlasConversations();await openAtlasChat(conversationId,person.display_name||person.username||'ATLAS Denizcisi');return conversationId;
 }
 let atlasGroupPeople=[];
 async function searchGroupPeople(){
@@ -1473,7 +1488,7 @@ async function createAtlasGroup(){
  try{
   const {data,error}=await atlasClient.from('conversations').insert({created_by:atlasSession.user.id,is_group:true,title}).select('id').single();
   if(error)throw error;
-  const members=atlasGroupPeople.map(p=>({conversation_id:data.id,user_id:p.id}));
+  const members=[{conversation_id:data.id,user_id:atlasSession.user.id},...atlasGroupPeople.map(p=>({conversation_id:data.id,user_id:p.id}))];
   const {error:memberError}=await atlasClient.from('conversation_members').insert(members);
   if(memberError)throw memberError;
   atlasGroupPeople=[];renderAtlasGroupPeople();document.getElementById('group-chat-title').value='';document.getElementById('group-person-results').replaceChildren();
