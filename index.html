@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="ATLAS — Denizcilerin sosyal ağı. Denizden insanlarla tanış, keşfet ve paylaş.">
-  <link rel="manifest" href="./manifest.webmanifest?v=152">
+  <link rel="manifest" href="./manifest.webmanifest?v=153">
   <link rel="icon" type="image/svg+xml" href="./atlas-icon.svg?v=111">
   <title>ATLAS — Denizcilerin Sosyal Ağı</title>
   <style>
@@ -422,7 +422,7 @@
  margin-right:0!important;
 }
 </style>
-<style id="atlas-feed-media-152">
+<style id="atlas-feed-media-153">
 /* ATLAS 146: akıştaki tüm eski/yeni gönderi fotoğraf ve videolarını tek ölçüde göster. */
 #posts article.post{overflow:visible!important;}
 #posts article.post .post-media-wrap{
@@ -496,8 +496,16 @@ body{width:100%;max-width:100%;overflow-x:clip!important;position:relative}
  .top-actions .btn{white-space:nowrap;padding-left:10px!important;padding-right:10px!important}
 }
 </style>
+
+<style id="atlas-fixed-mobile-header-v153">
+@media(max-width:640px){
+ body.app-ready>.top{position:fixed!important;top:0!important;left:0!important;right:0!important;width:100%!important;max-width:100%!important;z-index:1000!important;transform:none!important}
+ body.app-ready>.layout{margin-top:90px!important}
+ body.app-ready>.mobile-nav{z-index:1001!important}
+}
+</style>
 </head>
-<body data-atlas-release="152">
+<body data-atlas-release="153">
 <section class="welcome-screen" id="welcome-screen" aria-label="ATLAS Denizcilerin Sosyal Ağı"><div class="welcome-inner"><img class="welcome-logo" src="./atlas-logo.svg?v=81" alt="ATLAS — Denizcilerin Sosyal Ağı"><div class="welcome-actions"><button class="welcome-signup" type="button" onclick="openAuth('signup')">Yeni Üye Ol</button><button class="welcome-login" type="button" onclick="openAuth('login')">Giriş Yap</button><button class="welcome-install" id="atlas-install-button" type="button" onclick="installAtlasApp()">Telefona Yükle</button></div></div></section>
 <header class="top"><div class="brand"><span class="brand-copy"><span class="atlas-wordmark">ATLAS</span><span class="brand-tagline">DENİZCİLERİN SOSYAL AĞI</span></span></div><div class="top-actions"><button class="btn" id="auth-open" style="padding:8px 13px" onclick="openAuth()">Giriş yap</button><button class="iconbtn" aria-label="Bildirimler" title="Bildirimler" onclick="showView('notifications')">♧<span class="notification-count" id="notification-count" aria-live="polite"></span></button><button class="iconbtn" aria-label="Profil" onclick="showView('profile')">☻</button></div></header>
 <div class="layout">
