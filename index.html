@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="ATLAS — Denizcilerin sosyal ağı. Denizden insanlarla tanış, keşfet ve paylaş.">
-  <link rel="manifest" href="./manifest.webmanifest?v=153">
+  <link rel="manifest" href="./manifest.webmanifest?v=154">
   <link rel="icon" type="image/svg+xml" href="./atlas-icon.svg?v=111">
   <title>ATLAS — Denizcilerin Sosyal Ağı</title>
   <style>
@@ -422,7 +422,7 @@
  margin-right:0!important;
 }
 </style>
-<style id="atlas-feed-media-153">
+<style id="atlas-feed-media-154">
 /* ATLAS 146: akıştaki tüm eski/yeni gönderi fotoğraf ve videolarını tek ölçüde göster. */
 #posts article.post{overflow:visible!important;}
 #posts article.post .post-media-wrap{
@@ -505,7 +505,7 @@ body{width:100%;max-width:100%;overflow-x:clip!important;position:relative}
 }
 </style>
 </head>
-<body data-atlas-release="153">
+<body data-atlas-release="154">
 <section class="welcome-screen" id="welcome-screen" aria-label="ATLAS Denizcilerin Sosyal Ağı"><div class="welcome-inner"><img class="welcome-logo" src="./atlas-logo.svg?v=81" alt="ATLAS — Denizcilerin Sosyal Ağı"><div class="welcome-actions"><button class="welcome-signup" type="button" onclick="openAuth('signup')">Yeni Üye Ol</button><button class="welcome-login" type="button" onclick="openAuth('login')">Giriş Yap</button><button class="welcome-install" id="atlas-install-button" type="button" onclick="installAtlasApp()">Telefona Yükle</button></div></div></section>
 <header class="top"><div class="brand"><span class="brand-copy"><span class="atlas-wordmark">ATLAS</span><span class="brand-tagline">DENİZCİLERİN SOSYAL AĞI</span></span></div><div class="top-actions"><button class="btn" id="auth-open" style="padding:8px 13px" onclick="openAuth()">Giriş yap</button><button class="iconbtn" aria-label="Bildirimler" title="Bildirimler" onclick="showView('notifications')">♧<span class="notification-count" id="notification-count" aria-live="polite"></span></button><button class="iconbtn" aria-label="Profil" onclick="showView('profile')">☻</button></div></header>
 <div class="layout">
@@ -904,7 +904,7 @@ function stopAtlasStoryTimer(){if(atlasStoryTimer){clearTimeout(atlasStoryTimer)
 function startAtlasStoryTimer(){stopAtlasStoryTimer();atlasStoryStartedAt=Date.now();atlasStoryPaused=false;atlasStoryTimer=setTimeout(()=>stepAtlasStory(1),atlasStoryRemaining);}
 function pauseAtlasStory(){if(atlasStoryPaused)return;atlasStoryPaused=true;atlasStoryRemaining=Math.max(0,atlasStoryRemaining-(Date.now()-atlasStoryStartedAt));stopAtlasStoryTimer();}
 function resumeAtlasStory(){if(!atlasStoryPaused)return;startAtlasStoryTimer();}
-function closeStoryViewer(){stopAtlasStoryTimer();atlasStoryRemaining=10000;atlasStoryPaused=false;document.getElementById('story-view-modal').classList.remove('open');const stage=document.getElementById('story-stage');const media=stage?.querySelector('video');if(media){media.pause();media.removeAttribute('src');media.load();}const avatar=document.getElementById('story-view-avatar');if(avatar){avatar.style.backgroundImage='';avatar.style.backgroundSize='';}if(stage)stage.replaceChildren();document.getElementById('atlas-story-menu').hidden=true;}
+function closeStoryViewer(){stopAtlasStoryTimer();atlasStoryRemaining=10000;atlasStoryPaused=false;document.getElementById('story-view-modal').classList.remove('open');document.getElementById('story-view-modal').style.display='none';document.getElementById('story-view-modal').setAttribute('aria-hidden','true');const stage=document.getElementById('story-stage');const media=stage?.querySelector('video');if(media){media.pause();media.removeAttribute('src');media.load();}const avatar=document.getElementById('story-view-avatar');if(avatar){avatar.style.backgroundImage='';avatar.style.backgroundSize='';}if(stage)stage.replaceChildren();document.getElementById('atlas-story-menu').hidden=true;}
 async function publishAtlasStory(){
  if(!atlasClient||!atlasSession){toast('Hikâye paylaşmak için giriş yapmalısın');return;}
  const file=atlasStorySelectedFile||document.getElementById('story-media').files[0],caption=document.getElementById('story-caption').value.trim(),button=document.getElementById('story-publish');
@@ -982,7 +982,7 @@ async function loadAtlasStories(){
 }
 function openAtlasMyStory(storyId){atlasStoryGroup=atlasMyStories;atlasStoryIndex=atlasStoryGroup.findIndex(story=>story.id===storyId);if(atlasStoryIndex<0)atlasStoryIndex=0;renderAtlasStory();}
 
-function openAtlasStoryGroup(userId){const key=String(userId).trim().toLowerCase();atlasStoryGroup=key===String(atlasSession?.user?.id||'').trim().toLowerCase()?atlasMyStories:atlasStories.filter(story=>String(story.user_id).trim().toLowerCase()===key);atlasStoryIndex=0;renderAtlasStory();}
+function openAtlasStoryGroup(userId){const key=String(userId||'').trim().toLowerCase();atlasStoryGroup=key===String(atlasSession?.user?.id||'').trim().toLowerCase()?atlasMyStories:atlasStories.filter(story=>String(story.user_id).trim().toLowerCase()===key);atlasStoryIndex=0;if(!atlasStoryGroup.length){toast('Görüntülenecek aktif hikâye bulunamadı. Yenileyip tekrar dene.');return;}const modal=document.getElementById('story-view-modal');if(modal){modal.classList.add('open');modal.style.display='flex';}try{renderAtlasStory();}catch(error){console.error('ATLAS story open failed:',error);closeStoryViewer();toast('Hikâye açılırken hata oluştu. Tekrar dene.');}}
 function renderAtlasStory(){
  const story=atlasStoryGroup[atlasStoryIndex];if(!story)return closeStoryViewer();
  const profile=story.profiles||{};document.getElementById('story-view-author').textContent=profile.display_name||profile.username||'ATLAS Denizcisi';document.getElementById('story-view-time').textContent=new Date(story.created_at).toLocaleString('tr-TR');
@@ -994,7 +994,7 @@ function renderAtlasStory(){
   like.innerHTML='<span class="story-like-heart" aria-hidden="true">'+'⚓'+'</span><span class="story-like-label">'+(story.liked_by_me?'Beğendin':'Beğen')+'</span><span class="story-like-count">'+(story.like_count||0)+'</span>';
   like.addEventListener('click',()=>toggleAtlasStoryLike(story.id,like));stage.append(like);
  }
- const deleteButton=document.getElementById('story-delete');if(deleteButton)deleteButton.style.display=story.user_id===atlasSession?.user?.id?'inline-flex':'none';document.getElementById('story-prev').disabled=atlasStoryIndex===0;document.getElementById('story-next').textContent=atlasStoryIndex===atlasStoryGroup.length-1?'Bitti':'Sonraki →';const progress=document.getElementById('story-progress');progress.replaceChildren();atlasStoryGroup.forEach((item,index)=>{const bar=document.createElement('span'),fill=document.createElement('i');if(index<atlasStoryIndex)fill.style.width='100%';if(index===atlasStoryIndex){fill.style.animation='atlasStoryFill 10s linear forwards';}bar.append(fill);progress.append(bar);});document.getElementById('atlas-story-heart').textContent=story.liked_by_me?'♥':'♡';document.getElementById('story-view-modal').classList.add('open');atlasStoryRemaining=10000;startAtlasStoryTimer();
+ const deleteButton=document.getElementById('story-delete');if(deleteButton)deleteButton.style.display=story.user_id===atlasSession?.user?.id?'inline-flex':'none';document.getElementById('story-prev').disabled=atlasStoryIndex===0;document.getElementById('story-next').textContent=atlasStoryIndex===atlasStoryGroup.length-1?'Bitti':'Sonraki →';const progress=document.getElementById('story-progress');progress.replaceChildren();atlasStoryGroup.forEach((item,index)=>{const bar=document.createElement('span'),fill=document.createElement('i');if(index<atlasStoryIndex)fill.style.width='100%';if(index===atlasStoryIndex){fill.style.animation='atlasStoryFill 10s linear forwards';}bar.append(fill);progress.append(bar);});document.getElementById('atlas-story-heart').textContent=story.liked_by_me?'♥':'♡';const storyModal=document.getElementById('story-view-modal');storyModal.classList.add('open');storyModal.style.display='flex';storyModal.setAttribute('aria-hidden','false');atlasStoryRemaining=10000;startAtlasStoryTimer();
 }
 async function toggleAtlasStoryLike(storyId,button){
  if(!atlasClient||!atlasSession)return;
